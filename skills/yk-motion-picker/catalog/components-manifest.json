@@ -1,0 +1,1704 @@
+{
+  "version": "1.0.0",
+  "skill": "yk-motion-picker",
+  "count": 60,
+  "variantsPerComponent": 3,
+  "categories": [
+    {
+      "id": "form",
+      "name": "表单与输入",
+      "nameEn": "Form",
+      "count": 11
+    },
+    {
+      "id": "nav",
+      "name": "导航与布局",
+      "nameEn": "Navigation",
+      "count": 10
+    },
+    {
+      "id": "overlay",
+      "name": "反馈与弹层",
+      "nameEn": "Overlay",
+      "count": 8
+    },
+    {
+      "id": "data",
+      "name": "数据与列表",
+      "nameEn": "Data",
+      "count": 9
+    },
+    {
+      "id": "media",
+      "name": "媒体与内容",
+      "nameEn": "Media",
+      "count": 4
+    },
+    {
+      "id": "ai",
+      "name": "AI 与协作",
+      "nameEn": "AI",
+      "count": 4
+    },
+    {
+      "id": "pro",
+      "name": "旗舰与高阶",
+      "nameEn": "Pro",
+      "count": 14
+    }
+  ],
+  "components": [
+    {
+      "id": "01",
+      "number": "01",
+      "slug": "button-press-states",
+      "title": "按钮按压与状态切换",
+      "titleEn": "Button Press & States",
+      "category": "form",
+      "summary": "按钮按下、加载与完成态的基础手感。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "按压缩放"
+        },
+        {
+          "key": "b",
+          "name": "水波涟漪"
+        },
+        {
+          "key": "c",
+          "name": "磁吸微移"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "number": "02",
+      "slug": "toggle-checkbox-like",
+      "title": "开关、复选框与粒子点赞",
+      "titleEn": "Toggle, Checkbox & Like",
+      "category": "form",
+      "summary": "开关、勾选与点赞的状态切换反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "果冻拉伸"
+        },
+        {
+          "key": "b",
+          "name": "精准线性"
+        },
+        {
+          "key": "c",
+          "name": "粒子爆裂"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "number": "14",
+      "slug": "step-wizard",
+      "title": "分步向导方向切换",
+      "titleEn": "Step Wizard",
+      "category": "form",
+      "summary": "多步表单前进后退时的方向过渡。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "方向滑动"
+        },
+        {
+          "key": "b",
+          "name": "缩放淡入"
+        },
+        {
+          "key": "c",
+          "name": "模糊交叉"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "number": "15",
+      "slug": "tag-input-validate",
+      "title": "标签输入与报错校验",
+      "titleEn": "Tag Input Validation",
+      "category": "form",
+      "summary": "标签录入失败时的校验动效。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平抖动"
+        },
+        {
+          "key": "b",
+          "name": "脉冲警示"
+        },
+        {
+          "key": "c",
+          "name": "弹性弹出"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "number": "16",
+      "slug": "file-drop-upload",
+      "title": "文件拖拽上传与进度",
+      "titleEn": "File Drop Upload",
+      "category": "form",
+      "summary": "拖入文件、进度推进与完成态。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标弹起"
+        },
+        {
+          "key": "b",
+          "name": "平滑进度"
+        },
+        {
+          "key": "c",
+          "name": "状态切换"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "number": "34",
+      "slug": "combobox-tags",
+      "title": "多选搜索下拉（Combobox + Tag）",
+      "titleEn": "Combobox + Tags",
+      "category": "form",
+      "summary": "搜索多选后以标签形式回填。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性标签"
+        },
+        {
+          "key": "b",
+          "name": "缩放进出"
+        },
+        {
+          "key": "c",
+          "name": "滑入滑出"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "number": "35",
+      "slug": "date-range",
+      "title": "日期区间选择器（Date Range）",
+      "titleEn": "Date Range Picker",
+      "category": "form",
+      "summary": "起止日期切换与区间高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平滑切"
+        },
+        {
+          "key": "b",
+          "name": "淡入缩放"
+        },
+        {
+          "key": "c",
+          "name": "胶囊蔓延"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "number": "36",
+      "slug": "otp-input",
+      "title": "验证码 / OTP 分格输入",
+      "titleEn": "OTP Input",
+      "category": "form",
+      "summary": "分格验证码的聚焦与填入反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐格弹跳"
+        },
+        {
+          "key": "b",
+          "name": "聚焦光晕"
+        },
+        {
+          "key": "c",
+          "name": "极速响应"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "number": "37",
+      "slug": "range-stepper",
+      "title": "双端范围滑块 & 步进器",
+      "titleEn": "Range Slider & Stepper",
+      "category": "form",
+      "summary": "区间拖动与步进增减的跟手反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "气泡跟手"
+        },
+        {
+          "key": "b",
+          "name": "刻度磁吸"
+        },
+        {
+          "key": "c",
+          "name": "弹性阻尼"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "number": "38",
+      "slug": "star-emoji-rating",
+      "title": "星级评分 & 表情反馈",
+      "titleEn": "Star & Emoji Rating",
+      "category": "form",
+      "summary": "评分点亮与表情联动。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "波浪微粒"
+        },
+        {
+          "key": "b",
+          "name": "弹性放大"
+        },
+        {
+          "key": "c",
+          "name": "表情联动"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "number": "39",
+      "slug": "password-strength",
+      "title": "密码显隐 & 强度能量条",
+      "titleEn": "Password Strength",
+      "category": "form",
+      "summary": "显隐切换与强度条推进。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "分段推进"
+        },
+        {
+          "key": "b",
+          "name": "柔光渐进"
+        },
+        {
+          "key": "c",
+          "name": "弹性跳变"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "number": "03",
+      "slug": "sliding-tabs",
+      "title": "滑块 Tab 导航",
+      "titleEn": "Sliding Tabs",
+      "category": "nav",
+      "summary": "标签指示条在选项间滑动。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "胶囊滑动"
+        },
+        {
+          "key": "b",
+          "name": "下划线滑动"
+        },
+        {
+          "key": "c",
+          "name": "键盘零延迟"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "number": "04",
+      "slug": "origin-dropdown",
+      "title": "源点感知下拉菜单",
+      "titleEn": "Origin Dropdown",
+      "category": "nav",
+      "summary": "菜单从触发点展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "垂直下滑"
+        },
+        {
+          "key": "c",
+          "name": "轻盈淡入"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "number": "05",
+      "slug": "glide-tooltip",
+      "title": "丝滑横移 Tooltip",
+      "titleEn": "Glide Tooltip",
+      "category": "nav",
+      "summary": "提示在相邻目标间横移。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "跳过延迟"
+        },
+        {
+          "key": "b",
+          "name": "弹簧弹出"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "number": "17",
+      "slug": "context-cmdk",
+      "title": "右键菜单与 ⌘K 面板",
+      "titleEn": "Context Menu & Command Palette",
+      "category": "nav",
+      "summary": "右键菜单与命令面板的打开方式。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "平滑下滑"
+        },
+        {
+          "key": "c",
+          "name": "零延迟瞬开"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "number": "18",
+      "slug": "collapsible-sidebar",
+      "title": "可折叠侧栏与拖拽分栏",
+      "titleEn": "Collapsible Sidebar",
+      "category": "nav",
+      "summary": "侧栏收起与分栏拖拽。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑收起"
+        },
+        {
+          "key": "b",
+          "name": "悬浮展开"
+        },
+        {
+          "key": "c",
+          "name": "拖拽分栏"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "number": "29",
+      "slug": "sidebar-submenu",
+      "title": "侧边栏折叠与子菜单",
+      "titleEn": "Sidebar Submenu",
+      "category": "nav",
+      "summary": "侧栏子菜单伸缩。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑伸缩"
+        },
+        {
+          "key": "b",
+          "name": "弹性阻尼"
+        },
+        {
+          "key": "c",
+          "name": "极速切换"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "number": "30",
+      "slug": "workspace-tabs",
+      "title": "多标签页工作区（Workspace Tabs）",
+      "titleEn": "Workspace Tabs",
+      "category": "nav",
+      "summary": "工作区标签增删与重排。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性重排"
+        },
+        {
+          "key": "b",
+          "name": "平滑补位"
+        },
+        {
+          "key": "c",
+          "name": "极速切换"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "number": "31",
+      "slug": "sticky-nav-progress",
+      "title": "吸顶导航收缩 & 阅读进度条",
+      "titleEn": "Sticky Nav & Progress",
+      "category": "nav",
+      "summary": "滚动后导航收缩并显示阅读进度。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "收缩毛玻璃"
+        },
+        {
+          "key": "b",
+          "name": "浮动胶囊"
+        },
+        {
+          "key": "c",
+          "name": "极简线条"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "number": "32",
+      "slug": "nested-context-menu",
+      "title": "右键上下文菜单（二级子菜单）",
+      "titleEn": "Nested Context Menu",
+      "category": "nav",
+      "summary": "二级子菜单从坐标源点展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "坐标源点"
+        },
+        {
+          "key": "b",
+          "name": "垂直滑出"
+        },
+        {
+          "key": "c",
+          "name": "轻盈淡入"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "number": "33",
+      "slug": "breadcrumb-collapse",
+      "title": "面包屑与路径折叠",
+      "titleEn": "Breadcrumb Collapse",
+      "category": "nav",
+      "summary": "路径过长时折叠与展开。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平展开"
+        },
+        {
+          "key": "b",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "c",
+          "name": "淡入切换"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "number": "06",
+      "slug": "sonner-toast",
+      "title": "Sonner 级三层景深 Toast",
+      "titleEn": "Stacked Toast",
+      "category": "overlay",
+      "summary": "多层通知的叠放与进出。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "景深叠放"
+        },
+        {
+          "key": "b",
+          "name": "右侧滑入"
+        },
+        {
+          "key": "c",
+          "name": "顶部弹出"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "number": "07",
+      "slug": "origin-modal",
+      "title": "弹窗（含按钮源点弹出）& 长按删除",
+      "titleEn": "Origin Modal",
+      "category": "overlay",
+      "summary": "对话框从按钮源点或中心出现。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "按钮源点"
+        },
+        {
+          "key": "b",
+          "name": "中心缩放"
+        },
+        {
+          "key": "c",
+          "name": "底部上滑"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "number": "08",
+      "slug": "depth-drawer",
+      "title": "景深缩放抽屉 Drawer",
+      "titleEn": "Depth Drawer",
+      "category": "overlay",
+      "summary": "抽屉带景深缩放进出。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "底部景深拖拽"
+        },
+        {
+          "key": "b",
+          "name": "右侧滑出"
+        },
+        {
+          "key": "c",
+          "name": "轻量淡入"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "number": "12",
+      "slug": "skeleton-loading",
+      "title": "骨架屏与内容加载",
+      "titleEn": "Skeleton Loading",
+      "category": "overlay",
+      "summary": "内容到达前的占位加载。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "流光扫过"
+        },
+        {
+          "key": "b",
+          "name": "呼吸脉冲"
+        },
+        {
+          "key": "c",
+          "name": "模糊渐清"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "number": "45",
+      "slug": "confirm-hovercard",
+      "title": "气泡确认框 & 富内容悬浮卡",
+      "titleEn": "Confirm & Hover Card",
+      "category": "overlay",
+      "summary": "确认气泡与富内容悬浮卡。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "弹性浮现"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "number": "46",
+      "slug": "product-tour",
+      "title": "新手引导聚光灯（Product Tour）",
+      "titleEn": "Product Tour Spotlight",
+      "category": "overlay",
+      "summary": "引导步骤间的聚光平移。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑平移"
+        },
+        {
+          "key": "b",
+          "name": "弹性聚焦"
+        },
+        {
+          "key": "c",
+          "name": "缩放切换"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "number": "47",
+      "slug": "notification-center",
+      "title": "通知中心消息列表",
+      "titleEn": "Notification Center",
+      "category": "overlay",
+      "summary": "通知消除、折叠与归档。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "左滑消除"
+        },
+        {
+          "key": "b",
+          "name": "折叠收起"
+        },
+        {
+          "key": "c",
+          "name": "淡出归档"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "number": "48",
+      "slug": "loading-progress-pill",
+      "title": "加载态 & 环形进度 & 状态胶囊",
+      "titleEn": "Loading & Progress Pill",
+      "category": "overlay",
+      "summary": "环形进度、脉冲与骨架加载。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "环形绘制"
+        },
+        {
+          "key": "b",
+          "name": "脉冲波纹"
+        },
+        {
+          "key": "c",
+          "name": "骨架流光"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "number": "09",
+      "slug": "accordion",
+      "title": "手风琴与折叠面板",
+      "titleEn": "Accordion",
+      "category": "data",
+      "summary": "折叠面板展开与内容滑入。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑展开"
+        },
+        {
+          "key": "b",
+          "name": "内容滑入"
+        },
+        {
+          "key": "c",
+          "name": "弹性回弹"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "number": "10",
+      "slug": "flip-list",
+      "title": "列表增删与 FLIP 重排",
+      "titleEn": "FLIP List Reorder",
+      "category": "data",
+      "summary": "列表增删时的位置补间。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "FLIP 丝滑"
+        },
+        {
+          "key": "b",
+          "name": "交错浮现"
+        },
+        {
+          "key": "c",
+          "name": "瞬时重排"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "number": "11",
+      "slug": "odometer-progress",
+      "title": "真·纵轴滚轮数字 & 进度条",
+      "titleEn": "Odometer & Progress",
+      "category": "data",
+      "summary": "数字滚轮与进度推进。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "纵轴滚轮"
+        },
+        {
+          "key": "b",
+          "name": "缓动计数"
+        },
+        {
+          "key": "c",
+          "name": "瞬时更新"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "number": "13",
+      "slug": "card-hover",
+      "title": "卡片悬停交互",
+      "titleEn": "Card Hover",
+      "category": "data",
+      "summary": "卡片悬停的聚光、倾斜与上浮。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "聚光灯"
+        },
+        {
+          "key": "b",
+          "name": "3D 轻倾"
+        },
+        {
+          "key": "c",
+          "name": "边框上浮"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "number": "40",
+      "slug": "interactive-charts",
+      "title": "交互式图表（柱状 / 折线 / 环形）",
+      "titleEn": "Interactive Charts",
+      "category": "data",
+      "summary": "柱、线、环三类图表入场。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "柱状插值"
+        },
+        {
+          "key": "b",
+          "name": "折线绘制"
+        },
+        {
+          "key": "c",
+          "name": "环形进度"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "number": "41",
+      "slug": "table-sort-expand",
+      "title": "表格排序 & 行展开详情",
+      "titleEn": "Table Sort & Expand",
+      "category": "data",
+      "summary": "表格排序与行详情展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "抽屉展开"
+        },
+        {
+          "key": "b",
+          "name": "柔和淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速切排"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "number": "42",
+      "slug": "kanban-drag",
+      "title": "看板拖拽分栏（Kanban）",
+      "titleEn": "Kanban Drag",
+      "category": "data",
+      "summary": "看板卡片拖拽与落位。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "抬升阴影"
+        },
+        {
+          "key": "b",
+          "name": "倾斜跟手"
+        },
+        {
+          "key": "c",
+          "name": "极速落位"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "number": "43",
+      "slug": "stepper-timeline",
+      "title": "步骤条与时间轴（Stepper）",
+      "titleEn": "Stepper Timeline",
+      "category": "data",
+      "summary": "步骤连线绘制与高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "连线绘制"
+        },
+        {
+          "key": "b",
+          "name": "脉冲高亮"
+        },
+        {
+          "key": "c",
+          "name": "极速跳转"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "number": "44",
+      "slug": "pull-refresh",
+      "title": "下拉刷新 & 加载更多",
+      "titleEn": "Pull to Refresh",
+      "category": "data",
+      "summary": "下拉阻尼与列表渐进插入。",
+      "bestFor": [
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "橡皮筋阻尼"
+        },
+        {
+          "key": "b",
+          "name": "旋转刷新"
+        },
+        {
+          "key": "c",
+          "name": "渐进插入"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "number": "49",
+      "slug": "lightbox",
+      "title": "图片灯箱（Lightbox）",
+      "titleEn": "Lightbox",
+      "category": "media",
+      "summary": "图片原位放大与切换。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "原位放大"
+        },
+        {
+          "key": "b",
+          "name": "景深淡入"
+        },
+        {
+          "key": "c",
+          "name": "胶片切换"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "number": "50",
+      "slug": "depth-carousel",
+      "title": "景深轮播图（Carousel）",
+      "titleEn": "Depth Carousel",
+      "category": "media",
+      "summary": "轮播的景深、惯性与交叉淡入。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "3D景深"
+        },
+        {
+          "key": "b",
+          "name": "惯性平推"
+        },
+        {
+          "key": "c",
+          "name": "交叉淡入"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "number": "51",
+      "slug": "before-after",
+      "title": "前后对比滑块（Before / After）",
+      "titleEn": "Before / After Slider",
+      "category": "media",
+      "summary": "对比滑块跟手与回弹。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸中点"
+        },
+        {
+          "key": "b",
+          "name": "丝滑跟手"
+        },
+        {
+          "key": "c",
+          "name": "弹性回弹"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "number": "52",
+      "slug": "selection-popover",
+      "title": "划词悬浮工具栏（Selection Popover）",
+      "titleEn": "Selection Popover",
+      "category": "media",
+      "summary": "划词后工具栏弹出。",
+      "bestFor": [
+        "ai-app",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点弹出"
+        },
+        {
+          "key": "b",
+          "name": "上浮淡入"
+        },
+        {
+          "key": "c",
+          "name": "弹性展开"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "number": "53",
+      "slug": "ai-stream-think",
+      "title": "AI 流式输出 & 思考过程折叠",
+      "titleEn": "AI Stream & Thinking",
+      "category": "ai",
+      "summary": "模型输出与思考过程的呈现。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "柔光流式"
+        },
+        {
+          "key": "b",
+          "name": "逐词打字"
+        },
+        {
+          "key": "c",
+          "name": "区块渐显"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "number": "54",
+      "slug": "ai-input-voice",
+      "title": "AI 输入框动态增高 & 语音声波",
+      "titleEn": "AI Input & Voice Wave",
+      "category": "ai",
+      "summary": "输入增高与语音波纹。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "声波律动"
+        },
+        {
+          "key": "b",
+          "name": "呼吸光环"
+        },
+        {
+          "key": "c",
+          "name": "极简脉冲"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "number": "55",
+      "slug": "collab-cursors",
+      "title": "实时协作光标 & 在线头像栈",
+      "titleEn": "Collab Cursors",
+      "category": "ai",
+      "summary": "协作光标插值与头像栈。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑插值"
+        },
+        {
+          "key": "b",
+          "name": "弹性散开"
+        },
+        {
+          "key": "c",
+          "name": "脉冲在线"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "number": "56",
+      "slug": "autosave-pill",
+      "title": "自动保存状态胶囊（Autosave Pill）",
+      "titleEn": "Autosave Pill",
+      "category": "ai",
+      "summary": "保存中与已保存的形态切换。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "形态融合"
+        },
+        {
+          "key": "b",
+          "name": "翻转切换"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "number": "19",
+      "slug": "dynamic-island",
+      "title": "灵动岛形态融合（Dynamic Island）",
+      "titleEn": "Dynamic Island",
+      "category": "pro",
+      "summary": "胶囊形态融合与状态切换。",
+      "bestFor": [
+        "ai-app",
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "物理形变"
+        },
+        {
+          "key": "b",
+          "name": "快速切换"
+        },
+        {
+          "key": "c",
+          "name": "慢动作细看"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "number": "20",
+      "slug": "shared-element-flip",
+      "title": "共享元素卡片变形（Shared-Element FLIP）",
+      "titleEn": "Shared-Element FLIP",
+      "category": "pro",
+      "summary": "卡片原位拉伸到详情。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "原位拉伸"
+        },
+        {
+          "key": "b",
+          "name": "缩放淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速响应"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "number": "21",
+      "slug": "macos-dock",
+      "title": "macOS 物理放大停靠栏（Dock）",
+      "titleEn": "macOS Dock",
+      "category": "pro",
+      "summary": "停靠栏余弦放大。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "余弦波浪"
+        },
+        {
+          "key": "b",
+          "name": "大幅放大"
+        },
+        {
+          "key": "c",
+          "name": "克制微放"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "number": "22",
+      "slug": "swipe-stack",
+      "title": "物理拖拽甩卡堆（Swipe Stack）",
+      "titleEn": "Swipe Stack",
+      "category": "pro",
+      "summary": "卡片拖拽甩出与回正。",
+      "bestFor": [
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "旋转甩出"
+        },
+        {
+          "key": "b",
+          "name": "平移切卡"
+        },
+        {
+          "key": "c",
+          "name": "弹性回正"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "number": "23",
+      "slug": "magnetic-decrypt",
+      "title": "双层磁吸视差 + 字符解密",
+      "titleEn": "Magnetic Parallax + Decrypt",
+      "category": "pro",
+      "summary": "磁吸视差与字符解密组合。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸+解密"
+        },
+        {
+          "key": "b",
+          "name": "纯强磁吸"
+        },
+        {
+          "key": "c",
+          "name": "纯字符解密"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "number": "24",
+      "slug": "parabolic-add-cart",
+      "title": "加购真实抛物线飞入",
+      "titleEn": "Parabolic Add to Cart",
+      "category": "pro",
+      "summary": "商品沿抛物线飞入购物车。",
+      "bestFor": [
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "高抛物线"
+        },
+        {
+          "key": "b",
+          "name": "低弧直飞"
+        },
+        {
+          "key": "c",
+          "name": "多粒连发"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "number": "25",
+      "slug": "batch-bar-expand",
+      "title": "后台表格批量浮条 + 行展开",
+      "titleEn": "Batch Bar + Row Expand",
+      "category": "pro",
+      "summary": "批量操作浮条与行展开。",
+      "bestFor": [
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "底部弹起"
+        },
+        {
+          "key": "b",
+          "name": "缩放浮现"
+        },
+        {
+          "key": "c",
+          "name": "柔和淡入"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "number": "26",
+      "slug": "slide-to-confirm",
+      "title": "跟手滑动解锁确认（Slide-to-Confirm）",
+      "titleEn": "Slide to Confirm",
+      "category": "pro",
+      "summary": "滑动确认与触发反馈。",
+      "bestFor": [
+        "ecommerce",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性回弹"
+        },
+        {
+          "key": "b",
+          "name": "线性跟手"
+        },
+        {
+          "key": "c",
+          "name": "触发烟花"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "number": "27",
+      "slug": "holo-foil-card",
+      "title": "3D 全息箔片卡（Apple / Stripe 级）",
+      "titleEn": "Holographic Foil Card",
+      "category": "pro",
+      "summary": "全息箔片与 3D 倾斜。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "彩虹全息"
+        },
+        {
+          "key": "b",
+          "name": "强烈 3D"
+        },
+        {
+          "key": "c",
+          "name": "极简微光"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "number": "28",
+      "slug": "canvas-confetti",
+      "title": "物理重力彩带烟花（Canvas Physics）",
+      "titleEn": "Canvas Confetti Physics",
+      "category": "pro",
+      "summary": "重力彩带与礼花粒子。",
+      "bestFor": [
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "喷泉彩带"
+        },
+        {
+          "key": "b",
+          "name": "全向礼花"
+        },
+        {
+          "key": "c",
+          "name": "金粉微粒"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "number": "57",
+      "slug": "bento-spotlight-grid",
+      "title": "Bento 聚光灯网格（Spotlight Grid）",
+      "titleEn": "Bento Spotlight Grid",
+      "category": "pro",
+      "summary": "便当网格聚光与流光。",
+      "bestFor": [
+        "brand-landing",
+        "ai-app",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "边框流光"
+        },
+        {
+          "key": "b",
+          "name": "柔和光斑"
+        },
+        {
+          "key": "c",
+          "name": "极光色彩"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "number": "58",
+      "slug": "gooey-fab",
+      "title": "液态粘滞悬浮菜单（Gooey FAB）",
+      "titleEn": "Gooey FAB",
+      "category": "pro",
+      "summary": "液态粘滞的悬浮菜单展开。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "液态粘滞"
+        },
+        {
+          "key": "b",
+          "name": "扇形弹射"
+        },
+        {
+          "key": "c",
+          "name": "水平展开"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "number": "59",
+      "slug": "scroll-word-parallax",
+      "title": "滚动驱动逐词高亮 & 视差揭示",
+      "titleEn": "Scroll Words & Parallax",
+      "category": "pro",
+      "summary": "滚动驱动的逐词点亮与视差。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐词点亮"
+        },
+        {
+          "key": "b",
+          "name": "视差上浮"
+        },
+        {
+          "key": "c",
+          "name": "缩放揭示"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "number": "60",
+      "slug": "reorder-grid",
+      "title": "物理网格拖拽排序（Reorder Grid）",
+      "titleEn": "Reorder Grid",
+      "category": "pro",
+      "summary": "网格拖拽让位与落位。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性让位"
+        },
+        {
+          "key": "b",
+          "name": "磁吸落位"
+        },
+        {
+          "key": "c",
+          "name": "极速重排"
+        }
+      ]
+    }
+  ]
+}

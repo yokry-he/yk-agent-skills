@@ -6,7 +6,11 @@
   "performanceBudget": "high",
   "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
   "durationMs": 560,
-  "spring": { "stiffness": 180, "damping": 18, "mass": 1.1 },
+  "spring": {
+    "stiffness": 180,
+    "damping": 18,
+    "mass": 1.1
+  },
   "selectedIds": [
     "holographic-card",
     "magnetic-cta",
@@ -14,5 +18,30 @@
     "hover-lift",
     "split-flap-board"
   ],
-  "avoidNotes": "展馆可以更敢用材质与主视觉，但仍只保留一个 Signature。避免自动保存、骨架微光和图表描线这类工具型反馈。粒子与闪电不要和全息卡片同时作为主视觉。"
+  "avoidNotes": "展馆可以更敢用材质与主视觉，但仍只保留一个 Signature。避免自动保存、骨架微光和图表描线这类工具型反馈。粒子与闪电不要和全息卡片同时作为主视觉。",
+  "globalMotion": {
+    "curvePreset": "Expressive",
+    "cubicBezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "durationScale": 1.4,
+    "spring": {
+      "stiffness": 180,
+      "damping": 18,
+      "mass": 1.1
+    }
+  },
+  "recommendedComponents": {
+    "13": "b",
+    "19": "a",
+    "20": "a",
+    "21": "a",
+    "22": "a",
+    "23": "a",
+    "27": "a",
+    "28": "a",
+    "50": "a",
+    "57": "c",
+    "58": "a",
+    "59": "b",
+    "60": "a"
+  }
 }

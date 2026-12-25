@@ -347,10 +347,137 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    @media (max-width: 720px) {
-      .top-inner, .filters, .grid, .budget, .summary-inner { width: min(1180px, calc(100% - 20px)); }
-      .preview { height: 156px; }
+
+    :root {
+      --yk-ease: cubic-bezier(0.2, 0, 0, 1);
+      --yk-dur-scale: 1;
+      --yk-dur-fast: calc(120ms * var(--yk-dur-scale));
+      --yk-dur-base: calc(220ms * var(--yk-dur-scale));
+      --yk-dur-slow: calc(420ms * var(--yk-dur-scale));
     }
+    .main-tabs, .console, .comp-filters, .comp-grid, .tab-panel { width: min(1180px, calc(100% - 32px)); margin-left: auto; margin-right: auto; }
+    .main-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 0; }
+    .main-tab { border: 1px solid var(--line); background: var(--bg-soft); color: var(--muted); border-radius: 999px; padding: 8px 14px; }
+    .main-tab.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .tab-panel[hidden] { display: none !important; }
+    .console {
+      margin-top: 14px; background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 10px;
+    }
+    .console h2 { margin: 0; font-size: 13px; font-weight: 620; }
+    .console-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .console-row label { color: var(--muted); font-size: 12px; }
+    .comp-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 16px 0 8px; }
+    .comp-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 14px; padding: 8px 0 24px;
+    }
+    .comp-card {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0;
+    }
+    .comp-card.is-selected { border-color: color-mix(in srgb, var(--accent-2) 55%, var(--line)); }
+    .cprev {
+      position: relative; height: 168px; overflow: hidden;
+      background: radial-gradient(1200px 200px at 10% -20%, rgba(147,197,253,.12), transparent 50%), var(--bg-soft);
+      display: grid; place-items: center; padding: 12px;
+    }
+    .cprev * { transition-timing-function: var(--yk-ease); }
+    .var-row { display: flex; gap: 6px; }
+    .var-btn {
+      flex: 1; border: 1px solid var(--line); background: var(--bg-soft); border-radius: 8px;
+      padding: 6px 4px; font-size: 11px; color: var(--muted);
+    }
+    .var-btn.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .mini { border: 0; border-radius: 10px; padding: 8px 12px; background: var(--text); color: var(--bg); }
+    .mini:active { transform: scale(.96); }
+    .c-btn { transition: transform var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="b"] .c-btn { position: relative; overflow: hidden; }
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.35); transform: scale(0); animation: ripple var(--yk-dur-slow) var(--yk-ease) forwards; pointer-events: none; }
+    @keyframes ripple { to { transform: scale(8); opacity: 0; } }
+    .c-switch { width: 52px; height: 30px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--line); position: relative; }
+    .c-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--text); transition: transform var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="a"] .c-switch.is-on i { transform: translateX(22px) scaleX(1.15); }
+    .c-switch.is-on i { transform: translateX(22px); }
+    .c-tabs { display: flex; gap: 4px; background: var(--bg-elev); padding: 4px; border-radius: 12px; position: relative; }
+    .c-tabs button { border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; color: var(--muted); position: relative; z-index: 1; font-size: 12px; }
+    .c-tabs button.is-on { color: var(--text); }
+    .c-ink { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 40px; background: var(--bg-soft); border-radius: 8px; transition: transform var(--yk-dur-base) var(--yk-ease), width var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="b"] .c-ink { top: auto; height: 2px; bottom: 4px; background: var(--accent-2); }
+    .cprev[data-var="c"] .c-ink { transition: none; }
+    .c-pop { position: relative; }
+    .c-menu { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%) scale(.86); opacity: 0; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font-size: 11px; white-space: nowrap; transition: transform var(--yk-dur-base) var(--yk-ease), opacity var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="b"] .c-menu { transform: translateX(-50%) translateY(-6px); }
+    .cprev[data-var="c"] .c-menu { transform: translateX(-50%); }
+    .c-menu.is-on { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+    .c-toastbox { display: grid; gap: 4px; width: 140px; }
+    .c-toast { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 11px; opacity: 0; transform: translateY(8px) scale(.96); transition: all var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="b"] .c-toast { transform: translateX(16px); }
+    .cprev[data-var="c"] .c-toast { transform: translateY(-10px); }
+    .c-toast.is-on { opacity: 1; transform: none; }
+    .c-modal { width: 120px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 11px; opacity: 0; transform: scale(.8); transition: all var(--yk-dur-base) var(--yk-ease); }
+    .cprev[data-var="c"] .c-modal { transform: translateY(16px); }
+    .c-modal.is-on { opacity: 1; transform: none; }
+    .c-drawer { width: 86%; height: 54px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px 12px 0 0; transform: translateY(24px); opacity: .4; transition: all var(--yk-dur-base) var(--yk-ease); font-size: 11px; padding: 8px; }
+    .cprev[data-var="b"] .c-drawer { transform: translateX(24px); }
+    .cprev[data-var="c"] .c-drawer { transform: none; opacity: 0; }
+    .c-drawer.is-on { transform: none; opacity: 1; }
+    .c-acc { width: 86%; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .c-acc b { display: block; padding: 8px 10px; font-size: 12px; }
+    .c-acc span { display: block; max-height: 0; overflow: hidden; padding: 0 10px; font-size: 11px; color: var(--muted); transition: max-height var(--yk-dur-base) var(--yk-ease), padding var(--yk-dur-base) var(--yk-ease); }
+    .c-acc.is-on span { max-height: 48px; padding: 0 10px 8px; }
+    .c-list { width: 86%; display: grid; gap: 4px; }
+    .c-list i { display: block; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 11px; font-style: normal; transition: transform var(--yk-dur-base) var(--yk-ease), opacity var(--yk-dur-base) var(--yk-ease); }
+    .c-odo { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .c-skel { width: 80%; display: grid; gap: 6px; }
+    .c-skel b, .c-skel span { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--bg-elev), color-mix(in srgb, var(--text) 14%, var(--bg-elev)), var(--bg-elev)); background-size: 200% 100%; animation: shimmer calc(1.4s * var(--yk-dur-scale)) linear infinite; }
+    .cprev[data-var="b"] .c-skel b, .cprev[data-var="b"] .c-skel span { animation: pulse 1.2s ease-in-out infinite; }
+    .cprev[data-var="c"] .c-skel { filter: blur(3px); animation: unblur var(--yk-dur-slow) var(--yk-ease) forwards; }
+    @keyframes pulse { 50% { opacity: .45; } }
+    @keyframes unblur { to { filter: blur(0); } }
+    .c-card { width: 120px; height: 72px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--line); transition: transform var(--yk-dur-base) var(--yk-ease), box-shadow var(--yk-dur-base) var(--yk-ease); position: relative; overflow: hidden; }
+    .c-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .cprev[data-var="b"] .c-card:hover { transform: perspective(400px) rotateX(8deg) rotateY(-8deg); }
+    .c-shake.is-bad { animation: shake var(--yk-dur-base) var(--yk-ease); }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .c-otp { display: flex; gap: 4px; }
+    .c-otp i { width: 22px; height: 28px; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: 12px; background: var(--bg-elev); }
+    .c-otp i.is-on { border-color: var(--accent-2); transform: translateY(-2px); transition: transform var(--yk-dur-fast) var(--yk-ease); }
+    .c-range { width: 80%; }
+    .c-stars { display: flex; gap: 4px; font-size: 18px; }
+    .c-stars button { border: 0; background: transparent; color: var(--faint); }
+    .c-stars button.is-on { color: #fbbf24; transform: scale(1.12); }
+    .c-bar { width: 80%; height: 8px; border-radius: 99px; background: var(--bg-elev); overflow: hidden; }
+    .c-bar i { display: block; height: 100%; width: 20%; background: var(--accent-2); transition: width var(--yk-dur-base) var(--yk-ease); }
+    .c-island { width: 72px; height: 28px; border-radius: 999px; background: #111; color: #fff; display: grid; place-items: center; font-size: 11px; transition: width var(--yk-dur-slow) var(--yk-ease), height var(--yk-dur-slow) var(--yk-ease), border-radius var(--yk-dur-slow) var(--yk-ease); }
+    .c-island.is-on { width: 140px; height: 44px; border-radius: 18px; }
+    .c-dock { display: flex; gap: 6px; align-items: end; }
+    .c-dock i { width: 22px; height: 22px; border-radius: 7px; background: var(--accent-2); display: block; transition: transform var(--yk-dur-fast) var(--yk-ease); }
+    .c-stack { position: relative; width: 90px; height: 70px; }
+    .c-stack i { position: absolute; inset: 0; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--line); transition: transform var(--yk-dur-base) var(--yk-ease); }
+    .c-holo { width: 120px; height: 76px; border-radius: 12px; background: linear-gradient(135deg,#334155,#0f172a); position: relative; overflow: hidden; transform-style: preserve-3d; }
+    .c-holo::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent, #67e8f9, #c4b5fd, transparent); mix-blend-mode: screen; opacity: .7; }
+    .c-fab { position: relative; width: 120px; height: 90px; }
+    .c-fab .main { position: absolute; right: 8px; bottom: 8px; }
+    .c-fab .sat { position: absolute; right: 8px; bottom: 8px; opacity: 0; transform: scale(.4); transition: all var(--yk-dur-base) var(--yk-ease); }
+    .c-fab.is-on .sat:nth-child(2) { opacity: 1; transform: translate(-36px, -8px); }
+    .c-fab.is-on .sat:nth-child(3) { opacity: 1; transform: translate(-8px, -36px); }
+    .c-words span { color: var(--faint); transition: color var(--yk-dur-fast) var(--yk-ease); }
+    .c-words span.is-on { color: var(--text); }
+    .c-grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 110px; }
+    .c-grid4 i { height: 28px; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--line); display: block; }
+    .c-slide { width: 86%; height: 32px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--line); position: relative; overflow: hidden; }
+    .c-slide i { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--text); }
+    .c-chart { display: flex; align-items: end; gap: 6px; height: 70px; }
+    .c-chart i { width: 14px; background: var(--accent-2); border-radius: 4px 4px 0 0; transition: height var(--yk-dur-slow) var(--yk-ease); }
+    .c-ba { width: 86%; height: 70px; border-radius: 10px; overflow: hidden; position: relative; background: linear-gradient(90deg,#334155 50%, #93c5fd 50%); }
+    .c-ba input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; }
+    .c-cursor { width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: #f472b6; position: absolute; transition: left var(--yk-dur-base) var(--yk-ease), top var(--yk-dur-base) var(--yk-ease); }
+    @media (max-width: 720px) {
+      .main-tabs, .console, .comp-filters, .comp-grid, .tab-panel { width: min(1180px, calc(100% - 20px)); }
+      .cprev { height: 156px; }
+    }
+
   </style>
 </head>
 <body>
@@ -360,13 +487,17 @@
         <div class="brand-row">
           <div class="brand">
             <strong>YK Motion Picker</strong>
-            <span>先预览，再选定。1 个主视觉 · 3–5 个手感 · 1 条曲线</span>
+            <span>先预览，再选定。28 个亮点特效 · 60 个系统组件 × 3 变体</span>
           </div>
           <button class="theme-btn" id="themeBtn" type="button">浅色</button>
         </div>
         <div class="controls">
           <div class="pills" id="presetPills"></div>
-          <div class="curve-row">
+          <div class="main-tabs" id="mainTabs">
+            <button class="main-tab is-on" data-main-tab="fx" type="button">视觉与亮点特效（28）</button>
+            <button class="main-tab" data-main-tab="comp" type="button">系统组件交互（60 × 3 变体）</button>
+          </div>
+          <div class="curve-row" id="fxCurveRow">
             <label for="curveSelect">曲线</label>
             <select id="curveSelect">
               <option value="cubic-bezier(0.2, 0, 0, 1)">Linear snappy</option>
@@ -383,6 +514,7 @@
       </div>
     </header>
 
+    <div class="tab-panel" id="tabFx">
     <section class="budget" id="budgetBar">
       <div class="budget-metrics">
         <div class="metric">主视觉 <b id="sigCount">0/1</b></div>
@@ -400,6 +532,29 @@
     </div>
 
     <main class="grid" id="grid"></main>
+    </div>
+
+    <div class="tab-panel" id="tabComp" hidden>
+      <section class="console" id="motionConsole">
+        <h2>Global Motion Curve & Duration Console</h2>
+        <div class="console-row">
+          <label for="curvePreset">曲线预设</label>
+          <select id="curvePreset">
+            <option value="Crisp">Crisp</option>
+            <option value="Apple Spring">Apple Spring</option>
+            <option value="Expressive">Expressive</option>
+            <option value="Snappy">Snappy</option>
+          </select>
+          <label for="scaleRange">时长倍率 <b id="scaleLabel">1×</b></label>
+          <input id="scaleRange" type="range" min="0.5" max="2" step="0.05" value="1" />
+        </div>
+      </section>
+      <div class="comp-filters">
+        <div class="chips" id="compCatChips"></div>
+        <input class="search" id="compSearch" placeholder="搜索组件" />
+      </div>
+      <main class="comp-grid" id="compGrid"></main>
+    </div>
   </div>
 
   <footer class="summary-bar">
@@ -419,7 +574,7 @@
         <button class="ghost" id="closeExport" type="button">关闭</button>
       </header>
       <div class="export-tabs">
-        <button class="tab is-on" data-tab="json" type="button">配置 JSON</button>
+        <button class="tab is-on" data-tab="json" type="button">motion.config.json</button>
         <button class="tab" data-tab="css" type="button">motion.tokens.css</button>
         <button class="tab" data-tab="prompt" type="button">AI 落地指令</button>
       </div>
@@ -976,7 +1131,31 @@
       "ai-streaming",
       "thinking-indicator"
     ],
-    "avoidNotes": "AI 产品要把等待和输出过程做清楚。避免彩纸、飞入购物车、翻牌和程序闪电。液态玻璃可以作为唯一主视觉，不要再叠粒子星座。"
+    "avoidNotes": "AI 产品要把等待和输出过程做清楚。避免彩纸、飞入购物车、翻牌和程序闪电。液态玻璃可以作为唯一主视觉，不要再叠粒子星座。",
+    "globalMotion": {
+      "curvePreset": "Apple Spring",
+      "cubicBezier": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "durationScale": 1.0,
+      "spring": {
+        "stiffness": 340,
+        "damping": 28,
+        "mass": 0.9
+      }
+    },
+    "recommendedComponents": {
+      "01": "a",
+      "03": "a",
+      "04": "a",
+      "06": "a",
+      "07": "a",
+      "12": "c",
+      "36": "b",
+      "45": "a",
+      "53": "a",
+      "54": "b",
+      "55": "a",
+      "56": "a"
+    }
   },
   "brand-landing": {
     "id": "brand-landing",
@@ -998,7 +1177,31 @@
       "hover-lift",
       "scroll-word-highlight"
     ],
-    "avoidNotes": "官网只保留一个主视觉。避免飞入购物车、自动保存胶囊和密排后台加载骨架。滚动叙事可以有，但不要叠多层粒子与闪电。"
+    "avoidNotes": "官网只保留一个主视觉。避免飞入购物车、自动保存胶囊和密排后台加载骨架。滚动叙事可以有，但不要叠多层粒子与闪电。",
+    "globalMotion": {
+      "curvePreset": "Expressive",
+      "cubicBezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "durationScale": 1.2,
+      "spring": {
+        "stiffness": 260,
+        "damping": 24,
+        "mass": 1
+      }
+    },
+    "recommendedComponents": {
+      "01": "c",
+      "03": "b",
+      "05": "b",
+      "09": "a",
+      "13": "a",
+      "20": "a",
+      "31": "a",
+      "49": "a",
+      "50": "a",
+      "52": "b",
+      "57": "b",
+      "59": "a"
+    }
   },
   "creative-showcase": {
     "id": "creative-showcase",
@@ -1020,7 +1223,32 @@
       "hover-lift",
       "split-flap-board"
     ],
-    "avoidNotes": "展馆可以更敢用材质与主视觉，但仍只保留一个 Signature。避免自动保存、骨架微光和图表描线这类工具型反馈。粒子与闪电不要和全息卡片同时作为主视觉。"
+    "avoidNotes": "展馆可以更敢用材质与主视觉，但仍只保留一个 Signature。避免自动保存、骨架微光和图表描线这类工具型反馈。粒子与闪电不要和全息卡片同时作为主视觉。",
+    "globalMotion": {
+      "curvePreset": "Expressive",
+      "cubicBezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "durationScale": 1.4,
+      "spring": {
+        "stiffness": 180,
+        "damping": 18,
+        "mass": 1.1
+      }
+    },
+    "recommendedComponents": {
+      "13": "b",
+      "19": "a",
+      "20": "a",
+      "21": "a",
+      "22": "a",
+      "23": "a",
+      "27": "a",
+      "28": "a",
+      "50": "a",
+      "57": "c",
+      "58": "a",
+      "59": "b",
+      "60": "a"
+    }
   },
   "ecommerce": {
     "id": "ecommerce",
@@ -1042,7 +1270,31 @@
       "sonner-toast",
       "fly-to-cart"
     ],
-    "avoidNotes": "电商优先加购与结算反馈。避免极光、全息、粒子和闪电这类高成本主视觉。彩纸只在支付成功时短促出现，不要常驻。"
+    "avoidNotes": "电商优先加购与结算反馈。避免极光、全息、粒子和闪电这类高成本主视觉。彩纸只在支付成功时短促出现，不要常驻。",
+    "globalMotion": {
+      "curvePreset": "Snappy",
+      "cubicBezier": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "durationScale": 0.9,
+      "spring": {
+        "stiffness": 380,
+        "damping": 26,
+        "mass": 0.85
+      }
+    },
+    "recommendedComponents": {
+      "01": "a",
+      "03": "a",
+      "08": "a",
+      "10": "a",
+      "13": "c",
+      "16": "b",
+      "24": "a",
+      "35": "a",
+      "42": "a",
+      "44": "a",
+      "47": "a",
+      "51": "b"
+    }
   },
   "saas-admin": {
     "id": "saas-admin",
@@ -1064,8 +1316,1737 @@
       "origin-popover",
       "sonner-toast"
     ],
-    "avoidNotes": "后台以效率和可读性优先。避免极光、全息、粒子、闪电、彩纸、飞入购物车和磁吸按钮。主视觉可以留空，把预算留给 3–5 个核心手感。"
+    "avoidNotes": "后台以效率和可读性优先。避免极光、全息、粒子、闪电、彩纸、飞入购物车和磁吸按钮。主视觉可以留空，把预算留给 3–5 个核心手感。",
+    "globalMotion": {
+      "curvePreset": "Crisp",
+      "cubicBezier": "cubic-bezier(0.2, 0, 0, 1)",
+      "durationScale": 0.75,
+      "spring": {
+        "stiffness": 420,
+        "damping": 34,
+        "mass": 0.8
+      }
+    },
+    "recommendedComponents": {
+      "01": "a",
+      "02": "b",
+      "03": "c",
+      "04": "b",
+      "06": "a",
+      "07": "b",
+      "09": "a",
+      "10": "c",
+      "11": "c",
+      "12": "a",
+      "41": "c",
+      "48": "a",
+      "56": "c"
+    }
   }
+};
+    const COMP_MANIFEST = {
+  "version": "1.0.0",
+  "skill": "yk-motion-picker",
+  "count": 60,
+  "variantsPerComponent": 3,
+  "categories": [
+    {
+      "id": "form",
+      "name": "表单与输入",
+      "nameEn": "Form",
+      "count": 11
+    },
+    {
+      "id": "nav",
+      "name": "导航与布局",
+      "nameEn": "Navigation",
+      "count": 10
+    },
+    {
+      "id": "overlay",
+      "name": "反馈与弹层",
+      "nameEn": "Overlay",
+      "count": 8
+    },
+    {
+      "id": "data",
+      "name": "数据与列表",
+      "nameEn": "Data",
+      "count": 9
+    },
+    {
+      "id": "media",
+      "name": "媒体与内容",
+      "nameEn": "Media",
+      "count": 4
+    },
+    {
+      "id": "ai",
+      "name": "AI 与协作",
+      "nameEn": "AI",
+      "count": 4
+    },
+    {
+      "id": "pro",
+      "name": "旗舰与高阶",
+      "nameEn": "Pro",
+      "count": 14
+    }
+  ],
+  "components": [
+    {
+      "id": "01",
+      "number": "01",
+      "slug": "button-press-states",
+      "title": "按钮按压与状态切换",
+      "titleEn": "Button Press & States",
+      "category": "form",
+      "summary": "按钮按下、加载与完成态的基础手感。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "按压缩放"
+        },
+        {
+          "key": "b",
+          "name": "水波涟漪"
+        },
+        {
+          "key": "c",
+          "name": "磁吸微移"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "number": "02",
+      "slug": "toggle-checkbox-like",
+      "title": "开关、复选框与粒子点赞",
+      "titleEn": "Toggle, Checkbox & Like",
+      "category": "form",
+      "summary": "开关、勾选与点赞的状态切换反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "果冻拉伸"
+        },
+        {
+          "key": "b",
+          "name": "精准线性"
+        },
+        {
+          "key": "c",
+          "name": "粒子爆裂"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "number": "14",
+      "slug": "step-wizard",
+      "title": "分步向导方向切换",
+      "titleEn": "Step Wizard",
+      "category": "form",
+      "summary": "多步表单前进后退时的方向过渡。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "方向滑动"
+        },
+        {
+          "key": "b",
+          "name": "缩放淡入"
+        },
+        {
+          "key": "c",
+          "name": "模糊交叉"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "number": "15",
+      "slug": "tag-input-validate",
+      "title": "标签输入与报错校验",
+      "titleEn": "Tag Input Validation",
+      "category": "form",
+      "summary": "标签录入失败时的校验动效。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平抖动"
+        },
+        {
+          "key": "b",
+          "name": "脉冲警示"
+        },
+        {
+          "key": "c",
+          "name": "弹性弹出"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "number": "16",
+      "slug": "file-drop-upload",
+      "title": "文件拖拽上传与进度",
+      "titleEn": "File Drop Upload",
+      "category": "form",
+      "summary": "拖入文件、进度推进与完成态。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标弹起"
+        },
+        {
+          "key": "b",
+          "name": "平滑进度"
+        },
+        {
+          "key": "c",
+          "name": "状态切换"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "number": "34",
+      "slug": "combobox-tags",
+      "title": "多选搜索下拉（Combobox + Tag）",
+      "titleEn": "Combobox + Tags",
+      "category": "form",
+      "summary": "搜索多选后以标签形式回填。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性标签"
+        },
+        {
+          "key": "b",
+          "name": "缩放进出"
+        },
+        {
+          "key": "c",
+          "name": "滑入滑出"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "number": "35",
+      "slug": "date-range",
+      "title": "日期区间选择器（Date Range）",
+      "titleEn": "Date Range Picker",
+      "category": "form",
+      "summary": "起止日期切换与区间高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平滑切"
+        },
+        {
+          "key": "b",
+          "name": "淡入缩放"
+        },
+        {
+          "key": "c",
+          "name": "胶囊蔓延"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "number": "36",
+      "slug": "otp-input",
+      "title": "验证码 / OTP 分格输入",
+      "titleEn": "OTP Input",
+      "category": "form",
+      "summary": "分格验证码的聚焦与填入反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐格弹跳"
+        },
+        {
+          "key": "b",
+          "name": "聚焦光晕"
+        },
+        {
+          "key": "c",
+          "name": "极速响应"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "number": "37",
+      "slug": "range-stepper",
+      "title": "双端范围滑块 & 步进器",
+      "titleEn": "Range Slider & Stepper",
+      "category": "form",
+      "summary": "区间拖动与步进增减的跟手反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "气泡跟手"
+        },
+        {
+          "key": "b",
+          "name": "刻度磁吸"
+        },
+        {
+          "key": "c",
+          "name": "弹性阻尼"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "number": "38",
+      "slug": "star-emoji-rating",
+      "title": "星级评分 & 表情反馈",
+      "titleEn": "Star & Emoji Rating",
+      "category": "form",
+      "summary": "评分点亮与表情联动。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "波浪微粒"
+        },
+        {
+          "key": "b",
+          "name": "弹性放大"
+        },
+        {
+          "key": "c",
+          "name": "表情联动"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "number": "39",
+      "slug": "password-strength",
+      "title": "密码显隐 & 强度能量条",
+      "titleEn": "Password Strength",
+      "category": "form",
+      "summary": "显隐切换与强度条推进。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "分段推进"
+        },
+        {
+          "key": "b",
+          "name": "柔光渐进"
+        },
+        {
+          "key": "c",
+          "name": "弹性跳变"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "number": "03",
+      "slug": "sliding-tabs",
+      "title": "滑块 Tab 导航",
+      "titleEn": "Sliding Tabs",
+      "category": "nav",
+      "summary": "标签指示条在选项间滑动。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "胶囊滑动"
+        },
+        {
+          "key": "b",
+          "name": "下划线滑动"
+        },
+        {
+          "key": "c",
+          "name": "键盘零延迟"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "number": "04",
+      "slug": "origin-dropdown",
+      "title": "源点感知下拉菜单",
+      "titleEn": "Origin Dropdown",
+      "category": "nav",
+      "summary": "菜单从触发点展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "垂直下滑"
+        },
+        {
+          "key": "c",
+          "name": "轻盈淡入"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "number": "05",
+      "slug": "glide-tooltip",
+      "title": "丝滑横移 Tooltip",
+      "titleEn": "Glide Tooltip",
+      "category": "nav",
+      "summary": "提示在相邻目标间横移。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "跳过延迟"
+        },
+        {
+          "key": "b",
+          "name": "弹簧弹出"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "number": "17",
+      "slug": "context-cmdk",
+      "title": "右键菜单与 ⌘K 面板",
+      "titleEn": "Context Menu & Command Palette",
+      "category": "nav",
+      "summary": "右键菜单与命令面板的打开方式。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "平滑下滑"
+        },
+        {
+          "key": "c",
+          "name": "零延迟瞬开"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "number": "18",
+      "slug": "collapsible-sidebar",
+      "title": "可折叠侧栏与拖拽分栏",
+      "titleEn": "Collapsible Sidebar",
+      "category": "nav",
+      "summary": "侧栏收起与分栏拖拽。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑收起"
+        },
+        {
+          "key": "b",
+          "name": "悬浮展开"
+        },
+        {
+          "key": "c",
+          "name": "拖拽分栏"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "number": "29",
+      "slug": "sidebar-submenu",
+      "title": "侧边栏折叠与子菜单",
+      "titleEn": "Sidebar Submenu",
+      "category": "nav",
+      "summary": "侧栏子菜单伸缩。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑伸缩"
+        },
+        {
+          "key": "b",
+          "name": "弹性阻尼"
+        },
+        {
+          "key": "c",
+          "name": "极速切换"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "number": "30",
+      "slug": "workspace-tabs",
+      "title": "多标签页工作区（Workspace Tabs）",
+      "titleEn": "Workspace Tabs",
+      "category": "nav",
+      "summary": "工作区标签增删与重排。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性重排"
+        },
+        {
+          "key": "b",
+          "name": "平滑补位"
+        },
+        {
+          "key": "c",
+          "name": "极速切换"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "number": "31",
+      "slug": "sticky-nav-progress",
+      "title": "吸顶导航收缩 & 阅读进度条",
+      "titleEn": "Sticky Nav & Progress",
+      "category": "nav",
+      "summary": "滚动后导航收缩并显示阅读进度。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "收缩毛玻璃"
+        },
+        {
+          "key": "b",
+          "name": "浮动胶囊"
+        },
+        {
+          "key": "c",
+          "name": "极简线条"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "number": "32",
+      "slug": "nested-context-menu",
+      "title": "右键上下文菜单（二级子菜单）",
+      "titleEn": "Nested Context Menu",
+      "category": "nav",
+      "summary": "二级子菜单从坐标源点展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "坐标源点"
+        },
+        {
+          "key": "b",
+          "name": "垂直滑出"
+        },
+        {
+          "key": "c",
+          "name": "轻盈淡入"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "number": "33",
+      "slug": "breadcrumb-collapse",
+      "title": "面包屑与路径折叠",
+      "titleEn": "Breadcrumb Collapse",
+      "category": "nav",
+      "summary": "路径过长时折叠与展开。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "水平展开"
+        },
+        {
+          "key": "b",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "c",
+          "name": "淡入切换"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "number": "06",
+      "slug": "sonner-toast",
+      "title": "Sonner 级三层景深 Toast",
+      "titleEn": "Stacked Toast",
+      "category": "overlay",
+      "summary": "多层通知的叠放与进出。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "景深叠放"
+        },
+        {
+          "key": "b",
+          "name": "右侧滑入"
+        },
+        {
+          "key": "c",
+          "name": "顶部弹出"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "number": "07",
+      "slug": "origin-modal",
+      "title": "弹窗（含按钮源点弹出）& 长按删除",
+      "titleEn": "Origin Modal",
+      "category": "overlay",
+      "summary": "对话框从按钮源点或中心出现。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "按钮源点"
+        },
+        {
+          "key": "b",
+          "name": "中心缩放"
+        },
+        {
+          "key": "c",
+          "name": "底部上滑"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "number": "08",
+      "slug": "depth-drawer",
+      "title": "景深缩放抽屉 Drawer",
+      "titleEn": "Depth Drawer",
+      "category": "overlay",
+      "summary": "抽屉带景深缩放进出。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "底部景深拖拽"
+        },
+        {
+          "key": "b",
+          "name": "右侧滑出"
+        },
+        {
+          "key": "c",
+          "name": "轻量淡入"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "number": "12",
+      "slug": "skeleton-loading",
+      "title": "骨架屏与内容加载",
+      "titleEn": "Skeleton Loading",
+      "category": "overlay",
+      "summary": "内容到达前的占位加载。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "流光扫过"
+        },
+        {
+          "key": "b",
+          "name": "呼吸脉冲"
+        },
+        {
+          "key": "c",
+          "name": "模糊渐清"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "number": "45",
+      "slug": "confirm-hovercard",
+      "title": "气泡确认框 & 富内容悬浮卡",
+      "titleEn": "Confirm & Hover Card",
+      "category": "overlay",
+      "summary": "确认气泡与富内容悬浮卡。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点缩放"
+        },
+        {
+          "key": "b",
+          "name": "弹性浮现"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "number": "46",
+      "slug": "product-tour",
+      "title": "新手引导聚光灯（Product Tour）",
+      "titleEn": "Product Tour Spotlight",
+      "category": "overlay",
+      "summary": "引导步骤间的聚光平移。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑平移"
+        },
+        {
+          "key": "b",
+          "name": "弹性聚焦"
+        },
+        {
+          "key": "c",
+          "name": "缩放切换"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "number": "47",
+      "slug": "notification-center",
+      "title": "通知中心消息列表",
+      "titleEn": "Notification Center",
+      "category": "overlay",
+      "summary": "通知消除、折叠与归档。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "左滑消除"
+        },
+        {
+          "key": "b",
+          "name": "折叠收起"
+        },
+        {
+          "key": "c",
+          "name": "淡出归档"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "number": "48",
+      "slug": "loading-progress-pill",
+      "title": "加载态 & 环形进度 & 状态胶囊",
+      "titleEn": "Loading & Progress Pill",
+      "category": "overlay",
+      "summary": "环形进度、脉冲与骨架加载。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "环形绘制"
+        },
+        {
+          "key": "b",
+          "name": "脉冲波纹"
+        },
+        {
+          "key": "c",
+          "name": "骨架流光"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "number": "09",
+      "slug": "accordion",
+      "title": "手风琴与折叠面板",
+      "titleEn": "Accordion",
+      "category": "data",
+      "summary": "折叠面板展开与内容滑入。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑展开"
+        },
+        {
+          "key": "b",
+          "name": "内容滑入"
+        },
+        {
+          "key": "c",
+          "name": "弹性回弹"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "number": "10",
+      "slug": "flip-list",
+      "title": "列表增删与 FLIP 重排",
+      "titleEn": "FLIP List Reorder",
+      "category": "data",
+      "summary": "列表增删时的位置补间。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "FLIP 丝滑"
+        },
+        {
+          "key": "b",
+          "name": "交错浮现"
+        },
+        {
+          "key": "c",
+          "name": "瞬时重排"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "number": "11",
+      "slug": "odometer-progress",
+      "title": "真·纵轴滚轮数字 & 进度条",
+      "titleEn": "Odometer & Progress",
+      "category": "data",
+      "summary": "数字滚轮与进度推进。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "纵轴滚轮"
+        },
+        {
+          "key": "b",
+          "name": "缓动计数"
+        },
+        {
+          "key": "c",
+          "name": "瞬时更新"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "number": "13",
+      "slug": "card-hover",
+      "title": "卡片悬停交互",
+      "titleEn": "Card Hover",
+      "category": "data",
+      "summary": "卡片悬停的聚光、倾斜与上浮。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "聚光灯"
+        },
+        {
+          "key": "b",
+          "name": "3D 轻倾"
+        },
+        {
+          "key": "c",
+          "name": "边框上浮"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "number": "40",
+      "slug": "interactive-charts",
+      "title": "交互式图表（柱状 / 折线 / 环形）",
+      "titleEn": "Interactive Charts",
+      "category": "data",
+      "summary": "柱、线、环三类图表入场。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "柱状插值"
+        },
+        {
+          "key": "b",
+          "name": "折线绘制"
+        },
+        {
+          "key": "c",
+          "name": "环形进度"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "number": "41",
+      "slug": "table-sort-expand",
+      "title": "表格排序 & 行展开详情",
+      "titleEn": "Table Sort & Expand",
+      "category": "data",
+      "summary": "表格排序与行详情展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "抽屉展开"
+        },
+        {
+          "key": "b",
+          "name": "柔和淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速切排"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "number": "42",
+      "slug": "kanban-drag",
+      "title": "看板拖拽分栏（Kanban）",
+      "titleEn": "Kanban Drag",
+      "category": "data",
+      "summary": "看板卡片拖拽与落位。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "抬升阴影"
+        },
+        {
+          "key": "b",
+          "name": "倾斜跟手"
+        },
+        {
+          "key": "c",
+          "name": "极速落位"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "number": "43",
+      "slug": "stepper-timeline",
+      "title": "步骤条与时间轴（Stepper）",
+      "titleEn": "Stepper Timeline",
+      "category": "data",
+      "summary": "步骤连线绘制与高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "连线绘制"
+        },
+        {
+          "key": "b",
+          "name": "脉冲高亮"
+        },
+        {
+          "key": "c",
+          "name": "极速跳转"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "number": "44",
+      "slug": "pull-refresh",
+      "title": "下拉刷新 & 加载更多",
+      "titleEn": "Pull to Refresh",
+      "category": "data",
+      "summary": "下拉阻尼与列表渐进插入。",
+      "bestFor": [
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "橡皮筋阻尼"
+        },
+        {
+          "key": "b",
+          "name": "旋转刷新"
+        },
+        {
+          "key": "c",
+          "name": "渐进插入"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "number": "49",
+      "slug": "lightbox",
+      "title": "图片灯箱（Lightbox）",
+      "titleEn": "Lightbox",
+      "category": "media",
+      "summary": "图片原位放大与切换。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "原位放大"
+        },
+        {
+          "key": "b",
+          "name": "景深淡入"
+        },
+        {
+          "key": "c",
+          "name": "胶片切换"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "number": "50",
+      "slug": "depth-carousel",
+      "title": "景深轮播图（Carousel）",
+      "titleEn": "Depth Carousel",
+      "category": "media",
+      "summary": "轮播的景深、惯性与交叉淡入。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "3D景深"
+        },
+        {
+          "key": "b",
+          "name": "惯性平推"
+        },
+        {
+          "key": "c",
+          "name": "交叉淡入"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "number": "51",
+      "slug": "before-after",
+      "title": "前后对比滑块（Before / After）",
+      "titleEn": "Before / After Slider",
+      "category": "media",
+      "summary": "对比滑块跟手与回弹。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸中点"
+        },
+        {
+          "key": "b",
+          "name": "丝滑跟手"
+        },
+        {
+          "key": "c",
+          "name": "弹性回弹"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "number": "52",
+      "slug": "selection-popover",
+      "title": "划词悬浮工具栏（Selection Popover）",
+      "titleEn": "Selection Popover",
+      "category": "media",
+      "summary": "划词后工具栏弹出。",
+      "bestFor": [
+        "ai-app",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点弹出"
+        },
+        {
+          "key": "b",
+          "name": "上浮淡入"
+        },
+        {
+          "key": "c",
+          "name": "弹性展开"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "number": "53",
+      "slug": "ai-stream-think",
+      "title": "AI 流式输出 & 思考过程折叠",
+      "titleEn": "AI Stream & Thinking",
+      "category": "ai",
+      "summary": "模型输出与思考过程的呈现。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "柔光流式"
+        },
+        {
+          "key": "b",
+          "name": "逐词打字"
+        },
+        {
+          "key": "c",
+          "name": "区块渐显"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "number": "54",
+      "slug": "ai-input-voice",
+      "title": "AI 输入框动态增高 & 语音声波",
+      "titleEn": "AI Input & Voice Wave",
+      "category": "ai",
+      "summary": "输入增高与语音波纹。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "声波律动"
+        },
+        {
+          "key": "b",
+          "name": "呼吸光环"
+        },
+        {
+          "key": "c",
+          "name": "极简脉冲"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "number": "55",
+      "slug": "collab-cursors",
+      "title": "实时协作光标 & 在线头像栈",
+      "titleEn": "Collab Cursors",
+      "category": "ai",
+      "summary": "协作光标插值与头像栈。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "平滑插值"
+        },
+        {
+          "key": "b",
+          "name": "弹性散开"
+        },
+        {
+          "key": "c",
+          "name": "脉冲在线"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "number": "56",
+      "slug": "autosave-pill",
+      "title": "自动保存状态胶囊（Autosave Pill）",
+      "titleEn": "Autosave Pill",
+      "category": "ai",
+      "summary": "保存中与已保存的形态切换。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "形态融合"
+        },
+        {
+          "key": "b",
+          "name": "翻转切换"
+        },
+        {
+          "key": "c",
+          "name": "极简淡入"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "number": "19",
+      "slug": "dynamic-island",
+      "title": "灵动岛形态融合（Dynamic Island）",
+      "titleEn": "Dynamic Island",
+      "category": "pro",
+      "summary": "胶囊形态融合与状态切换。",
+      "bestFor": [
+        "ai-app",
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "物理形变"
+        },
+        {
+          "key": "b",
+          "name": "快速切换"
+        },
+        {
+          "key": "c",
+          "name": "慢动作细看"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "number": "20",
+      "slug": "shared-element-flip",
+      "title": "共享元素卡片变形（Shared-Element FLIP）",
+      "titleEn": "Shared-Element FLIP",
+      "category": "pro",
+      "summary": "卡片原位拉伸到详情。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "原位拉伸"
+        },
+        {
+          "key": "b",
+          "name": "缩放淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速响应"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "number": "21",
+      "slug": "macos-dock",
+      "title": "macOS 物理放大停靠栏（Dock）",
+      "titleEn": "macOS Dock",
+      "category": "pro",
+      "summary": "停靠栏余弦放大。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "余弦波浪"
+        },
+        {
+          "key": "b",
+          "name": "大幅放大"
+        },
+        {
+          "key": "c",
+          "name": "克制微放"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "number": "22",
+      "slug": "swipe-stack",
+      "title": "物理拖拽甩卡堆（Swipe Stack）",
+      "titleEn": "Swipe Stack",
+      "category": "pro",
+      "summary": "卡片拖拽甩出与回正。",
+      "bestFor": [
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "旋转甩出"
+        },
+        {
+          "key": "b",
+          "name": "平移切卡"
+        },
+        {
+          "key": "c",
+          "name": "弹性回正"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "number": "23",
+      "slug": "magnetic-decrypt",
+      "title": "双层磁吸视差 + 字符解密",
+      "titleEn": "Magnetic Parallax + Decrypt",
+      "category": "pro",
+      "summary": "磁吸视差与字符解密组合。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸+解密"
+        },
+        {
+          "key": "b",
+          "name": "纯强磁吸"
+        },
+        {
+          "key": "c",
+          "name": "纯字符解密"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "number": "24",
+      "slug": "parabolic-add-cart",
+      "title": "加购真实抛物线飞入",
+      "titleEn": "Parabolic Add to Cart",
+      "category": "pro",
+      "summary": "商品沿抛物线飞入购物车。",
+      "bestFor": [
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "高抛物线"
+        },
+        {
+          "key": "b",
+          "name": "低弧直飞"
+        },
+        {
+          "key": "c",
+          "name": "多粒连发"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "number": "25",
+      "slug": "batch-bar-expand",
+      "title": "后台表格批量浮条 + 行展开",
+      "titleEn": "Batch Bar + Row Expand",
+      "category": "pro",
+      "summary": "批量操作浮条与行展开。",
+      "bestFor": [
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "底部弹起"
+        },
+        {
+          "key": "b",
+          "name": "缩放浮现"
+        },
+        {
+          "key": "c",
+          "name": "柔和淡入"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "number": "26",
+      "slug": "slide-to-confirm",
+      "title": "跟手滑动解锁确认（Slide-to-Confirm）",
+      "titleEn": "Slide to Confirm",
+      "category": "pro",
+      "summary": "滑动确认与触发反馈。",
+      "bestFor": [
+        "ecommerce",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性回弹"
+        },
+        {
+          "key": "b",
+          "name": "线性跟手"
+        },
+        {
+          "key": "c",
+          "name": "触发烟花"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "number": "27",
+      "slug": "holo-foil-card",
+      "title": "3D 全息箔片卡（Apple / Stripe 级）",
+      "titleEn": "Holographic Foil Card",
+      "category": "pro",
+      "summary": "全息箔片与 3D 倾斜。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "彩虹全息"
+        },
+        {
+          "key": "b",
+          "name": "强烈 3D"
+        },
+        {
+          "key": "c",
+          "name": "极简微光"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "number": "28",
+      "slug": "canvas-confetti",
+      "title": "物理重力彩带烟花（Canvas Physics）",
+      "titleEn": "Canvas Confetti Physics",
+      "category": "pro",
+      "summary": "重力彩带与礼花粒子。",
+      "bestFor": [
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "喷泉彩带"
+        },
+        {
+          "key": "b",
+          "name": "全向礼花"
+        },
+        {
+          "key": "c",
+          "name": "金粉微粒"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "number": "57",
+      "slug": "bento-spotlight-grid",
+      "title": "Bento 聚光灯网格（Spotlight Grid）",
+      "titleEn": "Bento Spotlight Grid",
+      "category": "pro",
+      "summary": "便当网格聚光与流光。",
+      "bestFor": [
+        "brand-landing",
+        "ai-app",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "边框流光"
+        },
+        {
+          "key": "b",
+          "name": "柔和光斑"
+        },
+        {
+          "key": "c",
+          "name": "极光色彩"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "number": "58",
+      "slug": "gooey-fab",
+      "title": "液态粘滞悬浮菜单（Gooey FAB）",
+      "titleEn": "Gooey FAB",
+      "category": "pro",
+      "summary": "液态粘滞的悬浮菜单展开。",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "液态粘滞"
+        },
+        {
+          "key": "b",
+          "name": "扇形弹射"
+        },
+        {
+          "key": "c",
+          "name": "水平展开"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "number": "59",
+      "slug": "scroll-word-parallax",
+      "title": "滚动驱动逐词高亮 & 视差揭示",
+      "titleEn": "Scroll Words & Parallax",
+      "category": "pro",
+      "summary": "滚动驱动的逐词点亮与视差。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐词点亮"
+        },
+        {
+          "key": "b",
+          "name": "视差上浮"
+        },
+        {
+          "key": "c",
+          "name": "缩放揭示"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "number": "60",
+      "slug": "reorder-grid",
+      "title": "物理网格拖拽排序（Reorder Grid）",
+      "titleEn": "Reorder Grid",
+      "category": "pro",
+      "summary": "网格拖拽让位与落位。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "弹性让位"
+        },
+        {
+          "key": "b",
+          "name": "磁吸落位"
+        },
+        {
+          "key": "c",
+          "name": "极速重排"
+        }
+      ]
+    }
+  ]
 };
     const CATS = [{ id: "all", name: "全部" }].concat(MANIFEST.categories);
     const EFFECTS = MANIFEST.effects;
@@ -1115,10 +3096,12 @@
       const known = [...$("curveSelect").options].some((o) => o.value === state.curve);
       $("curveSelect").value = known ? state.curve : "custom";
       applyMotionVars();
+      applyRecommendedComponents(preset);
       renderPills();
       renderGrid();
       renderBudget();
-      if (!silent) $("summaryText").textContent = preset.name + " · " + preset.selectedIds.length + " 项推荐";
+      if (state.mainTab === "comp") { renderCompCats(); renderCompGrid(); }
+      if (!silent) $("summaryText").textContent = preset.name + " · FX " + preset.selectedIds.length + " · 组件 " + Object.keys(state.selectedComponents).length;
     }
 
     const PRESET_ORDER = ["saas-admin", "brand-landing", "ai-app", "ecommerce", "creative-showcase"];
@@ -1238,24 +3221,37 @@
     function exportPayload() {
       return {
         presetId: state.presetId,
+        globalMotion: state.globalMotion,
+        selectedEffects: [...state.selected],
+        selectedComponents: { ...state.selectedComponents },
         curve: state.curve,
         durationMs: state.durationMs,
         spring: state.spring,
-        selectedIds: [...state.selected],
       };
     }
 
     function exportCss() {
+      const gm = state.globalMotion;
+      const fxTokens = [...state.selected].map((id) => "  --yk-fx-" + id + ": 1;").join("\n");
+      const compTokens = Object.entries(state.selectedComponents).map(([id, variant]) => "  --yk-comp-" + id + ": \"" + variant + "\";").join("\n");
       return `:root {
+  --yk-ease: ${gm.cubicBezier};
+  --yk-dur-scale: ${gm.durationScale};
+  --yk-dur-fast: calc(120ms * var(--yk-dur-scale));
+  --yk-dur-base: calc(220ms * var(--yk-dur-scale));
+  --yk-dur-slow: calc(420ms * var(--yk-dur-scale));
   --motion-ease: ${state.curve};
   --motion-duration: ${state.durationMs}ms;
-  --motion-spring-stiffness: ${state.spring.stiffness};
-  --motion-spring-damping: ${state.spring.damping};
-  --motion-spring-mass: ${state.spring.mass};
+  --motion-spring-stiffness: ${gm.spring.stiffness};
+  --motion-spring-damping: ${gm.spring.damping};
+  --motion-spring-mass: ${gm.spring.mass};
+${fxTokens}
+${compTokens}
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --yk-dur-scale: 0.01;
     --motion-duration: 1ms;
   }
   *, *::before, *::after {
@@ -1269,13 +3265,19 @@
 
     function exportPrompt() {
       const ids = [...state.selected].join(", ");
-      return `请按 yk-motion-picker 落地动效，不要加入未列出的特效。
+      const comps = Object.entries(state.selectedComponents).map(([id, variant]) => id + ":" + variant).join(", ");
+      const gm = state.globalMotion;
+      return `请按 yk-motion-picker 落地动效，不要加入未列出的特效或组件。
 业务预设：${state.presetId}
-曲线：${state.curve}
-时长：${state.durationMs}ms
-弹簧：stiffness ${state.spring.stiffness}, damping ${state.spring.damping}, mass ${state.spring.mass}
+全局曲线预设：${gm.curvePreset}
+全局 cubic-bezier：${gm.cubicBezier}
+时长倍率：${gm.durationScale}
+弹簧：stiffness ${gm.spring.stiffness}, damping ${gm.spring.damping}, mass ${gm.spring.mass}
+FX 曲线：${state.curve}
+FX 时长：${state.durationMs}ms
 已选效果：${ids}
-请生成 motion.tokens.css（含 prefers-reduced-motion: reduce）、motion.config.ts，以及上述效果对应的组件实现。`;
+已选组件与变体：${comps}
+请生成 motion.config.json、motion.tokens.css（含 --yk-ease、--yk-dur-fast/base/slow 与 prefers-reduced-motion: reduce），以及上述效果和组件变体的实现。`;
     }
 
     function currentExportText() {
@@ -1632,6 +3634,313 @@
       });
     }
 
+
+    const COMPONENTS = COMP_MANIFEST.components;
+    const COMP_BY_ID = Object.fromEntries(COMPONENTS.map((c) => [c.id, c]));
+    const CURVE_PRESETS = {
+      "Crisp": "cubic-bezier(0.2, 0, 0, 1)",
+      "Apple Spring": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "Expressive": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "Snappy": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    };
+
+    state.mainTab = "fx";
+    state.selectedComponents = {};
+    state.compCategory = "all";
+    state.compQuery = "";
+    state.globalMotion = {
+      curvePreset: "Crisp",
+      cubicBezier: "cubic-bezier(0.2, 0, 0, 1)",
+      durationScale: 1,
+      spring: { stiffness: 420, damping: 34, mass: 0.8 },
+    };
+
+    function applyGlobalMotionVars() {
+      const gm = state.globalMotion;
+      const root = document.documentElement;
+      root.style.setProperty("--yk-ease", gm.cubicBezier);
+      root.style.setProperty("--yk-dur-scale", String(gm.durationScale));
+      root.style.setProperty("--yk-dur-fast", "calc(120ms * " + gm.durationScale + ")");
+      root.style.setProperty("--yk-dur-base", "calc(220ms * " + gm.durationScale + ")");
+      root.style.setProperty("--yk-dur-slow", "calc(420ms * " + gm.durationScale + ")");
+      if ($("scaleLabel")) $("scaleLabel").textContent = gm.durationScale.toFixed(2).replace(/0$/, "") + "×";
+      if ($("scaleRange")) $("scaleRange").value = String(gm.durationScale);
+      if ($("curvePreset")) $("curvePreset").value = CURVE_PRESETS[gm.curvePreset] ? gm.curvePreset : "Crisp";
+    }
+
+    function setMainTab(tab) {
+      state.mainTab = tab;
+      document.querySelectorAll("[data-main-tab]").forEach((btn) => btn.classList.toggle("is-on", btn.dataset.mainTab === tab));
+      $("tabFx").hidden = tab !== "fx";
+      $("tabComp").hidden = tab !== "comp";
+      if ($("fxCurveRow")) $("fxCurveRow").hidden = tab !== "fx";
+      if (tab === "comp") {
+        renderCompCats();
+        renderCompGrid();
+      }
+    }
+
+    function renderCompCats() {
+      const counts = { all: COMPONENTS.length };
+      for (const c of COMPONENTS) counts[c.category] = (counts[c.category] || 0) + 1;
+      const cats = [{ id: "all", name: "全部" }].concat(COMP_MANIFEST.categories);
+      $("compCatChips").innerHTML = cats.map((c) => {
+        const n = c.id === "all" ? counts.all : (c.count || counts[c.id] || 0);
+        return `<button class="chip${c.id === state.compCategory ? " is-on" : ""}" data-comp-cat="${c.id}" type="button">${c.name} ${n}</button>`;
+      }).join("");
+    }
+
+    function visibleComponents() {
+      const q = state.compQuery.trim().toLowerCase();
+      return COMPONENTS.filter((c) => {
+        if (state.compCategory !== "all" && c.category !== state.compCategory) return false;
+        if (!q) return true;
+        return [c.id, c.number, c.title, c.titleEn, c.summary, c.slug].join(" ").toLowerCase().includes(q);
+      });
+    }
+
+    function variantName(c, key) {
+      return (c.variants.find((v) => v.key === key) || c.variants[0]).name;
+    }
+
+    function currentVariant(id) {
+      return state.selectedComponents[id] || (currentPreset().recommendedComponents || {})[id] || "a";
+    }
+
+    function compPreviewMarkup(c, variant) {
+      const map = {
+        "01": `<button class="mini c-btn" data-act="press" type="button">按钮</button>`,
+        "02": `<button class="c-switch" data-act="switch" type="button"><i></i></button>`,
+        "03": `<div class="c-tabs" data-act="tabs"><div class="c-ink"></div><button class="is-on" type="button">一</button><button type="button">二</button><button type="button">三</button></div>`,
+        "04": `<div class="c-pop"><button class="mini" data-act="menu" type="button">菜单</button><div class="c-menu">源点菜单</div></div>`,
+        "05": `<div class="c-pop"><button class="mini" data-act="menu" type="button">悬停提示</button><div class="c-menu">Tooltip</div></div>`,
+        "06": `<div><button class="mini" data-act="toast" type="button">通知</button><div class="c-toastbox"></div></div>`,
+        "07": `<div><button class="mini" data-act="modal" type="button">打开</button><div class="c-modal">对话框</div></div>`,
+        "08": `<div style="width:100%;display:grid;place-items:center;gap:8px"><button class="mini" data-act="drawer" type="button">抽屉</button><div class="c-drawer">Drawer</div></div>`,
+        "09": `<div class="c-acc" data-act="acc"><b>折叠面板</b><span>展开后的内容</span></div>`,
+        "10": `<div class="c-list" data-act="list"><i>Alpha</i><i>Beta</i><i>Gamma</i></div>`,
+        "11": `<button class="c-odo" data-act="odo" type="button">12</button>`,
+        "12": `<div class="c-skel"><b></b><span></span><b></b></div>`,
+        "13": `<div class="c-card"></div>`,
+        "14": `<div><button class="mini" data-act="wizard" type="button">下一步</button><div class="c-modal">步骤 2</div></div>`,
+        "15": `<input class="focus-demo c-shake" data-act="shake" placeholder="输入后回车校验" />`,
+        "16": `<div style="width:80%"><button class="mini" data-act="upload" type="button">上传</button><div class="c-bar" style="margin-top:8px"><i></i></div></div>`,
+        "17": `<div class="c-pop"><button class="mini" data-act="menu" type="button">⌘K</button><div class="c-menu">命令面板</div></div>`,
+        "18": `<div class="c-acc" data-act="acc"><b>侧栏</b><span>导航项目</span></div>`,
+        "19": `<button class="c-island" data-act="island" type="button">岛</button>`,
+        "20": `<div class="c-card" data-act="share"></div>`,
+        "21": `<div class="c-dock" data-act="dock"><i></i><i></i><i></i><i></i></div>`,
+        "22": `<div class="c-stack" data-act="stack"><i></i><i style="transform:translateY(6px) scale(.96)"></i></div>`,
+        "23": `<button class="mini" data-act="decrypt" type="button">YKFX</button>`,
+        "24": `<div class="cart-stage"><button class="mini" data-act="fly" type="button" style="position:absolute;left:12px;bottom:12px">加购</button><div class="fly"></div><div class="cart">袋</div></div>`,
+        "25": `<div class="c-drawer" data-act="drawer">已选 3 项</div>`,
+        "26": `<div class="c-slide" data-act="slide"><i></i></div>`,
+        "27": `<div class="c-holo" data-act="holo"></div>`,
+        "28": `<button class="mini" data-act="confetti" type="button">庆祝</button>`,
+        "29": `<div class="c-acc" data-act="acc"><b>子菜单</b><span>二级项目</span></div>`,
+        "30": `<div class="c-tabs" data-act="tabs"><div class="c-ink"></div><button class="is-on" type="button">Tab</button><button type="button">New</button></div>`,
+        "31": `<div style="width:86%"><div class="c-bar"><i style="width:40%"></i></div><div class="c-island" style="margin-top:10px">Nav</div></div>`,
+        "32": `<div class="c-pop"><button class="mini" data-act="menu" type="button">右键</button><div class="c-menu">子菜单 →</div></div>`,
+        "33": `<div class="c-list"><i>Home / … / Page</i></div>`,
+        "34": `<div class="c-list" data-act="list"><i>Design</i><i>Motion</i></div>`,
+        "35": `<div class="c-tabs" data-act="tabs"><div class="c-ink"></div><button class="is-on" type="button">12</button><button type="button">18</button></div>`,
+        "36": `<div class="c-otp" data-act="otp"><i></i><i></i><i></i><i></i></div>`,
+        "37": `<input class="c-range" data-act="range" type="range" min="0" max="100" value="40" />`,
+        "38": `<div class="c-stars" data-act="stars"><button type="button">★</button><button type="button">★</button><button type="button">★</button><button type="button">★</button><button type="button">★</button></div>`,
+        "39": `<div style="width:80%"><button class="mini" data-act="pwd" type="button">显示</button><div class="c-bar" style="margin-top:8px"><i></i></div></div>`,
+        "40": `<div class="c-chart" data-act="chart"><i style="height:20px"></i><i style="height:36px"></i><i style="height:28px"></i><i style="height:48px"></i></div>`,
+        "41": `<div class="c-acc" data-act="acc"><b>Row 01</b><span>展开详情</span></div>`,
+        "42": `<div class="c-card" data-act="kanban">Kanban</div>`,
+        "43": `<div class="c-chart"><i style="height:8px;width:40px"></i><i style="height:8px;width:40px"></i><i style="height:8px;width:40px"></i></div>`,
+        "44": `<button class="mini" data-act="refresh" type="button">下拉刷新</button>`,
+        "45": `<div class="c-pop"><button class="mini" data-act="menu" type="button">确认</button><div class="c-menu">确定删除？</div></div>`,
+        "46": `<div class="c-card" data-act="tour">聚光</div>`,
+        "47": `<div class="c-list" data-act="notice"><i>新消息</i><i>已读</i></div>`,
+        "48": `<div class="c-bar"><i data-act="progress" style="width:10%"></i></div>`,
+        "49": `<div class="c-card" data-act="lightbox">图</div>`,
+        "50": `<div class="c-stack" data-act="carousel"><i></i></div>`,
+        "51": `<div class="c-ba"><input data-act="ba" type="range" min="0" max="100" value="50" /></div>`,
+        "52": `<div class="c-pop"><button class="mini" data-act="menu" type="button">划词</button><div class="c-menu">复制 · 高亮</div></div>`,
+        "53": `<div class="stream" data-act="stream">正在生成…</div>`,
+        "54": `<div class="think"><i></i><i></i><i></i></div>`,
+        "55": `<div class="cprev" style="position:relative;width:100%;height:100%"><div class="c-cursor" data-act="cursor" style="left:20px;top:30px"></div></div>`,
+        "56": `<div class="pill-save" data-act="save">保存中…</div>`,
+        "57": `<div class="bento" data-bento style="width:86%;height:100px"><i></i><i></i><i></i></div>`,
+        "58": `<div class="c-fab" data-act="fab"><button class="mini main" type="button">+</button><button class="mini sat" type="button">A</button><button class="mini sat" type="button">B</button></div>`,
+        "59": `<div class="c-words" data-act="words"><span>滚</span><span>动</span><span>点</span><span>亮</span></div>`,
+        "60": `<div class="c-grid4" data-act="reorder"><i></i><i></i><i></i><i></i></div>`,
+      };
+      return `<div class="cprev" data-cid="${c.id}" data-var="${variant}"><div style="position:absolute;left:10px;top:8px;font-size:10px;color:var(--faint)">${variantName(c, variant)}</div>${map[c.id] || `<button class="mini" type="button">${c.title}</button>`}</div>`;
+    }
+
+    function renderCompGrid() {
+      $("compGrid").innerHTML = visibleComponents().map((c) => {
+        const selected = Object.prototype.hasOwnProperty.call(state.selectedComponents, c.id);
+        const variant = currentVariant(c.id);
+        const rec = (c.bestFor || []).includes(state.presetId);
+        return `<article class="comp-card${selected ? " is-selected" : ""}" data-comp-card="${c.id}">
+          ${compPreviewMarkup(c, variant)}
+          <div class="meta">
+            <div class="title-row"><div><h3>${c.number} ${c.title}</h3><small>${c.titleEn}</small></div></div>
+            <p class="summary">${c.summary}</p>
+            <div class="tags">${rec ? `<span class="tag rec">业务推荐</span>` : ""}<span class="tag">${c.category}</span></div>
+            <div class="var-row">
+              ${c.variants.map((v) => `<button class="var-btn${v.key === variant ? " is-on" : ""}" data-comp-var="${c.id}" data-var-key="${v.key}" type="button">${v.key.toUpperCase()} ${v.name}</button>`).join("")}
+            </div>
+            <button class="toggle${selected ? " is-on" : ""}" data-comp-toggle="${c.id}" type="button">${selected ? "已选" : "加入"}</button>
+          </div>
+        </article>`;
+      }).join("");
+      bindCompPreviews();
+    }
+
+    function bindCompPreviews() {
+      $("compGrid").querySelectorAll("[data-act]").forEach((el) => {
+        const act = el.dataset.act;
+        if (act === "press") {
+          el.addEventListener("pointerdown", (ev) => {
+            const card = el.closest(".cprev");
+            if (card.dataset.var === "a") el.style.transform = "scale(.94)";
+            if (card.dataset.var === "b") {
+              const r = document.createElement("span");
+              r.className = "ripple";
+              r.style.left = "12px"; r.style.top = "8px"; r.style.width = "12px"; r.style.height = "12px";
+              el.appendChild(r);
+              setTimeout(() => r.remove(), 500);
+            }
+            if (card.dataset.var === "c") el.style.transform = "translate(4px,-2px)";
+          });
+          el.addEventListener("pointerup", () => { el.style.transform = ""; });
+        }
+        if (act === "switch" || act === "island" || act === "acc" || act === "fab") {
+          el.addEventListener("click", () => el.classList.toggle("is-on"));
+        }
+        if (act === "menu") el.addEventListener("click", () => el.nextElementSibling.classList.toggle("is-on"));
+        if (act === "modal" || act === "wizard") el.addEventListener("click", () => el.parentElement.querySelector(".c-modal").classList.toggle("is-on"));
+        if (act === "drawer") el.addEventListener("click", () => {
+          const d = el.classList.contains("c-drawer") ? el : el.parentElement.querySelector(".c-drawer");
+          if (d) d.classList.toggle("is-on");
+        });
+        if (act === "toast") el.addEventListener("click", () => {
+          const box = el.parentElement.querySelector(".c-toastbox");
+          const t = document.createElement("div");
+          t.className = "c-toast"; t.textContent = "已保存";
+          box.prepend(t); requestAnimationFrame(() => t.classList.add("is-on"));
+        });
+        if (act === "tabs") {
+          const ink = el.querySelector(".c-ink");
+          const buttons = [...el.querySelectorAll("button")];
+          const move = (btn) => {
+            buttons.forEach((b) => b.classList.toggle("is-on", b === btn));
+            ink.style.width = btn.offsetWidth + "px";
+            ink.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+          };
+          move(buttons[0]);
+          buttons.forEach((btn) => btn.addEventListener("click", () => move(btn)));
+        }
+        if (act === "list" || act === "notice") el.addEventListener("click", () => {
+          const items = [...el.children];
+          el.appendChild(items[0]);
+        });
+        if (act === "odo") el.addEventListener("click", () => { el.textContent = String((Number(el.textContent) + 7) % 100); });
+        if (act === "shake") el.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") { el.classList.remove("is-bad"); void el.offsetWidth; el.classList.add("is-bad"); }
+        });
+        if (act === "upload" || act === "pwd" || act === "progress" || act === "refresh") el.addEventListener("click", () => {
+          const bar = el.parentElement.querySelector(".c-bar i") || el;
+          if (bar && bar.style) bar.style.width = "86%";
+          if (act === "pwd") el.textContent = el.textContent === "显示" ? "隐藏" : "显示";
+        });
+        if (act === "otp") el.addEventListener("click", () => {
+          [...el.children].forEach((n, i) => setTimeout(() => { n.classList.add("is-on"); n.textContent = String(i + 1); }, i * 80 * state.globalMotion.durationScale));
+        });
+        if (act === "stars") el.addEventListener("click", (ev) => {
+          const btn = ev.target.closest("button"); if (!btn) return;
+          const buttons = [...el.children];
+          const idx = buttons.indexOf(btn);
+          buttons.forEach((b, i) => b.classList.toggle("is-on", i <= idx));
+        });
+        if (act === "dock") el.addEventListener("pointermove", (ev) => {
+          [...el.children].forEach((icon) => {
+            const r = icon.getBoundingClientRect();
+            const d = Math.abs(ev.clientX - (r.left + r.width / 2));
+            const scale = Math.max(1, 1.45 - d / 80);
+            icon.style.transform = `scale(${scale})`;
+          });
+        });
+        if (act === "stack" || act === "carousel" || act === "share" || act === "kanban" || act === "lightbox" || act === "tour") {
+          el.addEventListener("click", () => { el.style.transform = "scale(1.06)"; setTimeout(() => { el.style.transform = ""; }, 240 * state.globalMotion.durationScale); });
+        }
+        if (act === "decrypt") el.addEventListener("click", () => {
+          const chars = "YKFX";
+          let n = 0;
+          const timer = setInterval(() => {
+            el.textContent = chars.split("").map((ch, i) => (i < n ? ch : String.fromCharCode(65 + Math.floor(Math.random() * 26)))).join("");
+            n += 1; if (n > 4) clearInterval(timer);
+          }, 60);
+        });
+        if (act === "fly") el.addEventListener("click", () => {
+          const fly = el.parentElement.querySelector(".fly");
+          fly.classList.remove("go"); void fly.offsetWidth; fly.classList.add("go");
+        });
+        if (act === "slide") el.addEventListener("pointerdown", (ev) => {
+          const knob = el.querySelector("i");
+          const move = (e) => {
+            const r = el.getBoundingClientRect();
+            const x = Math.max(0, Math.min(r.width - 32, e.clientX - r.left - 13));
+            knob.style.transform = `translateX(${x}px)`;
+          };
+          const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); knob.style.transform = ""; };
+          window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+        });
+        if (act === "holo") el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          const x = (ev.clientX - r.left) / r.width - .5;
+          const y = (ev.clientY - r.top) / r.height - .5;
+          el.style.transform = `perspective(400px) rotateX(${-y * 16}deg) rotateY(${x * 18}deg)`;
+        });
+        if (act === "chart") el.addEventListener("click", () => {
+          [...el.children].forEach((bar, i) => { bar.style.height = (18 + ((i * 13) % 40)) + "px"; });
+        });
+        if (act === "ba") el.addEventListener("input", () => {
+          el.parentElement.style.background = `linear-gradient(90deg,#334155 ${el.value}%, #93c5fd ${el.value}%)`;
+        });
+        if (act === "stream") el.addEventListener("click", () => { el.textContent = "流式输出已经开始，先预览再写入代码。"; });
+        if (act === "save") el.addEventListener("click", () => { el.classList.toggle("is-saved"); el.textContent = el.classList.contains("is-saved") ? "已保存" : "保存中…"; });
+        if (act === "words") el.addEventListener("click", () => {
+          [...el.children].forEach((s, i) => setTimeout(() => s.classList.add("is-on"), i * 90 * state.globalMotion.durationScale));
+        });
+        if (act === "reorder") el.addEventListener("click", () => { el.appendChild(el.firstElementChild); });
+        if (act === "cursor") el.parentElement.addEventListener("pointermove", (ev) => {
+          const r = el.parentElement.getBoundingClientRect();
+          el.style.left = (ev.clientX - r.left) + "px";
+          el.style.top = (ev.clientY - r.top) + "px";
+        });
+        if (act === "confetti") el.addEventListener("click", () => { el.textContent = "✦ ✦ ✦"; setTimeout(() => { el.textContent = "庆祝"; }, 600); });
+      });
+      $("compGrid").querySelectorAll("[data-bento]").forEach((el) => {
+        el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          el.querySelectorAll("i").forEach((cell) => {
+            cell.style.setProperty("--sx", ev.clientX - r.left + "px");
+            cell.style.setProperty("--sy", ev.clientY - r.top + "px");
+          });
+        });
+      });
+    }
+
+    function applyRecommendedComponents(preset) {
+      state.selectedComponents = { ...(preset.recommendedComponents || {}) };
+      const gm = preset.globalMotion || {};
+      state.globalMotion = {
+        curvePreset: gm.curvePreset || "Crisp",
+        cubicBezier: gm.cubicBezier || preset.curve,
+        durationScale: gm.durationScale || 1,
+        spring: { ...(gm.spring || preset.spring) },
+      };
+      applyGlobalMotionVars();
+    }
+
     function boot() {
       const params = new URLSearchParams(location.search);
       const preset = params.get("preset");
@@ -1704,6 +4013,49 @@
         });
       });
       $("copyBtn").addEventListener("click", copyCurrent);
+      document.querySelectorAll("[data-main-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => setMainTab(btn.dataset.mainTab));
+      });
+      $("compCatChips").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-comp-cat]");
+        if (!btn) return;
+        state.compCategory = btn.dataset.compCat;
+        renderCompCats();
+        renderCompGrid();
+      });
+      $("compSearch").addEventListener("input", (ev) => {
+        state.compQuery = ev.target.value;
+        renderCompGrid();
+      });
+      $("compGrid").addEventListener("click", (ev) => {
+        const toggle = ev.target.closest("[data-comp-toggle]");
+        if (toggle) {
+          const id = toggle.dataset.compToggle;
+          if (Object.prototype.hasOwnProperty.call(state.selectedComponents, id)) delete state.selectedComponents[id];
+          else state.selectedComponents[id] = currentVariant(id);
+          renderCompGrid();
+          return;
+        }
+        const variantBtn = ev.target.closest("[data-comp-var]");
+        if (variantBtn) {
+          const id = variantBtn.dataset.compVar;
+          const key = variantBtn.dataset.varKey;
+          if (Object.prototype.hasOwnProperty.call(state.selectedComponents, id) || true) {
+            state.selectedComponents[id] = key;
+          }
+          renderCompGrid();
+        }
+      });
+      $("curvePreset").addEventListener("change", (ev) => {
+        const name = ev.target.value;
+        state.globalMotion.curvePreset = name;
+        state.globalMotion.cubicBezier = CURVE_PRESETS[name];
+        applyGlobalMotionVars();
+      });
+      $("scaleRange").addEventListener("input", (ev) => {
+        state.globalMotion.durationScale = Number(ev.target.value);
+        applyGlobalMotionVars();
+      });
       document.documentElement.dataset.preset = state.presetId;
     }
 
