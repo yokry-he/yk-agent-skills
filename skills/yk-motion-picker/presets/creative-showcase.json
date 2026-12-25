@@ -49,5 +49,20 @@
     "93": "a",
     "94": "a",
     "96": "a"
+  },
+  "colorTheme": {
+    "mode": "dark",
+    "paletteId": "cyber-cyan",
+    "primary": "#06b6d4",
+    "secondary": "#22d3ee",
+    "accent": "#67e8f9",
+    "neutralTone": "cool",
+    "radiusPreset": "sharp",
+    "semantic": {
+      "success": "#86efac",
+      "warning": "#fbbf24",
+      "danger": "#fb7185",
+      "info": "#67e8f9"
+    }
   }
 }

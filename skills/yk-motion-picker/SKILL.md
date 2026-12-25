@@ -1,15 +1,16 @@
 ---
 name: yk-motion-picker
-description: 新建项目、挑选动效、系统组件交互或视觉特效时使用。Use when creating a project or choosing motion/FX/components: classify the business, auto-match a preset, open the 2-tab preview picker (28 highlight FX + 100 system components × 3 variants + global motion console), then inject only the selected tokens, effects, and component variants. 先预览再选定。
+description: 新建项目、挑选色彩主题、动效、系统组件交互或视觉特效时使用。Use when creating a project or choosing color theme, motion, FX, or components: classify the business, auto-match a preset, open the 2-tab preview picker (color & theme console + 28 highlight FX + 100 system components × 3 variants + global motion console), then inject only the selected tokens, effects, and component variants. 先预览再选定。
 ---
 
 # YK Motion Picker
 
-在新建站点、后台、AI 应用或营销页时，用本 skill 决定三件事：
+在新建站点、后台、AI 应用或营销页时，用本 skill 决定四件事：
 
-1. **全局运动语言**：曲线预设、cubic-bezier、时长倍率和弹簧参数
-2. **视觉与亮点特效**：28 个 Signature / Tactile / Delight FX
-3. **系统组件交互**：100 个 Web 系统组件，每个 3 个命名变体（共 300 种模式）
+1. **色彩与主题**：8 套色板、亮色/暗色、主色与强调色、中性灰倾向和圆角
+2. **全局运动语言**：曲线预设、cubic-bezier、时长倍率和弹簧参数
+3. **视觉与亮点特效**：28 个 Signature / Tactile / Delight FX
+4. **系统组件交互**：100 个 Web 系统组件，每个 3 个命名变体（共 300 种模式）
 
 先根据业务自动匹配预设，再打开预览让用户亲手体验，最后只把选中的效果和组件变体写进代码。
 
@@ -42,11 +43,12 @@ description: 新建项目、挑选动效、系统组件交互或视觉特效时�
 
 - 亮点特效目录：`catalog/fx-manifest.json`
 - 系统组件目录：`catalog/components-manifest.json`
+- 色彩主题目录：`catalog/themes-manifest.json`
 - 预设：`presets/<preset-id>.json`
 
 向用户说明：
 
-1. **自动推荐了什么**：`selectedIds`（FX）、`recommendedComponents`（组件 ID → 变体 `a|b|c`）、`globalMotion`（`curvePreset` / `cubicBezier` / `durationScale` / `spring`），以及 FX 曲线 `curve`、时长 `durationMs`。
+1. **自动推荐了什么**：`selectedIds`（FX）、`recommendedComponents`（组件 ID → 变体 `a|b|c`）、`globalMotion`、`colorTheme`（`paletteId` / `mode` / `primary` / `accent` / `neutralTone` / `radiusPreset` / `semantic`），以及 FX 曲线 `curve`、时长 `durationMs`。
 2. **明确避开什么**：预设里的 `avoidNotes`，以及 FX 清单中 `avoidFor` 包含当前预设的效果。
 
 拿不准时选更克制的那个预设，并用一句短话告诉用户你选了哪一个。不要在未确认前把高成本 Signature 效果或旗舰组件写进项目。
@@ -60,17 +62,18 @@ description: 新建项目、挑选动效、系统组件交互或视觉特效时�
 3. 请用户在预览里完成这些事，再继续：
    - **Tab 1 · 视觉与亮点特效（28）**：体验 28 个 FX，查看 1+3+1 预算和 `avoidFor` 警告
    - **Tab 2 · 系统组件交互（100 × 3 变体）**：按 7 类筛选、搜索，切换每个组件的 `a/b/c` 变体，并用 Global Motion Curve & Duration Console 调节 Crisp / Apple Spring / Expressive / Snappy 与 `0.5×–2.0×` 时长倍率
+   - **色彩与主题控制台**：在两个 Tab 上方切换亮色/暗色、8 套色板、自定义主色与强调色、中性灰倾向和圆角；改动会立刻重绘全部 FX 与组件预览
    - 导出统一方案：`motion.config.json`、`motion.tokens.css`、AI 落地指令
 4. 以用户在预览中确认的选择为准。用户未打开预览、也未明确授权默认方案时，不要擅自落地全部推荐特效或组件。
 
-切换业务预设时，Tab 1 的已选 FX 与 Tab 2 的全局曲线、时长倍率和推荐组件变体必须一起更新。
+切换业务预设时，Tab 1 的已选 FX、Tab 2 的全局曲线、时长倍率和推荐组件变体，以及推荐 `colorTheme` 必须一起更新。用户之后仍可单独改颜色或明暗模式，且不会清掉已选 FX 与组件。
 
 ## Step 3 — 定向代码注入
 
 只生成用户确认过的内容：
 
-1. `motion.config.json`：业务预设、`globalMotion`、`selectedEffects`、`selectedComponents`（含所选变体）。
-2. `motion.tokens.css`：全局 `--yk-ease`、`--yk-dur-fast/base/slow`（随时长倍率缩放）、已选 FX / 组件 token，并且必须包含：
+1. `motion.config.json`：业务预设、`globalMotion`、`colorTheme`、`selectedEffects`、`selectedComponents`（含所选变体）。
+2. `motion.tokens.css`：`:root` 与 `[data-theme="light"]` / `[data-theme="dark"]` 色彩变量、圆角、全局 `--yk-ease`、`--yk-dur-fast/base/slow`（随时长倍率缩放）、已选 FX / 组件 token，并且必须包含：
 
 ```css
 @media (prefers-reduced-motion: reduce) {

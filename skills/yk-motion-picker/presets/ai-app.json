@@ -51,5 +51,20 @@
     "98": "a",
     "99": "b",
     "100": "a"
+  },
+  "colorTheme": {
+    "mode": "dark",
+    "paletteId": "obsidian-violet",
+    "primary": "#8b5cf6",
+    "secondary": "#6366f1",
+    "accent": "#c4b5fd",
+    "neutralTone": "cool",
+    "radiusPreset": "soft",
+    "semantic": {
+      "success": "#86efac",
+      "warning": "#fbbf24",
+      "danger": "#fb7185",
+      "info": "#93c5fd"
+    }
   }
 }

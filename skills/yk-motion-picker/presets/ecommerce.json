@@ -50,5 +50,20 @@
     "82": "b",
     "89": "c",
     "93": "a"
+  },
+  "colorTheme": {
+    "mode": "light",
+    "paletteId": "amber-commerce",
+    "primary": "#d97706",
+    "secondary": "#f59e0b",
+    "accent": "#ea580c",
+    "neutralTone": "warm",
+    "radiusPreset": "soft",
+    "semantic": {
+      "success": "#15803d",
+      "warning": "#b45309",
+      "danger": "#be123c",
+      "info": "#1d4ed8"
+    }
   }
 }

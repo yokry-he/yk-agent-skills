@@ -1,0 +1,275 @@
+{
+  "version": "1.0.0",
+  "skill": "yk-motion-picker",
+  "radiusPresets": {
+    "sharp": "4px",
+    "default": "10px",
+    "soft": "16px"
+  },
+  "palettes": [
+    {
+      "id": "obsidian-violet",
+      "name": "曜石紫",
+      "tagline": "AI 应用与深色科技产品",
+      "defaultMode": "dark",
+      "primary": "#8b5cf6",
+      "secondary": "#6366f1",
+      "accent": "#c4b5fd",
+      "neutralTone": "cool",
+      "radiusPreset": "soft",
+      "dark": {
+        "bg": "#0b0914",
+        "surface": "#161225",
+        "border": "rgba(196,181,253,.18)",
+        "text": "#f5f3ff",
+        "muted": "#c4b5fd",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#93c5fd"
+      },
+      "light": {
+        "bg": "#f6f3ff",
+        "surface": "#ffffff",
+        "border": "rgba(76,29,149,.14)",
+        "text": "#1e1b4b",
+        "muted": "#5b21b6",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#1d4ed8"
+      }
+    },
+    {
+      "id": "linear-indigo",
+      "name": "线性靛蓝",
+      "tagline": "专业 SaaS 与中后台系统",
+      "defaultMode": "light",
+      "primary": "#5e6ad2",
+      "secondary": "#8b93e6",
+      "accent": "#4f46e5",
+      "neutralTone": "cool",
+      "radiusPreset": "default",
+      "dark": {
+        "bg": "#0c0d14",
+        "surface": "#161822",
+        "border": "rgba(165,180,252,.16)",
+        "text": "#eef2ff",
+        "muted": "#a5b4fc",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#93c5fd"
+      },
+      "light": {
+        "bg": "#f4f6fb",
+        "surface": "#ffffff",
+        "border": "rgba(49,46,129,.12)",
+        "text": "#1e1b4b",
+        "muted": "#4338ca",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#1d4ed8"
+      }
+    },
+    {
+      "id": "apple-slate",
+      "name": "果味极简灰蓝",
+      "tagline": "精密工具与高效工作台",
+      "defaultMode": "light",
+      "primary": "#475569",
+      "secondary": "#64748b",
+      "accent": "#0284c7",
+      "neutralTone": "neutral",
+      "radiusPreset": "default",
+      "dark": {
+        "bg": "#0b0d10",
+        "surface": "#161a20",
+        "border": "rgba(148,163,184,.18)",
+        "text": "#f8fafc",
+        "muted": "#cbd5e1",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#7dd3fc"
+      },
+      "light": {
+        "bg": "#f5f7fa",
+        "surface": "#ffffff",
+        "border": "rgba(15,23,42,.12)",
+        "text": "#0f172a",
+        "muted": "#334155",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#0369a1"
+      }
+    },
+    {
+      "id": "emerald-fintech",
+      "name": "翡翠金融绿",
+      "tagline": "金融数据与分析大屏",
+      "defaultMode": "dark",
+      "primary": "#059669",
+      "secondary": "#34d399",
+      "accent": "#10b981",
+      "neutralTone": "cool",
+      "radiusPreset": "default",
+      "dark": {
+        "bg": "#07110e",
+        "surface": "#10201a",
+        "border": "rgba(52,211,153,.18)",
+        "text": "#ecfdf5",
+        "muted": "#6ee7b7",
+        "success": "#6ee7b7",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#67e8f9"
+      },
+      "light": {
+        "bg": "#f3faf7",
+        "surface": "#ffffff",
+        "border": "rgba(6,95,70,.14)",
+        "text": "#064e3b",
+        "muted": "#047857",
+        "success": "#047857",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#0e7490"
+      }
+    },
+    {
+      "id": "amber-commerce",
+      "name": "琥珀暖橙",
+      "tagline": "电商与高转化消费产品",
+      "defaultMode": "light",
+      "primary": "#d97706",
+      "secondary": "#f59e0b",
+      "accent": "#ea580c",
+      "neutralTone": "warm",
+      "radiusPreset": "soft",
+      "dark": {
+        "bg": "#140e08",
+        "surface": "#22180f",
+        "border": "rgba(251,191,36,.18)",
+        "text": "#fff7ed",
+        "muted": "#fdba74",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#93c5fd"
+      },
+      "light": {
+        "bg": "#fff8f1",
+        "surface": "#ffffff",
+        "border": "rgba(154,52,18,.14)",
+        "text": "#431407",
+        "muted": "#9a3412",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#1d4ed8"
+      }
+    },
+    {
+      "id": "rose-editorial",
+      "name": "玫瑰杂志红",
+      "tagline": "品牌官网与创意营销页",
+      "defaultMode": "dark",
+      "primary": "#e11d48",
+      "secondary": "#fb7185",
+      "accent": "#f43f5e",
+      "neutralTone": "warm",
+      "radiusPreset": "soft",
+      "dark": {
+        "bg": "#14080c",
+        "surface": "#221016",
+        "border": "rgba(251,113,133,.18)",
+        "text": "#fff1f2",
+        "muted": "#fda4af",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#93c5fd"
+      },
+      "light": {
+        "bg": "#fff5f6",
+        "surface": "#ffffff",
+        "border": "rgba(159,18,57,.14)",
+        "text": "#4c0519",
+        "muted": "#9f1239",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#1d4ed8"
+      }
+    },
+    {
+      "id": "cyber-cyan",
+      "name": "赛博青",
+      "tagline": "视觉展示与实时监控面板",
+      "defaultMode": "dark",
+      "primary": "#06b6d4",
+      "secondary": "#22d3ee",
+      "accent": "#67e8f9",
+      "neutralTone": "cool",
+      "radiusPreset": "sharp",
+      "dark": {
+        "bg": "#061016",
+        "surface": "#0d1c24",
+        "border": "rgba(103,232,249,.2)",
+        "text": "#ecfeff",
+        "muted": "#67e8f9",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#67e8f9"
+      },
+      "light": {
+        "bg": "#f2fbfd",
+        "surface": "#ffffff",
+        "border": "rgba(14,116,144,.16)",
+        "text": "#083344",
+        "muted": "#0e7490",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#0e7490"
+      }
+    },
+    {
+      "id": "warm-paper",
+      "name": "暖纸复古",
+      "tagline": "内容社区与知识库文档",
+      "defaultMode": "light",
+      "primary": "#b45309",
+      "secondary": "#d6a36a",
+      "accent": "#c2410c",
+      "neutralTone": "warm",
+      "radiusPreset": "soft",
+      "dark": {
+        "bg": "#16120c",
+        "surface": "#231c14",
+        "border": "rgba(214,163,106,.2)",
+        "text": "#faf6ef",
+        "muted": "#e7d3b0",
+        "success": "#86efac",
+        "warning": "#fbbf24",
+        "danger": "#fb7185",
+        "info": "#93c5fd"
+      },
+      "light": {
+        "bg": "#f7f1e6",
+        "surface": "#fffaf2",
+        "border": "rgba(120,53,15,.16)",
+        "text": "#431407",
+        "muted": "#9a3412",
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#be123c",
+        "info": "#1d4ed8"
+      }
+    }
+  ]
+}

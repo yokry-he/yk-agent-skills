@@ -50,5 +50,20 @@
     "89": "a",
     "93": "c",
     "94": "b"
+  },
+  "colorTheme": {
+    "mode": "dark",
+    "paletteId": "rose-editorial",
+    "primary": "#e11d48",
+    "secondary": "#fb7185",
+    "accent": "#f43f5e",
+    "neutralTone": "warm",
+    "radiusPreset": "soft",
+    "semantic": {
+      "success": "#86efac",
+      "warning": "#fbbf24",
+      "danger": "#fb7185",
+      "info": "#93c5fd"
+    }
   }
 }
