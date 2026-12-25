@@ -1,0 +1,19 @@
+{
+  "id": "ai-app",
+  "name": "AI 应用",
+  "nameEn": "AI App",
+  "temperament": "冷静、可信、过程可见",
+  "performanceBudget": "med",
+  "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "durationMs": 280,
+  "spring": { "stiffness": 340, "damping": 28, "mass": 0.9 },
+  "selectedIds": [
+    "liquid-glass-lens",
+    "button-press",
+    "copy-morph",
+    "sonner-toast",
+    "ai-streaming",
+    "thinking-indicator"
+  ],
+  "avoidNotes": "AI 产品要把等待和输出过程做清楚。避免彩纸、飞入购物车、翻牌和程序闪电。液态玻璃可以作为唯一主视觉，不要再叠粒子星座。"
+}

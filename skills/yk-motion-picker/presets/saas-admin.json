@@ -1,0 +1,18 @@
+{
+  "id": "saas-admin",
+  "name": "SaaS 后台",
+  "nameEn": "SaaS Admin",
+  "temperament": "克制、精确、低干扰",
+  "performanceBudget": "low",
+  "curve": "cubic-bezier(0.2, 0, 0, 1)",
+  "durationMs": 180,
+  "spring": { "stiffness": 420, "damping": 34, "mass": 0.8 },
+  "selectedIds": [
+    "button-press",
+    "copy-morph",
+    "sliding-tab",
+    "origin-popover",
+    "sonner-toast"
+  ],
+  "avoidNotes": "后台以效率和可读性优先。避免极光、全息、粒子、闪电、彩纸、飞入购物车和磁吸按钮。主视觉可以留空，把预算留给 3–5 个核心手感。"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "brand-landing",
+  "name": "品牌官网",
+  "nameEn": "Brand Landing",
+  "temperament": "叙事、留白、一次记住",
+  "performanceBudget": "med",
+  "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+  "durationMs": 480,
+  "spring": { "stiffness": 260, "damping": 24, "mass": 1 },
+  "selectedIds": [
+    "bento-spotlight",
+    "magnetic-cta",
+    "button-press",
+    "hover-lift",
+    "scroll-word-highlight"
+  ],
+  "avoidNotes": "官网只保留一个主视觉。避免飞入购物车、自动保存胶囊和密排后台加载骨架。滚动叙事可以有，但不要叠多层粒子与闪电。"
+}

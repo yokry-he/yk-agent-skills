@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YK Motion Picker</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elev: #111113;
+      --bg-card: #161618;
+      --bg-soft: #1c1c1f;
+      --line: rgba(255,255,255,.08);
+      --line-strong: rgba(255,255,255,.14);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --faint: #71717a;
+      --accent: #e4e4e7;
+      --accent-2: #93c5fd;
+      --good: #86efac;
+      --warn: #fbbf24;
+      --warn-bg: rgba(251,191,36,.12);
+      --danger: #fb7185;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 16px;
+      --ease: cubic-bezier(.22,1,.36,1);
+      --dur: 280ms;
+      --font: "SF Pro Display","Segoe UI","PingFang SC","Noto Sans SC",sans-serif;
+      --mono: "SF Mono","ui-monospace",Menlo,Consolas,monospace;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f4f5;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: #f4f4f5;
+      --line: rgba(24,24,27,.08);
+      --line-strong: rgba(24,24,27,.14);
+      --text: #18181b;
+      --muted: #52525b;
+      --faint: #71717a;
+      --accent: #18181b;
+      --accent-2: #2563eb;
+      --good: #15803d;
+      --warn: #b45309;
+      --warn-bg: rgba(245,158,11,.14);
+      --shadow: 0 18px 40px rgba(24,24,27,.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      letter-spacing: -.01em;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; padding-bottom: 92px; }
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner, .filters, .grid, .budget, .summary-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 0 10px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand strong { font-size: 15px; font-weight: 620; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .theme-btn, .ghost, .solid, .pill, .chip, .tab {
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+    }
+    .theme-btn { flex: none; }
+    .pills, .chips, .curve-row, .budget-metrics, .summary-inner, .export-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .pill, .chip, .tab { color: var(--muted); }
+    .pill.is-on, .chip.is-on, .tab.is-on {
+      background: var(--text); color: var(--bg); border-color: var(--text);
+    }
+    .controls { display: grid; gap: 10px; padding: 0 0 14px; }
+    .curve-row label { color: var(--muted); font-size: 12px; }
+    select, .bezier, .search {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .bezier { width: min(280px, 100%); font-family: var(--mono); font-size: 12px; }
+    .search { width: min(240px, 100%); }
+    input[type="range"] { width: min(220px, 46vw); accent-color: var(--accent-2); }
+    .budget {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: grid; gap: 8px;
+    }
+    .metric {
+      font-size: 12px; color: var(--muted);
+      background: var(--bg-soft); border-radius: 999px; padding: 5px 10px;
+    }
+    .metric b { color: var(--text); font-weight: 620; }
+    .warns { display: none; gap: 6px; }
+    .warns.is-on { display: grid; }
+    .warn {
+      color: var(--warn); background: var(--warn-bg);
+      border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 16px 0 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 14px; padding: 8px 0 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .card.is-selected { border-color: color-mix(in srgb, var(--accent-2) 55%, var(--line)); }
+    .card.is-avoid { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+    .preview {
+      position: relative; height: 168px; background:
+        radial-gradient(1200px 200px at 10% -20%, rgba(147,197,253,.12), transparent 50%),
+        var(--bg-soft);
+      overflow: hidden; isolation: isolate;
+    }
+    .preview canvas, .preview svg { display: block; width: 100%; height: 100%; }
+    .meta { padding: 12px 12px 14px; display: grid; gap: 8px; }
+    .title-row { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+    .title-row h3 { margin: 0; font-size: 14px; font-weight: 620; }
+    .title-row small { color: var(--faint); display: block; margin-top: 2px; }
+    .summary { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px; border-radius: 999px; padding: 3px 8px;
+      border: 1px solid var(--line); color: var(--muted);
+    }
+    .tag.rec { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+    .tag.avoid { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+    .toggle {
+      border: 0; border-radius: 10px; padding: 8px 10px;
+      background: var(--bg-soft); width: 100%;
+    }
+    .toggle.is-on { background: var(--text); color: var(--bg); }
+    .summary-bar {
+      position: sticky; bottom: 0; z-index: 25;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .summary-inner { padding: 12px 0; justify-content: space-between; }
+    .solid { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .modal {
+      position: fixed; inset: 0; display: none; place-items: end center;
+      background: rgba(0,0,0,.45); z-index: 40; padding: 16px;
+    }
+    .modal.is-open { display: grid; }
+    .drawer {
+      width: min(760px, 100%);
+      max-height: min(82vh, 760px);
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 20px 20px 12px 12px;
+      display: grid; grid-template-rows: auto auto 1fr;
+      overflow: hidden;
+    }
+    .drawer header, .export-tabs { padding: 14px 16px 0; }
+    .drawer header { display: flex; justify-content: space-between; align-items: center; }
+    .drawer h2 { margin: 0; font-size: 16px; }
+    .code-wrap { padding: 12px 16px 16px; overflow: auto; }
+    pre {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font-family: var(--mono); font-size: 12px; line-height: 1.55;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    }
+    .copy-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; }
+    .btn-demo, .mini-btn {
+      border: 0; border-radius: 12px; padding: 10px 14px;
+      background: var(--text); color: var(--bg);
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .btn-demo:active, .pressing { transform: scale(.96); }
+    .glass {
+      width: 78%; height: 92px; border-radius: 18px;
+      background: color-mix(in srgb, var(--bg-elev) 55%, transparent);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(16px);
+      position: relative; overflow: hidden;
+    }
+    .glass::after {
+      content: ""; position: absolute; width: 90px; height: 90px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.45), transparent 70%);
+      left: var(--lx, 30%); top: var(--ly, 20%); transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .bento { display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; width: 86%; height: 118px; }
+    .bento i {
+      display: block; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--line);
+      position: relative; overflow: hidden;
+    }
+    .bento i::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(120px circle at var(--sx,50%) var(--sy,50%), rgba(147,197,253,.35), transparent 55%);
+    }
+    .holo {
+      width: 132px; height: 86px; border-radius: 14px;
+      background: linear-gradient(135deg, #334155, #0f172a);
+      transform-style: preserve-3d; transform: perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      position: relative; overflow: hidden;
+    }
+    .holo::after {
+      content: ""; position: absolute; inset: -40%;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35), #67e8f9, #c4b5fd, transparent 70%);
+      transform: translateX(var(--hx, -20%));
+      mix-blend-mode: screen; opacity: .7;
+    }
+    .copy-btn { min-width: 108px; }
+    .tabs-demo { display: flex; gap: 4px; background: var(--bg-elev); padding: 4px; border-radius: 12px; position: relative; }
+    .tabs-demo button { border: 0; background: transparent; padding: 7px 10px; border-radius: 9px; color: var(--muted); position: relative; z-index: 1; }
+    .tabs-demo button.is-on { color: var(--text); }
+    .tab-ink {
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: 52px;
+      background: var(--bg-soft); border-radius: 9px;
+      transition: transform var(--dur) var(--ease), width var(--dur) var(--ease);
+    }
+    .pop-wrap { position: relative; }
+    .popover {
+      position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%) scale(.86);
+      opacity: 0; pointer-events: none; background: var(--bg-elev); border: 1px solid var(--line);
+      border-radius: 12px; padding: 8px 10px; font-size: 12px; white-space: nowrap;
+      transform-origin: top center;
+      transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+    .popover.is-on { opacity: 1; transform: translateX(-50%) scale(1); pointer-events: auto; }
+    .toasts { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; width: 150px; }
+    .toast {
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; font-size: 11px;
+      transform: translateY(8px) scale(.96); opacity: 0;
+      transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+    .toast.is-on { transform: none; opacity: 1; }
+    .drawer-demo {
+      position: absolute; left: 10px; right: 10px; bottom: 0; height: 78px;
+      background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px 16px 0 0;
+      transform: translateY(70%);
+      transition: transform var(--dur) var(--ease);
+      padding: 10px; font-size: 12px;
+    }
+    .drawer-demo.is-on { transform: none; }
+    .magnetic { position: relative; }
+    .focus-demo {
+      width: 78%; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 12px; outline: none;
+      transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .focus-demo:focus { border-color: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 25%, transparent); }
+    .switch {
+      width: 52px; height: 30px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--line);
+      position: relative;
+    }
+    .switch i {
+      position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--text); transition: transform var(--dur) var(--ease);
+    }
+    .switch.is-on i { transform: translateX(22px); }
+    .skel { width: 78%; display: grid; gap: 8px; }
+    .skel b, .skel span {
+      display: block; height: 10px; border-radius: 99px;
+      background: linear-gradient(90deg, var(--bg-elev), color-mix(in srgb, var(--text) 12%, var(--bg-elev)), var(--bg-elev));
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+    .skel span { width: 62%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .lift {
+      width: 120px; height: 78px; border-radius: 14px; background: var(--bg-elev); border: 1px solid var(--line);
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    }
+    .lift:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .wipe {
+      position: absolute; inset: 0; background: #f8fafc; color: #111;
+      clip-path: circle(0% at var(--wx, 80%) var(--wy, 20%));
+      transition: clip-path 500ms var(--ease);
+      display: grid; place-items: center; font-size: 12px;
+    }
+    .wipe.is-on { clip-path: circle(150% at var(--wx, 80%) var(--wy, 20%)); }
+    .flaps { display: flex; gap: 4px; }
+    .flap {
+      width: 28px; height: 40px; border-radius: 6px; background: #111; color: #f8fafc;
+      display: grid; place-items: center; font-family: var(--mono); position: relative; overflow: hidden;
+    }
+    .stream { width: 82%; font-size: 12px; line-height: 1.55; color: var(--muted); min-height: 72px; }
+    .caret { display: inline-block; width: 6px; height: 12px; background: var(--accent-2); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .think { display: flex; gap: 6px; }
+    .think i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: bounce 1s infinite; }
+    .think i:nth-child(2) { animation-delay: .15s; }
+    .think i:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 50% { transform: translateY(-5px); opacity: .5; } }
+    .pill-save {
+      border-radius: 999px; padding: 6px 10px; font-size: 12px; background: var(--bg-elev); border: 1px solid var(--line);
+      transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+    }
+    .pill-save.is-saved { color: var(--good); }
+    .ticker { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 650; }
+    .words { width: 84%; font-size: 15px; line-height: 1.6; }
+    .words span { color: var(--faint); transition: color var(--dur) var(--ease); }
+    .words span.is-on { color: var(--text); }
+    .cart-stage { position: relative; width: 100%; height: 100%; }
+    .cart {
+      position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--line); display: grid; place-items: center; background: var(--bg-elev);
+    }
+    .fly {
+      position: absolute; left: 28px; bottom: 28px; width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent-2);
+    }
+    .fly.go { animation: flycart var(--dur) var(--ease) forwards; }
+    @keyframes flycart {
+      to { transform: translate(168px, -92px) scale(.4); opacity: .2; }
+    }
+    .check path { fill: none; stroke: var(--good); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 48; stroke-dashoffset: 48; }
+    .check.is-on path { animation: draw 500ms var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 720px) {
+      .top-inner, .filters, .grid, .budget, .summary-inner { width: min(1180px, calc(100% - 20px)); }
+      .preview { height: 156px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand-row">
+          <div class="brand">
+            <strong>YK Motion Picker</strong>
+            <span>先预览，再选定。1 个主视觉 · 3–5 个手感 · 1 条曲线</span>
+          </div>
+          <button class="theme-btn" id="themeBtn" type="button">浅色</button>
+        </div>
+        <div class="controls">
+          <div class="pills" id="presetPills"></div>
+          <div class="curve-row">
+            <label for="curveSelect">曲线</label>
+            <select id="curveSelect">
+              <option value="cubic-bezier(0.2, 0, 0, 1)">Linear snappy</option>
+              <option value="cubic-bezier(0.16, 1, 0.3, 1)">Expo out</option>
+              <option value="cubic-bezier(0.22, 1, 0.36, 1)">Quint out</option>
+              <option value="cubic-bezier(0.2, 0.8, 0.2, 1)">Standard</option>
+              <option value="custom">自定义 cubic-bezier</option>
+            </select>
+            <input class="bezier" id="bezierInput" spellcheck="false" value="cubic-bezier(0.22, 1, 0.36, 1)" />
+            <label for="durRange">时长 <b id="durLabel">280ms</b></label>
+            <input id="durRange" type="range" min="120" max="800" step="10" value="280" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="budget" id="budgetBar">
+      <div class="budget-metrics">
+        <div class="metric">主视觉 <b id="sigCount">0/1</b></div>
+        <div class="metric">交互手感 <b id="coreCount">0/5</b></div>
+        <div class="metric">性能 <b id="perfLevel">低</b></div>
+        <div class="metric">已选 <b id="selCount">0</b></div>
+      </div>
+      <div class="warns" id="warnBox"></div>
+    </section>
+
+    <div class="filters">
+      <div class="chips" id="catChips"></div>
+      <input class="search" id="searchInput" placeholder="搜索效果" />
+      <button class="chip" id="onlySelected" type="button">仅看已选</button>
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <footer class="summary-bar">
+    <div class="summary-inner">
+      <div id="summaryText">尚未导出</div>
+      <div>
+        <button class="ghost" id="resetBtn" type="button">恢复预设</button>
+        <button class="solid" id="exportBtn" type="button">导出方案</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="exportModal" role="dialog" aria-modal="true">
+    <div class="drawer">
+      <header>
+        <h2>导出</h2>
+        <button class="ghost" id="closeExport" type="button">关闭</button>
+      </header>
+      <div class="export-tabs">
+        <button class="tab is-on" data-tab="json" type="button">配置 JSON</button>
+        <button class="tab" data-tab="css" type="button">motion.tokens.css</button>
+        <button class="tab" data-tab="prompt" type="button">AI 落地指令</button>
+      </div>
+      <div class="code-wrap">
+        <div class="copy-row"><button class="ghost" id="copyBtn" type="button">复制</button></div>
+        <pre id="exportCode"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MANIFEST = {
+  "version": "1.0.0",
+  "skill": "yk-motion-picker",
+  "budget": {
+    "signatureMax": 1,
+    "coreMin": 3,
+    "coreMax": 5,
+    "curveCount": 1
+  },
+  "categories": [
+    {
+      "id": "signature",
+      "name": "主视觉",
+      "nameEn": "Signature"
+    },
+    {
+      "id": "tactile",
+      "name": "交互手感",
+      "nameEn": "Tactile"
+    },
+    {
+      "id": "navigation",
+      "name": "导航与层",
+      "nameEn": "Navigation"
+    },
+    {
+      "id": "data-ai",
+      "name": "数据与 AI",
+      "nameEn": "Data & AI"
+    },
+    {
+      "id": "delight",
+      "name": "愉悦反馈",
+      "nameEn": "Delight"
+    }
+  ],
+  "effects": [
+    {
+      "id": "aurora-mesh",
+      "name": "极光网格",
+      "nameEn": "Aurora Mesh",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "Canvas",
+      "perfCost": "med",
+      "bestFor": [
+        "brand-landing",
+        "ai-app",
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "summary": "缓慢流动的多层色带网格，适合作为品牌或 AI 产品的主视觉氛围，不宜铺满后台。"
+    },
+    {
+      "id": "liquid-glass-lens",
+      "name": "液态玻璃透镜",
+      "nameEn": "Liquid Glass Lens",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "CSS",
+      "perfCost": "med",
+      "bestFor": [
+        "brand-landing",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "saas-admin"
+      ],
+      "summary": "跟随指针的折射高光与毛玻璃透镜，适合英雄区卡片，后台密集表格上会显得嘈杂。"
+    },
+    {
+      "id": "bento-spotlight",
+      "name": "便当聚光",
+      "nameEn": "Bento Spotlight",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "brand-landing",
+        "saas-admin",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "creative-showcase"
+      ],
+      "summary": "指针驱动的径向聚光扫过便当格，克制且可读，适合官网与产品能力展示。"
+    },
+    {
+      "id": "holographic-card",
+      "name": "全息卡片",
+      "nameEn": "Holographic Card",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "CSS",
+      "perfCost": "med",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "summary": "倾斜 3D 卡片叠加虹彩箔面，适合作品集与品牌故事，不适合高频操作界面。"
+    },
+    {
+      "id": "particle-constellation",
+      "name": "粒子星座",
+      "nameEn": "Particle Constellation",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "Canvas",
+      "perfCost": "high",
+      "bestFor": [
+        "creative-showcase",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "summary": "节点连线的粒子场，指针靠近时聚合。性能成本高，只适合作为唯一主视觉。"
+    },
+    {
+      "id": "procedural-lightning",
+      "name": "程序闪电",
+      "nameEn": "Procedural Lightning",
+      "category": "signature",
+      "tier": "signature",
+      "tech": "Canvas",
+      "perfCost": "high",
+      "bestFor": [
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "summary": "分形闪电划过画布，戏剧性强。后台、电商与冷静的 AI 产品应避免。"
+    },
+    {
+      "id": "button-press",
+      "name": "按压缩放",
+      "nameEn": "Button Press",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "avoidFor": [],
+      "summary": "按下时轻微缩放并回弹，是几乎所有产品都该有的基础手感。"
+    },
+    {
+      "id": "copy-morph",
+      "name": "复制变形",
+      "nameEn": "Copy Morph",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "creative-showcase"
+      ],
+      "summary": "复制按钮在图标与对勾之间变形，适合后台、文档与 AI 输出区。"
+    },
+    {
+      "id": "magnetic-cta",
+      "name": "磁吸主按钮",
+      "nameEn": "Magnetic CTA",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin"
+      ],
+      "summary": "指针靠近时按钮被轻轻吸过去。适合官网主行动，后台表格操作区会干扰点击。"
+    },
+    {
+      "id": "input-focus-ring",
+      "name": "输入聚焦环",
+      "nameEn": "Input Focus Ring",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [],
+      "summary": "聚焦时描边与光晕同步展开，保证键盘可达与表单反馈。"
+    },
+    {
+      "id": "toggle-spring",
+      "name": "弹簧开关",
+      "nameEn": "Toggle Spring",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [],
+      "summary": "开关滑块带轻微过冲的弹簧位移，适合设置与筛选。"
+    },
+    {
+      "id": "skeleton-shimmer",
+      "name": "骨架微光",
+      "nameEn": "Skeleton Shimmer",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [
+        "creative-showcase"
+      ],
+      "summary": "加载占位上的斜向微光，降低等待焦虑。创意展馆更适合直接呈现作品。"
+    },
+    {
+      "id": "hover-lift",
+      "name": "悬停抬升",
+      "nameEn": "Hover Lift",
+      "category": "tactile",
+      "tier": "core",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin"
+      ],
+      "summary": "卡片悬停抬升并加深阴影。商品卡与作品卡合适，密排后台列表会跳动。"
+    },
+    {
+      "id": "sliding-tab",
+      "name": "滑动标签",
+      "nameEn": "Sliding Tab",
+      "category": "navigation",
+      "tier": "core",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [],
+      "summary": "指示条在标签间滑动，保持空间连续，适合后台分区与商品分类。"
+    },
+    {
+      "id": "origin-popover",
+      "name": "原点弹出",
+      "nameEn": "Origin Popover",
+      "category": "navigation",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [],
+      "summary": "菜单或对话框从触发点缩放展开，让用户知道层从哪里来。"
+    },
+    {
+      "id": "sonner-toast",
+      "name": "叠层通知",
+      "nameEn": "Sonner Stacked Toast",
+      "category": "navigation",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [
+        "creative-showcase"
+      ],
+      "summary": "通知从底部叠起并轻微缩放，适合操作回执。沉浸式展馆应少打断。"
+    },
+    {
+      "id": "vaul-drawer",
+      "name": "底部抽屉",
+      "nameEn": "Vaul Drawer",
+      "category": "navigation",
+      "tier": "core",
+      "tech": "Spring",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "avoidFor": [],
+      "summary": "可拖拽的底部抽屉，适合移动端筛选、购物车与详情。"
+    },
+    {
+      "id": "circular-theme-wipe",
+      "name": "圆形主题擦除",
+      "nameEn": "Circular Theme Wipe",
+      "category": "navigation",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "med",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "saas-admin"
+      ],
+      "summary": "从触发点圆形扩散切换明暗主题。观感强，后台频繁切换时偏重。"
+    },
+    {
+      "id": "split-flap-board",
+      "name": "翻牌时刻表",
+      "nameEn": "Split-Flap Board",
+      "category": "navigation",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "med",
+      "bestFor": [
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "summary": "机械翻牌更新数字或短词，适合展陈与品牌时刻，不适合实时数据后台。"
+    },
+    {
+      "id": "ai-streaming",
+      "name": "流式输出",
+      "nameEn": "AI Streaming",
+      "category": "data-ai",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "ai-app"
+      ],
+      "avoidFor": [
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "summary": "逐字或逐词显现模型输出，并带光标。AI 应用的核心反馈，电商页不必使用。"
+    },
+    {
+      "id": "thinking-indicator",
+      "name": "思考指示",
+      "nameEn": "Thinking Indicator",
+      "category": "data-ai",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "ai-app"
+      ],
+      "avoidFor": [
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "summary": "三点或波形表示模型正在推理，避免空白等待。"
+    },
+    {
+      "id": "autosave-pill",
+      "name": "自动保存胶囊",
+      "nameEn": "Autosave Pill",
+      "category": "data-ai",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "summary": "「保存中 / 已保存」胶囊状态切换，适合编辑器与配置后台。"
+    },
+    {
+      "id": "number-ticker",
+      "name": "数字滚动",
+      "nameEn": "Number Ticker",
+      "category": "data-ai",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "brand-landing"
+      ],
+      "avoidFor": [],
+      "summary": "指标从旧值滚到新值，适合仪表盘与销量数字，幅度要克制。"
+    },
+    {
+      "id": "chart-draw",
+      "name": "图表描线",
+      "nameEn": "Chart Draw",
+      "category": "data-ai",
+      "tier": "accent",
+      "tech": "SVG",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "avoidFor": [
+        "creative-showcase"
+      ],
+      "summary": "折线按路径长度描出，帮助用户读懂趋势，避免整图瞬间砸出来。"
+    },
+    {
+      "id": "scroll-word-highlight",
+      "name": "滚动词高亮",
+      "nameEn": "Scroll Word Highlight",
+      "category": "delight",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin"
+      ],
+      "summary": "滚动时逐词点亮叙事文案，适合官网故事段，后台文档流不必使用。"
+    },
+    {
+      "id": "confetti-burst",
+      "name": "彩纸爆发",
+      "nameEn": "Confetti Burst",
+      "category": "delight",
+      "tier": "accent",
+      "tech": "Canvas",
+      "perfCost": "med",
+      "bestFor": [
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "summary": "成功瞬间的短促彩纸。适合下单或作品发布，后台与冷静 AI 产品应避免。"
+    },
+    {
+      "id": "fly-to-cart",
+      "name": "飞入购物车",
+      "nameEn": "Fly to Cart",
+      "category": "delight",
+      "tier": "accent",
+      "tech": "CSS",
+      "perfCost": "low",
+      "bestFor": [
+        "ecommerce"
+      ],
+      "avoidFor": [
+        "saas-admin",
+        "ai-app",
+        "brand-landing"
+      ],
+      "summary": "商品缩略图沿弧线飞入购物车，强化加购反馈。非电商场景会显得滑稽。"
+    },
+    {
+      "id": "success-check-draw",
+      "name": "成功对勾描画",
+      "nameEn": "Success Check Draw",
+      "category": "delight",
+      "tier": "accent",
+      "tech": "SVG",
+      "perfCost": "low",
+      "bestFor": [
+        "saas-admin",
+        "ai-app",
+        "ecommerce"
+      ],
+      "avoidFor": [],
+      "summary": "对勾按路径描出，作为提交成功的安静确认，可替代夸张庆祝。"
+    }
+  ]
+};
+    const PRESETS = {
+  "ai-app": {
+    "id": "ai-app",
+    "name": "AI 应用",
+    "nameEn": "AI App",
+    "temperament": "冷静、可信、过程可见",
+    "performanceBudget": "med",
+    "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationMs": 280,
+    "spring": {
+      "stiffness": 340,
+      "damping": 28,
+      "mass": 0.9
+    },
+    "selectedIds": [
+      "liquid-glass-lens",
+      "button-press",
+      "copy-morph",
+      "sonner-toast",
+      "ai-streaming",
+      "thinking-indicator"
+    ],
+    "avoidNotes": "AI 产品要把等待和输出过程做清楚。避免彩纸、飞入购物车、翻牌和程序闪电。液态玻璃可以作为唯一主视觉，不要再叠粒子星座。"
+  },
+  "brand-landing": {
+    "id": "brand-landing",
+    "name": "品牌官网",
+    "nameEn": "Brand Landing",
+    "temperament": "叙事、留白、一次记住",
+    "performanceBudget": "med",
+    "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "durationMs": 480,
+    "spring": {
+      "stiffness": 260,
+      "damping": 24,
+      "mass": 1
+    },
+    "selectedIds": [
+      "bento-spotlight",
+      "magnetic-cta",
+      "button-press",
+      "hover-lift",
+      "scroll-word-highlight"
+    ],
+    "avoidNotes": "官网只保留一个主视觉。避免飞入购物车、自动保存胶囊和密排后台加载骨架。滚动叙事可以有，但不要叠多层粒子与闪电。"
+  },
+  "creative-showcase": {
+    "id": "creative-showcase",
+    "name": "创意展馆",
+    "nameEn": "Creative Showcase",
+    "temperament": "戏剧、材质、可停留观看",
+    "performanceBudget": "high",
+    "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "durationMs": 560,
+    "spring": {
+      "stiffness": 180,
+      "damping": 18,
+      "mass": 1.1
+    },
+    "selectedIds": [
+      "holographic-card",
+      "magnetic-cta",
+      "button-press",
+      "hover-lift",
+      "split-flap-board"
+    ],
+    "avoidNotes": "展馆可以更敢用材质与主视觉，但仍只保留一个 Signature。避免自动保存、骨架微光和图表描线这类工具型反馈。粒子与闪电不要和全息卡片同时作为主视觉。"
+  },
+  "ecommerce": {
+    "id": "ecommerce",
+    "name": "电商营销",
+    "nameEn": "Ecommerce",
+    "temperament": "利落、转化、反馈明确",
+    "performanceBudget": "med",
+    "curve": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "durationMs": 240,
+    "spring": {
+      "stiffness": 380,
+      "damping": 26,
+      "mass": 0.85
+    },
+    "selectedIds": [
+      "button-press",
+      "hover-lift",
+      "sliding-tab",
+      "sonner-toast",
+      "fly-to-cart"
+    ],
+    "avoidNotes": "电商优先加购与结算反馈。避免极光、全息、粒子和闪电这类高成本主视觉。彩纸只在支付成功时短促出现，不要常驻。"
+  },
+  "saas-admin": {
+    "id": "saas-admin",
+    "name": "SaaS 后台",
+    "nameEn": "SaaS Admin",
+    "temperament": "克制、精确、低干扰",
+    "performanceBudget": "low",
+    "curve": "cubic-bezier(0.2, 0, 0, 1)",
+    "durationMs": 180,
+    "spring": {
+      "stiffness": 420,
+      "damping": 34,
+      "mass": 0.8
+    },
+    "selectedIds": [
+      "button-press",
+      "copy-morph",
+      "sliding-tab",
+      "origin-popover",
+      "sonner-toast"
+    ],
+    "avoidNotes": "后台以效率和可读性优先。避免极光、全息、粒子、闪电、彩纸、飞入购物车和磁吸按钮。主视觉可以留空，把预算留给 3–5 个核心手感。"
+  }
+};
+    const CATS = [{ id: "all", name: "全部" }].concat(MANIFEST.categories);
+    const EFFECTS = MANIFEST.effects;
+    const BY_ID = Object.fromEntries(EFFECTS.map((e) => [e.id, e]));
+
+    const state = {
+      presetId: "saas-admin",
+      selected: new Set(),
+      curve: PRESETS["saas-admin"].curve,
+      durationMs: PRESETS["saas-admin"].durationMs,
+      spring: { ...PRESETS["saas-admin"].spring },
+      category: "all",
+      query: "",
+      onlySelected: false,
+      tab: "json",
+      theme: "dark",
+    };
+
+    const loops = new Map();
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const id = entry.target.dataset.fx;
+        const loop = loops.get(id);
+        if (!loop) continue;
+        if (entry.isIntersecting) loop.start();
+        else loop.stop();
+      }
+    }, { threshold: 0.08 });
+
+    function $(id) { return document.getElementById(id); }
+    function applyMotionVars() {
+      document.documentElement.style.setProperty("--ease", state.curve);
+      document.documentElement.style.setProperty("--dur", state.durationMs + "ms");
+    }
+    function currentPreset() { return PRESETS[state.presetId]; }
+
+    function applyPreset(id, silent) {
+      const preset = PRESETS[id] || PRESETS["saas-admin"];
+      state.presetId = preset.id;
+      state.selected = new Set(preset.selectedIds);
+      state.curve = preset.curve;
+      state.durationMs = preset.durationMs;
+      state.spring = { ...preset.spring };
+      $("bezierInput").value = state.curve;
+      $("durRange").value = String(state.durationMs);
+      $("durLabel").textContent = state.durationMs + "ms";
+      const known = [...$("curveSelect").options].some((o) => o.value === state.curve);
+      $("curveSelect").value = known ? state.curve : "custom";
+      applyMotionVars();
+      renderPills();
+      renderGrid();
+      renderBudget();
+      if (!silent) $("summaryText").textContent = preset.name + " · " + preset.selectedIds.length + " 项推荐";
+    }
+
+    const PRESET_ORDER = ["saas-admin", "brand-landing", "ai-app", "ecommerce", "creative-showcase"];
+    function renderPills() {
+      $("presetPills").innerHTML = PRESET_ORDER.map((id) => PRESETS[id]).filter(Boolean).map((p) =>
+        `<button class="pill${p.id === state.presetId ? " is-on" : ""}" data-preset="${p.id}" type="button">${p.name}</button>`
+      ).join("");
+    }
+
+    function renderCats() {
+      $("catChips").innerHTML = CATS.map((c) =>
+        `<button class="chip${c.id === state.category ? " is-on" : ""}" data-cat="${c.id}" type="button">${c.name}</button>`
+      ).join("");
+    }
+
+    function visibleEffects() {
+      const q = state.query.trim().toLowerCase();
+      return EFFECTS.filter((e) => {
+        if (state.category !== "all" && e.category !== state.category) return false;
+        if (state.onlySelected && !state.selected.has(e.id)) return false;
+        if (!q) return true;
+        return [e.id, e.name, e.nameEn, e.summary].join(" ").toLowerCase().includes(q);
+      });
+    }
+
+    function previewMarkup(id) {
+      const map = {
+        "aurora-mesh": `<canvas data-canvas="aurora-mesh"></canvas>`,
+        "liquid-glass-lens": `<div class="stage"><div class="glass" data-lens></div></div>`,
+        "bento-spotlight": `<div class="stage"><div class="bento" data-bento><i></i><i></i><i></i></div></div>`,
+        "holographic-card": `<div class="stage"><div class="holo" data-holo></div></div>`,
+        "particle-constellation": `<canvas data-canvas="particle-constellation"></canvas>`,
+        "procedural-lightning": `<canvas data-canvas="procedural-lightning"></canvas>`,
+        "button-press": `<div class="stage"><button class="btn-demo" data-press type="button">按下我</button></div>`,
+        "copy-morph": `<div class="stage"><button class="btn-demo copy-btn" data-copy type="button">复制</button></div>`,
+        "magnetic-cta": `<div class="stage"><button class="btn-demo magnetic" data-magnet type="button">开始使用</button></div>`,
+        "input-focus-ring": `<div class="stage"><input class="focus-demo" placeholder="聚焦看看光环" /></div>`,
+        "toggle-spring": `<div class="stage"><button class="switch" data-switch type="button" aria-pressed="false"><i></i></button></div>`,
+        "skeleton-shimmer": `<div class="stage"><div class="skel"><b></b><span></span><b></b></div></div>`,
+        "hover-lift": `<div class="stage"><div class="lift"></div></div>`,
+        "sliding-tab": `<div class="stage"><div class="tabs-demo" data-tabs><div class="tab-ink"></div><button class="is-on" type="button">概览</button><button type="button">成员</button><button type="button">账单</button></div></div>`,
+        "origin-popover": `<div class="stage"><div class="pop-wrap"><button class="mini-btn" data-pop type="button">打开菜单</button><div class="popover">从触发点展开</div></div></div>`,
+        "sonner-toast": `<div class="stage"><button class="mini-btn" data-toast type="button">推送通知</button><div class="toasts"></div></div>`,
+        "vaul-drawer": `<div class="stage"><button class="mini-btn" data-drawer type="button">打开抽屉</button><div class="drawer-demo">可拖起的底部抽屉</div></div>`,
+        "circular-theme-wipe": `<div class="stage"><button class="mini-btn" data-wipe type="button">切换主题</button><div class="wipe">浅色表面</div></div>`,
+        "split-flap-board": `<div class="stage"><div class="flaps" data-flaps></div></div>`,
+        "ai-streaming": `<div class="stage"><div class="stream" data-stream></div></div>`,
+        "thinking-indicator": `<div class="stage"><div class="think"><i></i><i></i><i></i></div></div>`,
+        "autosave-pill": `<div class="stage"><div class="pill-save" data-save>已保存</div></div>`,
+        "number-ticker": `<div class="stage"><div class="ticker" data-ticker>0</div></div>`,
+        "chart-draw": `<div class="stage"><svg viewBox="0 0 220 90" data-chart><path d="M8 70 C 40 70, 50 20, 80 28 S 130 80, 160 40 S 200 18, 212 24" fill="none" stroke="#93c5fd" stroke-width="3"/></svg></div>`,
+        "scroll-word-highlight": `<div class="stage"><div class="words" data-words></div></div>`,
+        "confetti-burst": `<canvas data-canvas="confetti-burst"></canvas>`,
+        "fly-to-cart": `<div class="cart-stage"><button class="mini-btn" data-fly type="button" style="position:absolute;left:16px;bottom:16px">加入</button><div class="fly"></div><div class="cart">袋</div></div>`,
+        "success-check-draw": `<div class="stage"><svg class="check" data-check viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" opacity=".15"/><path d="M18 33 l9 9 19-20"/></svg></div>`,
+      };
+      return map[id] || "";
+    }
+
+    function renderGrid() {
+      stopAllLoops();
+      const preset = currentPreset();
+      $("grid").innerHTML = visibleEffects().map((e) => {
+        const selected = state.selected.has(e.id);
+        const rec = e.bestFor.includes(state.presetId);
+        const avoid = e.avoidFor.includes(state.presetId);
+        return `<article class="card${selected ? " is-selected" : ""}${avoid ? " is-avoid" : ""}" data-card="${e.id}">
+          <div class="preview" data-fx="${e.id}">${previewMarkup(e.id)}</div>
+          <div class="meta">
+            <div class="title-row">
+              <div><h3>${e.name}</h3><small>${e.nameEn} · ${e.tech} · ${e.perfCost}</small></div>
+            </div>
+            <p class="summary">${e.summary}</p>
+            <div class="tags">
+              ${rec ? `<span class="tag rec">AI 推荐</span>` : ""}
+              ${avoid ? `<span class="tag avoid">不建议</span>` : ""}
+              <span class="tag">${e.tier}</span>
+            </div>
+            <button class="toggle${selected ? " is-on" : ""}" data-toggle="${e.id}" type="button">${selected ? "已选" : "加入"}</button>
+          </div>
+        </article>`;
+      }).join("");
+      bindPreviews();
+      $("onlySelected").classList.toggle("is-on", state.onlySelected);
+    }
+
+    function selectedEffects() {
+      return [...state.selected].map((id) => BY_ID[id]).filter(Boolean);
+    }
+
+    function renderBudget() {
+      const selected = selectedEffects();
+      const sig = selected.filter((e) => e.tier === "signature").length;
+      const core = selected.filter((e) => e.tier === "core").length;
+      const high = selected.filter((e) => e.perfCost === "high").length;
+      const med = selected.filter((e) => e.perfCost === "med").length;
+      $("sigCount").textContent = sig + "/1";
+      $("coreCount").textContent = core + "/5";
+      $("selCount").textContent = String(selected.length);
+      $("perfLevel").textContent = high ? "高" : med ? "中" : "低";
+      const warns = [];
+      if (sig > 1) warns.push("主视觉超过 1 个，请只保留一个 Signature。");
+      if (core > 5) warns.push("交互手感超过 5 个，页面会显得吵。");
+      if (core > 0 && core < 3) warns.push("核心手感少于 3 个，基础反馈可能不够完整。");
+      if (high > 1) warns.push("同时选中了多个高成本 Canvas 效果。");
+      for (const e of selected) {
+        if (e.avoidFor.includes(state.presetId)) {
+          warns.push("「" + e.name + "」不建议用于当前业务「" + currentPreset().name + "」。");
+        }
+      }
+      $("warnBox").innerHTML = warns.map((w) => `<div class="warn">${w}</div>`).join("");
+      $("warnBox").classList.toggle("is-on", warns.length > 0);
+      $("budgetBar").dataset.conflict = warns.length ? "1" : "0";
+      $("summaryText").textContent = currentPreset().name + " · 已选 " + selected.length + " 项" + (warns.length ? " · 有冲突警告" : "");
+    }
+
+    function exportPayload() {
+      return {
+        presetId: state.presetId,
+        curve: state.curve,
+        durationMs: state.durationMs,
+        spring: state.spring,
+        selectedIds: [...state.selected],
+      };
+    }
+
+    function exportCss() {
+      return `:root {
+  --motion-ease: ${state.curve};
+  --motion-duration: ${state.durationMs}ms;
+  --motion-spring-stiffness: ${state.spring.stiffness};
+  --motion-spring-damping: ${state.spring.damping};
+  --motion-spring-mass: ${state.spring.mass};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 1ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+`;
+    }
+
+    function exportPrompt() {
+      const ids = [...state.selected].join(", ");
+      return `请按 yk-motion-picker 落地动效，不要加入未列出的特效。
+业务预设：${state.presetId}
+曲线：${state.curve}
+时长：${state.durationMs}ms
+弹簧：stiffness ${state.spring.stiffness}, damping ${state.spring.damping}, mass ${state.spring.mass}
+已选效果：${ids}
+请生成 motion.tokens.css（含 prefers-reduced-motion: reduce）、motion.config.ts，以及上述效果对应的组件实现。`;
+    }
+
+    function currentExportText() {
+      if (state.tab === "css") return exportCss();
+      if (state.tab === "prompt") return exportPrompt();
+      return JSON.stringify(exportPayload(), null, 2);
+    }
+
+    function openExport() {
+      $("exportModal").classList.add("is-open");
+      $("exportCode").textContent = currentExportText();
+    }
+
+    async function copyCurrent() {
+      const text = currentExportText();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      $("copyBtn").textContent = "✓ 已复制";
+      setTimeout(() => { $("copyBtn").textContent = "复制"; }, 1200);
+    }
+
+    function stopAllLoops() {
+      for (const loop of loops.values()) loop.stop();
+      loops.clear();
+    }
+
+    function fitCanvas(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function makeLoop(id, canvas, draw) {
+      let raf = 0;
+      let running = false;
+      const tick = (t) => {
+        if (!running) return;
+        draw(t);
+        raf = requestAnimationFrame(tick);
+      };
+      const loop = {
+        start() { if (running) return; running = true; raf = requestAnimationFrame(tick); },
+        stop() { running = false; cancelAnimationFrame(raf); },
+      };
+      loops.set(id, loop);
+      io.observe(canvas.parentElement);
+      return loop;
+    }
+
+    function bindCanvas(id, canvas) {
+      if (id === "aurora-mesh") {
+        let ctx, w, h;
+        const resize = () => ({ ctx, w, h } = fitCanvas(canvas));
+        resize();
+        makeLoop(id, canvas, (t) => {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < 3; i++) {
+            const g = ctx.createRadialGradient(
+              w * (0.3 + 0.2 * Math.sin(t / 900 + i)),
+              h * (0.4 + 0.2 * Math.cos(t / 1100 + i)),
+              10,
+              w * 0.5, h * 0.5, w * 0.7
+            );
+            g.addColorStop(0, ["rgba(56,189,248,.45)", "rgba(167,139,250,.4)", "rgba(52,211,153,.35)"][i]);
+            g.addColorStop(1, "transparent");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+          }
+        });
+      }
+      if (id === "particle-constellation") {
+        let ctx, w, h;
+        ({ ctx, w, h } = fitCanvas(canvas));
+        const pts = Array.from({ length: 28 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
+        makeLoop(id, canvas, () => {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of pts) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+          }
+          ctx.strokeStyle = "rgba(147,197,253,.28)";
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+              if (dx * dx + dy * dy < 3600) {
+                ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+              }
+            }
+          }
+          ctx.fillStyle = "#93c5fd";
+          for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+        });
+      }
+      if (id === "procedural-lightning") {
+        let ctx, w, h, last = 0, bolt = [];
+        ({ ctx, w, h } = fitCanvas(canvas));
+        const makeBolt = () => {
+          bolt = [{ x: w * 0.5, y: 0 }];
+          while (bolt[bolt.length - 1].y < h) {
+            const prev = bolt[bolt.length - 1];
+            bolt.push({ x: prev.x + (Math.random() - .5) * 28, y: prev.y + 10 + Math.random() * 12 });
+          }
+        };
+        makeBolt();
+        makeLoop(id, canvas, (t) => {
+          ctx.fillStyle = "rgba(9,9,11,.28)";
+          ctx.fillRect(0, 0, w, h);
+          if (t - last > 700) { makeBolt(); last = t; }
+          ctx.strokeStyle = "rgba(191,219,254,.9)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          bolt.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+          ctx.stroke();
+        });
+      }
+      if (id === "confetti-burst") {
+        let ctx, w, h, parts = [];
+        ({ ctx, w, h } = fitCanvas(canvas));
+        canvas.parentElement.addEventListener("click", () => {
+          parts = Array.from({ length: 42 }, () => ({
+            x: w / 2, y: h / 2, vx: (Math.random() - .5) * 6, vy: Math.random() * -5 - 1,
+            c: ["#93c5fd", "#f9a8d4", "#fde68a", "#86efac"][Math.floor(Math.random() * 4)], life: 1
+          }));
+        });
+        makeLoop(id, canvas, () => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(255,255,255,.35)";
+          ctx.font = "12px sans-serif";
+          ctx.fillText("点击释放彩纸", 12, 20);
+          parts.forEach((p) => {
+            p.vy += 0.12; p.x += p.vx; p.y += p.vy; p.life -= 0.012;
+            ctx.globalAlpha = Math.max(p.life, 0);
+            ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 4, 7);
+          });
+          ctx.globalAlpha = 1;
+          parts = parts.filter((p) => p.life > 0);
+        });
+      }
+    }
+
+    function bindPreviews() {
+      document.querySelectorAll("[data-canvas]").forEach((canvas) => bindCanvas(canvas.dataset.canvas, canvas));
+      document.querySelectorAll("[data-lens]").forEach((el) => {
+        el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--lx", ((ev.clientX - r.left) / r.width) * 100 + "%");
+          el.style.setProperty("--ly", ((ev.clientY - r.top) / r.height) * 100 + "%");
+        });
+      });
+      document.querySelectorAll("[data-bento]").forEach((el) => {
+        el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          el.querySelectorAll("i").forEach((cell) => {
+            cell.style.setProperty("--sx", ev.clientX - r.left + "px");
+            cell.style.setProperty("--sy", ev.clientY - r.top + "px");
+          });
+        });
+      });
+      document.querySelectorAll("[data-holo]").forEach((el) => {
+        el.addEventListener("pointermove", (ev) => {
+          const r = el.getBoundingClientRect();
+          const x = (ev.clientX - r.left) / r.width - .5;
+          const y = (ev.clientY - r.top) / r.height - .5;
+          el.style.setProperty("--ry", (x * 18) + "deg");
+          el.style.setProperty("--rx", (-y * 16) + "deg");
+          el.style.setProperty("--hx", (x * 40) + "%");
+        });
+      });
+      document.querySelectorAll("[data-press]").forEach((btn) => {
+        btn.addEventListener("pointerdown", () => btn.classList.add("pressing"));
+        btn.addEventListener("pointerup", () => btn.classList.remove("pressing"));
+        btn.addEventListener("pointerleave", () => btn.classList.remove("pressing"));
+      });
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.textContent = "已复制";
+          setTimeout(() => { btn.textContent = "复制"; }, 900);
+        });
+      });
+      document.querySelectorAll("[data-magnet]").forEach((btn) => {
+        const stage = btn.parentElement;
+        stage.addEventListener("pointermove", (ev) => {
+          const r = btn.getBoundingClientRect();
+          const dx = ev.clientX - (r.left + r.width / 2);
+          const dy = ev.clientY - (r.top + r.height / 2);
+          btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+        });
+        stage.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+      });
+      document.querySelectorAll("[data-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.classList.toggle("is-on"));
+      });
+      document.querySelectorAll("[data-tabs]").forEach((tabs) => {
+        const ink = tabs.querySelector(".tab-ink");
+        const buttons = [...tabs.querySelectorAll("button")];
+        const move = (btn) => {
+          buttons.forEach((b) => b.classList.toggle("is-on", b === btn));
+          ink.style.width = btn.offsetWidth + "px";
+          ink.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+        };
+        move(buttons[0]);
+        buttons.forEach((btn) => btn.addEventListener("click", () => move(btn)));
+      });
+      document.querySelectorAll("[data-pop]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.nextElementSibling.classList.toggle("is-on"));
+      });
+      document.querySelectorAll("[data-toast]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = btn.parentElement.querySelector(".toasts");
+          const el = document.createElement("div");
+          el.className = "toast";
+          el.textContent = "已保存更改";
+          box.prepend(el);
+          requestAnimationFrame(() => el.classList.add("is-on"));
+          while (box.children.length > 3) box.lastElementChild.remove();
+        });
+      });
+      document.querySelectorAll("[data-drawer]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.parentElement.querySelector(".drawer-demo").classList.toggle("is-on"));
+      });
+      document.querySelectorAll("[data-wipe]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          const wipe = btn.parentElement.querySelector(".wipe");
+          const r = btn.parentElement.getBoundingClientRect();
+          wipe.style.setProperty("--wx", ev.clientX - r.left + "px");
+          wipe.style.setProperty("--wy", ev.clientY - r.top + "px");
+          wipe.classList.toggle("is-on");
+        });
+      });
+      document.querySelectorAll("[data-flaps]").forEach((box) => {
+        const chars = "YKFX";
+        box.innerHTML = chars.split("").map((ch) => `<div class="flap">${ch}</div>`).join("");
+        let n = 0;
+        const id = "flap-" + Math.random();
+        const loop = {
+          timer: 0,
+          start() {
+            if (this.timer) return;
+            this.timer = setInterval(() => {
+              n = (n + 1) % 10;
+              box.children[3].textContent = String(n);
+            }, 700);
+          },
+          stop() { clearInterval(this.timer); this.timer = 0; },
+        };
+        loops.set(id, loop);
+        io.observe(box.closest(".preview"));
+      });
+      document.querySelectorAll("[data-stream]").forEach((el) => {
+        const text = "正在生成界面动效方案，先预览再写入代码。";
+        let i = 0;
+        const id = "stream-" + Math.random();
+        const loop = {
+          timer: 0,
+          start() {
+            if (this.timer) return;
+            this.timer = setInterval(() => {
+              i = (i + 1) % (text.length + 8);
+              el.innerHTML = text.slice(0, Math.min(i, text.length)) + `<span class="caret"></span>`;
+            }, 70);
+          },
+          stop() { clearInterval(this.timer); this.timer = 0; },
+        };
+        loops.set(id, loop);
+        io.observe(el.closest(".preview"));
+      });
+      document.querySelectorAll("[data-save]").forEach((el) => {
+        const id = "save-" + Math.random();
+        const loop = {
+          timer: 0,
+          start() {
+            if (this.timer) return;
+            this.timer = setInterval(() => {
+              const saved = el.classList.toggle("is-saved");
+              el.textContent = saved ? "已保存" : "保存中…";
+            }, 1200);
+          },
+          stop() { clearInterval(this.timer); this.timer = 0; },
+        };
+        loops.set(id, loop);
+        io.observe(el.closest(".preview"));
+      });
+      document.querySelectorAll("[data-ticker]").forEach((el) => {
+        let v = 0;
+        const id = "tick-" + Math.random();
+        const loop = {
+          timer: 0,
+          start() {
+            if (this.timer) return;
+            this.timer = setInterval(() => {
+              v = (v + 17) % 1000;
+              el.textContent = String(v);
+            }, 900);
+          },
+          stop() { clearInterval(this.timer); this.timer = 0; },
+        };
+        loops.set(id, loop);
+        io.observe(el.closest(".preview"));
+      });
+      document.querySelectorAll("[data-chart] path").forEach((path) => {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = String(len);
+        path.style.strokeDashoffset = String(len);
+        path.style.transition = `stroke-dashoffset ${state.durationMs}ms ${state.curve}`;
+        requestAnimationFrame(() => { path.style.strokeDashoffset = "0"; });
+      });
+      document.querySelectorAll("[data-words]").forEach((el) => {
+        const words = "让每一次滚动都成为一次被点亮的阅读。".split("");
+        el.innerHTML = words.map((w) => `<span>${w}</span>`).join("");
+        let i = 0;
+        const id = "words-" + Math.random();
+        const loop = {
+          timer: 0,
+          start() {
+            if (this.timer) return;
+            this.timer = setInterval(() => {
+              el.querySelectorAll("span").forEach((s, idx) => s.classList.toggle("is-on", idx <= i));
+              i = (i + 1) % (words.length + 4);
+            }, 160);
+          },
+          stop() { clearInterval(this.timer); this.timer = 0; },
+        };
+        loops.set(id, loop);
+        io.observe(el.closest(".preview"));
+      });
+      document.querySelectorAll("[data-fly]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fly = btn.parentElement.querySelector(".fly");
+          fly.classList.remove("go");
+          void fly.offsetWidth;
+          fly.classList.add("go");
+        });
+      });
+      document.querySelectorAll("[data-check]").forEach((svg) => {
+        svg.addEventListener("click", () => {
+          svg.classList.remove("is-on");
+          void svg.getBoundingClientRect();
+          svg.classList.add("is-on");
+        });
+        svg.classList.add("is-on");
+      });
+    }
+
+    function boot() {
+      const params = new URLSearchParams(location.search);
+      const preset = params.get("preset");
+      renderCats();
+      applyPreset(PRESETS[preset] ? preset : "saas-admin", true);
+      $("themeBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = state.theme;
+        $("themeBtn").textContent = state.theme === "dark" ? "浅色" : "深色";
+      });
+      $("presetPills").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-preset]");
+        if (btn) applyPreset(btn.dataset.preset);
+      });
+      $("catChips").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-cat]");
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderCats();
+        renderGrid();
+      });
+      $("searchInput").addEventListener("input", (ev) => {
+        state.query = ev.target.value;
+        renderGrid();
+      });
+      $("onlySelected").addEventListener("click", () => {
+        state.onlySelected = !state.onlySelected;
+        renderGrid();
+      });
+      $("grid").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-toggle]");
+        if (!btn) return;
+        const id = btn.dataset.toggle;
+        if (state.selected.has(id)) state.selected.delete(id);
+        else state.selected.add(id);
+        renderGrid();
+        renderBudget();
+      });
+      $("curveSelect").addEventListener("change", (ev) => {
+        if (ev.target.value !== "custom") {
+          state.curve = ev.target.value;
+          $("bezierInput").value = state.curve;
+          applyMotionVars();
+        }
+      });
+      $("bezierInput").addEventListener("change", (ev) => {
+        const v = ev.target.value.trim();
+        if (/^cubic-bezier\([^)]+\)$/.test(v)) {
+          state.curve = v;
+          $("curveSelect").value = "custom";
+          applyMotionVars();
+        }
+      });
+      $("durRange").addEventListener("input", (ev) => {
+        state.durationMs = Number(ev.target.value);
+        $("durLabel").textContent = state.durationMs + "ms";
+        applyMotionVars();
+      });
+      $("resetBtn").addEventListener("click", () => applyPreset(state.presetId));
+      $("exportBtn").addEventListener("click", openExport);
+      $("closeExport").addEventListener("click", () => $("exportModal").classList.remove("is-open"));
+      $("exportModal").addEventListener("click", (ev) => {
+        if (ev.target.id === "exportModal") $("exportModal").classList.remove("is-open");
+      });
+      document.querySelectorAll("[data-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.tab = tab.dataset.tab;
+          document.querySelectorAll("[data-tab]").forEach((t) => t.classList.toggle("is-on", t === tab));
+          $("exportCode").textContent = currentExportText();
+        });
+      });
+      $("copyBtn").addEventListener("click", copyCurrent);
+      document.documentElement.dataset.preset = state.presetId;
+    }
+
+    boot();
+    const _apply = applyPreset;
+    applyPreset = function(id, silent) {
+      _apply(id, silent);
+      document.documentElement.dataset.preset = state.presetId;
+    };
+  </script>
+</body>
+</html>
