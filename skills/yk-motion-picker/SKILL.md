@@ -1,6 +1,6 @@
 ---
 name: yk-motion-picker
-description: 新建项目、挑选动效、系统组件交互或视觉特效时使用。Use when creating a project or choosing motion/FX/components: classify the business, auto-match a preset, open the 2-tab preview picker (28 highlight FX + 60 system components × 3 variants + global motion console), then inject only the selected tokens, effects, and component variants. 先预览再选定。
+description: 新建项目、挑选动效、系统组件交互或视觉特效时使用。Use when creating a project or choosing motion/FX/components: classify the business, auto-match a preset, open the 2-tab preview picker (28 highlight FX + 100 system components × 3 variants + global motion console), then inject only the selected tokens, effects, and component variants. 先预览再选定。
 ---
 
 # YK Motion Picker
@@ -9,7 +9,7 @@ description: 新建项目、挑选动效、系统组件交互或视觉特效时�
 
 1. **全局运动语言**：曲线预设、cubic-bezier、时长倍率和弹簧参数
 2. **视觉与亮点特效**：28 个 Signature / Tactile / Delight FX
-3. **系统组件交互**：60 个 Web 系统组件，每个 3 个命名变体
+3. **系统组件交互**：100 个 Web 系统组件，每个 3 个命名变体（共 300 种模式）
 
 先根据业务自动匹配预设，再打开预览让用户亲手体验，最后只把选中的效果和组件变体写进代码。
 
@@ -59,7 +59,7 @@ description: 新建项目、挑选动效、系统组件交互或视觉特效时�
 2. 优先用本地静态服务（例如在 skill 目录执行 `python3 -m http.server`），也可以直接用 `file://` 打开该 HTML。页面是单文件、无外链，查询参数会在加载时激活对应业务预设，并同时预填 FX 与推荐组件。
 3. 请用户在预览里完成这些事，再继续：
    - **Tab 1 · 视觉与亮点特效（28）**：体验 28 个 FX，查看 1+3+1 预算和 `avoidFor` 警告
-   - **Tab 2 · 系统组件交互（60 × 3 变体）**：按 7 类筛选、搜索，切换每个组件的 `a/b/c` 变体，并用 Global Motion Curve & Duration Console 调节 Crisp / Apple Spring / Expressive / Snappy 与 `0.5×–2.0×` 时长倍率
+   - **Tab 2 · 系统组件交互（100 × 3 变体）**：按 7 类筛选、搜索，切换每个组件的 `a/b/c` 变体，并用 Global Motion Curve & Duration Console 调节 Crisp / Apple Spring / Expressive / Snappy 与 `0.5×–2.0×` 时长倍率
    - 导出统一方案：`motion.config.json`、`motion.tokens.css`、AI 落地指令
 4. 以用户在预览中确认的选择为准。用户未打开预览、也未明确授权默认方案时，不要擅自落地全部推荐特效或组件。
 
@@ -95,7 +95,7 @@ Tab 1 的推荐上限：
 
 `tier: accent` 不计入上述两项硬预算，但仍计入性能观感；同一页面不要堆多个 `perfCost: high` 的 Canvas 效果。
 
-Tab 2 的系统组件按业务推荐 10–15 个核心组件，每个只落地一个变体。不要把 60 个组件全部实现。
+Tab 2 的系统组件按业务推荐一组核心组件（含 `61`–`100` 中与该业务相关的项），每个只落地一个变体。不要把 100 个组件全部实现。
 
 出现以下情况必须警告用户，并建议删减后再落地：
 
@@ -112,7 +112,7 @@ Tab 2 的系统组件按业务推荐 10–15 个核心组件，每个只落地�
 | Skill | 负责 | 不负责 |
 | --- | --- | --- |
 | `pick-ui-skill` | 选出主设计 / UI skill，检查是否安装，处理风格叠加 | 具体动效清单、组件变体与曲线参数 |
-| `yk-motion-picker` | 业务预设、全局曲线、28 FX、60 组件 × 3 变体、预览后注入 | 替换 Hallmark、Taste、花叔等方向类 skill |
+| `yk-motion-picker` | 业务预设、全局曲线、28 FX、100 组件 × 3 变体、预览后注入 | 替换 Hallmark、Taste、花叔等方向类 skill |
 
 推荐项目创建顺序：
 

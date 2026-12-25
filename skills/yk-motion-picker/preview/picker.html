@@ -472,6 +472,39 @@
     .c-chart i { width: 14px; background: var(--accent-2); border-radius: 4px 4px 0 0; transition: height var(--yk-dur-slow) var(--yk-ease); }
     .c-ba { width: 86%; height: 70px; border-radius: 10px; overflow: hidden; position: relative; background: linear-gradient(90deg,#334155 50%, #93c5fd 50%); }
     .c-ba input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; }
+
+    .c-cols { display: flex; gap: 4px; }
+    .c-cols i, .c-page, .c-chip, .c-key { font-style: normal; font-size: 11px; border: 1px solid var(--line); background: var(--bg-elev); border-radius: 7px; padding: 4px 6px; }
+    .c-cols i.is-on, .c-page.is-on, .c-chip.is-on { border-color: var(--accent-2); color: var(--text); }
+    .c-transfer { display: flex; gap: 8px; align-items: center; }
+    .c-swatch { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); }
+    .c-wheel { width: 42px; height: 72px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; display: grid; }
+    .c-wheel b { display: grid; place-items: center; font-size: 12px; transition: transform var(--yk-dur-base) var(--yk-ease); }
+    .c-banner { width: 88%; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; padding: 8px; font-size: 11px; transform: translateY(-16px); opacity: 0; transition: all var(--yk-dur-base) var(--yk-ease); }
+    .c-banner.is-on { transform: none; opacity: 1; }
+    .cprev[data-var="b"] .c-banner.is-on { animation: pulse 1.1s ease-in-out infinite; }
+    .c-empty { text-align: center; font-size: 12px; color: var(--muted); }
+    .c-empty.is-on { animation: floaty calc(1.6s * var(--yk-dur-scale)) ease-in-out infinite; }
+    @keyframes floaty { 50% { transform: translateY(-4px); } }
+    .c-topbar { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--bg-elev); }
+    .c-topbar i { display: block; height: 100%; width: 8%; background: var(--accent-2); transition: width var(--yk-dur-slow) var(--yk-ease); }
+    .c-gantt { width: 86%; height: 18px; background: var(--bg-elev); border-radius: 6px; position: relative; }
+    .c-gantt i { position: absolute; top: 3px; left: 12px; width: 46px; height: 12px; border-radius: 4px; background: var(--accent-2); transition: left var(--yk-dur-base) var(--yk-ease), width var(--yk-dur-base) var(--yk-ease); }
+    .c-cal { display: grid; grid-template-columns: repeat(7, 14px); gap: 3px; }
+    .c-cal i { width: 14px; height: 14px; border-radius: 4px; background: var(--bg-elev); display: block; }
+    .c-cal i.is-on { background: var(--accent-2); }
+    .c-diff { width: 86%; font-family: var(--mono); font-size: 10px; display: grid; gap: 3px; }
+    .c-diff span { padding: 2px 4px; border-radius: 4px; }
+    .c-diff .add { background: rgba(134,239,172,.18); }
+    .c-diff .del { background: rgba(251,113,133,.18); }
+    .c-player { width: 86%; }
+    .c-wave { display: flex; align-items: end; gap: 2px; height: 28px; }
+    .c-wave i { width: 3px; background: var(--accent-2); display: block; animation: wave calc(0.8s * var(--yk-dur-scale)) ease-in-out infinite; }
+    @keyframes wave { 50% { transform: scaleY(.45); } }
+    .c-crop { width: 110px; height: 72px; border: 1px dashed var(--accent-2); border-radius: 8px; transition: transform var(--yk-dur-base) var(--yk-ease); }
+    .c-log { width: 88%; height: 78px; overflow: hidden; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .c-log div { transition: transform var(--yk-dur-fast) var(--yk-ease), opacity var(--yk-dur-fast) var(--yk-ease); }
+    .c-sign { width: 110px; height: 48px; border-bottom: 1px solid var(--line); }
     .c-cursor { width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: #f472b6; position: absolute; transition: left var(--yk-dur-base) var(--yk-ease), top var(--yk-dur-base) var(--yk-ease); }
     @media (max-width: 720px) {
       .main-tabs, .console, .comp-filters, .comp-grid, .tab-panel { width: min(1180px, calc(100% - 20px)); }
@@ -487,7 +520,7 @@
         <div class="brand-row">
           <div class="brand">
             <strong>YK Motion Picker</strong>
-            <span>先预览，再选定。28 个亮点特效 · 60 个系统组件 × 3 变体</span>
+            <span>先预览，再选定。28 个亮点特效 · 100 个系统组件 × 3 变体</span>
           </div>
           <button class="theme-btn" id="themeBtn" type="button">浅色</button>
         </div>
@@ -495,7 +528,7 @@
           <div class="pills" id="presetPills"></div>
           <div class="main-tabs" id="mainTabs">
             <button class="main-tab is-on" data-main-tab="fx" type="button">视觉与亮点特效（28）</button>
-            <button class="main-tab" data-main-tab="comp" type="button">系统组件交互（60 × 3 变体）</button>
+            <button class="main-tab" data-main-tab="comp" type="button">系统组件交互（100 × 3 变体）</button>
           </div>
           <div class="curve-row" id="fxCurveRow">
             <label for="curveSelect">曲线</label>
@@ -1154,7 +1187,15 @@
       "53": "a",
       "54": "b",
       "55": "a",
-      "56": "a"
+      "56": "a",
+      "66": "a",
+      "67": "c",
+      "75": "a",
+      "95": "b",
+      "97": "a",
+      "98": "a",
+      "99": "b",
+      "100": "a"
     }
   },
   "brand-landing": {
@@ -1200,7 +1241,15 @@
       "50": "a",
       "52": "b",
       "57": "b",
-      "59": "a"
+      "59": "a",
+      "63": "c",
+      "72": "a",
+      "73": "c",
+      "74": "a",
+      "79": "b",
+      "89": "a",
+      "93": "c",
+      "94": "b"
     }
   },
   "creative-showcase": {
@@ -1247,7 +1296,13 @@
       "57": "c",
       "58": "a",
       "59": "b",
-      "60": "a"
+      "60": "a",
+      "63": "a",
+      "70": "a",
+      "88": "b",
+      "93": "a",
+      "94": "a",
+      "96": "a"
     }
   },
   "ecommerce": {
@@ -1293,7 +1348,15 @@
       "42": "a",
       "44": "a",
       "47": "a",
-      "51": "b"
+      "51": "b",
+      "61": "a",
+      "69": "a",
+      "71": "b",
+      "73": "a",
+      "77": "a",
+      "82": "b",
+      "89": "c",
+      "93": "a"
     }
   },
   "saas-admin": {
@@ -1340,51 +1403,59 @@
       "12": "a",
       "41": "c",
       "48": "a",
-      "56": "c"
+      "56": "c",
+      "71": "a",
+      "81": "a",
+      "83": "a",
+      "85": "a",
+      "86": "b",
+      "87": "b",
+      "91": "a",
+      "92": "a"
     }
   }
 };
     const COMP_MANIFEST = {
   "version": "1.0.0",
   "skill": "yk-motion-picker",
-  "count": 60,
+  "count": 100,
   "variantsPerComponent": 3,
   "categories": [
     {
       "id": "form",
       "name": "表单与输入",
       "nameEn": "Form",
-      "count": 11
+      "count": 21
     },
     {
       "id": "nav",
       "name": "导航与布局",
       "nameEn": "Navigation",
-      "count": 10
+      "count": 16
     },
     {
       "id": "overlay",
       "name": "反馈与弹层",
       "nameEn": "Overlay",
-      "count": 8
+      "count": 14
     },
     {
       "id": "data",
       "name": "数据与列表",
       "nameEn": "Data",
-      "count": 9
+      "count": 19
     },
     {
       "id": "media",
       "name": "媒体与内容",
       "nameEn": "Media",
-      "count": 4
+      "count": 8
     },
     {
       "id": "ai",
       "name": "AI 与协作",
       "nameEn": "AI",
-      "count": 4
+      "count": 8
     },
     {
       "id": "pro",
@@ -3045,6 +3116,1095 @@
           "name": "极速重排"
         }
       ]
+    },
+    {
+      "id": "61",
+      "number": "61",
+      "slug": "cascader",
+      "title": "级联选择器（Cascader 多级联动）",
+      "titleEn": "Cascader",
+      "category": "form",
+      "summary": "多级选项联动展开与切列。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "展开滑入"
+        },
+        {
+          "key": "b",
+          "name": "弹性联动"
+        },
+        {
+          "key": "c",
+          "name": "极速切列"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "number": "62",
+      "slug": "transfer",
+      "title": "穿梭框（Transfer 双向选择）",
+      "titleEn": "Transfer",
+      "category": "form",
+      "summary": "左右列表之间移动已选项。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "飞跃移动"
+        },
+        {
+          "key": "b",
+          "name": "交错滑入"
+        },
+        {
+          "key": "c",
+          "name": "瞬时切换"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "number": "63",
+      "slug": "color-picker",
+      "title": "颜色选择器（Color Picker & 吸色面板）",
+      "titleEn": "Color Picker",
+      "category": "form",
+      "summary": "色板、滑块与吸色面板。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块跟手"
+        },
+        {
+          "key": "b",
+          "name": "弹窗缩放"
+        },
+        {
+          "key": "c",
+          "name": "极简平滑"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "number": "64",
+      "slug": "time-picker",
+      "title": "时间选择器（Time Picker 滚轮/面板）",
+      "titleEn": "Time Picker",
+      "category": "form",
+      "summary": "滚轮或面板选择时间。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "惯性滚轮"
+        },
+        {
+          "key": "b",
+          "name": "刻度吸附"
+        },
+        {
+          "key": "c",
+          "name": "极速点选"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "number": "65",
+      "slug": "tree-select",
+      "title": "树形选择器（Tree Select 可搜索多选）",
+      "titleEn": "Tree Select",
+      "category": "form",
+      "summary": "可搜索的树形多选。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "级联展开"
+        },
+        {
+          "key": "b",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "c",
+          "name": "极速勾选"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "number": "66",
+      "slug": "mention-input",
+      "title": "提及补全输入（@Mention / #Tag 浮层）",
+      "titleEn": "Mention Input",
+      "category": "form",
+      "summary": "输入 @ 或 # 后弹出补全。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "坐标弹出"
+        },
+        {
+          "key": "b",
+          "name": "轻盈上浮"
+        },
+        {
+          "key": "c",
+          "name": "极速筛选"
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "number": "67",
+      "slug": "slash-menu",
+      "title": "富文本行内工具栏 & 斜杠命令（/Slash Menu）",
+      "titleEn": "Slash Menu",
+      "category": "form",
+      "summary": "行内工具栏与斜杠命令菜单。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点展开"
+        },
+        {
+          "key": "b",
+          "name": "列表滑入"
+        },
+        {
+          "key": "c",
+          "name": "零延迟呼出"
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "number": "68",
+      "slug": "form-array",
+      "title": "表单联动显隐 & 动态增删行（Form Array）",
+      "titleEn": "Form Array",
+      "category": "form",
+      "summary": "条件显隐与动态增删表单行。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "高度平滑"
+        },
+        {
+          "key": "b",
+          "name": "弹性插入"
+        },
+        {
+          "key": "c",
+          "name": "折叠收起"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "number": "69",
+      "slug": "segmented-radio-cards",
+      "title": "分段控制器 & 单选卡片组（Segmented / Radio Cards）",
+      "titleEn": "Segmented Radio Cards",
+      "category": "form",
+      "summary": "分段切换与单选卡片。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块跟随"
+        },
+        {
+          "key": "b",
+          "name": "边框描光"
+        },
+        {
+          "key": "c",
+          "name": "弹性按压"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "number": "70",
+      "slug": "signature-draft",
+      "title": "签名板 & 表单草稿恢复条（Signature / Draft Banner）",
+      "titleEn": "Signature & Draft Banner",
+      "category": "form",
+      "summary": "签名笔触与草稿恢复提示。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "笔触回放"
+        },
+        {
+          "key": "b",
+          "name": "顶部滑落"
+        },
+        {
+          "key": "c",
+          "name": "脉冲提示"
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "number": "71",
+      "slug": "pagination",
+      "title": "分页器 & 快速跳页（Pagination）",
+      "titleEn": "Pagination",
+      "category": "nav",
+      "summary": "页码切换与快速跳页。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块页码"
+        },
+        {
+          "key": "b",
+          "name": "轻弹切换"
+        },
+        {
+          "key": "c",
+          "name": "极速翻页"
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "number": "72",
+      "slug": "anchor-toc",
+      "title": "锚点目录导航（Anchor TOC 滚动高亮）",
+      "titleEn": "Anchor TOC",
+      "category": "nav",
+      "summary": "滚动时高亮当前目录锚点。",
+      "bestFor": [
+        "brand-landing",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "竖线跟随"
+        },
+        {
+          "key": "b",
+          "name": "胶囊滑移"
+        },
+        {
+          "key": "c",
+          "name": "渐隐聚焦"
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "number": "73",
+      "slug": "bottom-nav-backtop",
+      "title": "底部移动导航栏 & 悬浮返回顶部（Bottom Nav & Back-to-Top）",
+      "titleEn": "Bottom Nav & Back to Top",
+      "category": "nav",
+      "summary": "底部导航与返回顶部。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标弹跳"
+        },
+        {
+          "key": "b",
+          "name": "胶囊展开"
+        },
+        {
+          "key": "c",
+          "name": "极简浮现"
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "number": "74",
+      "slug": "mega-menu",
+      "title": "多级巨型菜单（Mega Menu 视口平滑过渡）",
+      "titleEn": "Mega Menu",
+      "category": "nav",
+      "summary": "宽面板菜单的平滑过渡。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "宽度形变"
+        },
+        {
+          "key": "b",
+          "name": "内容交叉"
+        },
+        {
+          "key": "c",
+          "name": "源点展开"
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "number": "75",
+      "slug": "tenant-switcher",
+      "title": "工作区/租户切换器（Tenant / Org Switcher）",
+      "titleEn": "Tenant Switcher",
+      "category": "nav",
+      "summary": "切换工作区或租户。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "面板缩放"
+        },
+        {
+          "key": "b",
+          "name": "头像切换"
+        },
+        {
+          "key": "c",
+          "name": "极速切租户"
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "number": "76",
+      "slug": "shortcut-sheet",
+      "title": "快捷键提示面板 & 全局搜索历史（Shortcut Sheet）",
+      "titleEn": "Shortcut Sheet",
+      "category": "nav",
+      "summary": "快捷键面板与搜索历史。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "中心浮现"
+        },
+        {
+          "key": "b",
+          "name": "键帽按压"
+        },
+        {
+          "key": "c",
+          "name": "分类淡入"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "number": "77",
+      "slug": "banner-offline",
+      "title": "顶部全局公告条 & 断网重连横幅（Banner / Offline Bar）",
+      "titleEn": "Banner & Offline Bar",
+      "category": "overlay",
+      "summary": "公告条与断网重连提示。",
+      "bestFor": [
+        "ecommerce",
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "顶部推入"
+        },
+        {
+          "key": "b",
+          "name": "脉冲告警"
+        },
+        {
+          "key": "c",
+          "name": "丝滑收起"
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "number": "78",
+      "slug": "empty-error-state",
+      "title": "空状态 & 错误重试占位（Empty / 404 / Error State）",
+      "titleEn": "Empty & Error State",
+      "category": "overlay",
+      "summary": "空列表、404 与错误重试。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "浮游微动"
+        },
+        {
+          "key": "b",
+          "name": "按钮回弹"
+        },
+        {
+          "key": "c",
+          "name": "渐显入场"
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "number": "79",
+      "slug": "nprogress",
+      "title": "顶部路由加载进度条（NProgress / Top Bar）",
+      "titleEn": "Top Progress Bar",
+      "category": "overlay",
+      "summary": "路由切换时的顶部进度条。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "变速推进"
+        },
+        {
+          "key": "b",
+          "name": "流光收尾"
+        },
+        {
+          "key": "c",
+          "name": "极速闪过"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "number": "80",
+      "slug": "unsaved-guard",
+      "title": "抽屉式表单 & 未保存离开拦截（Unsaved Guard Modal）",
+      "titleEn": "Unsaved Guard",
+      "category": "overlay",
+      "summary": "未保存离开时的拦截确认。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "警示微抖"
+        },
+        {
+          "key": "b",
+          "name": "源点弹出"
+        },
+        {
+          "key": "c",
+          "name": "底部确认"
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "number": "81",
+      "slug": "job-queue",
+      "title": "异步任务中心 & 导出队列浮窗（Job Queue Popover）",
+      "titleEn": "Job Queue Popover",
+      "category": "overlay",
+      "summary": "导出与异步任务进度浮窗。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "进度推进"
+        },
+        {
+          "key": "b",
+          "name": "完成打勾"
+        },
+        {
+          "key": "c",
+          "name": "折叠胶囊"
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "number": "82",
+      "slug": "paywall-modal",
+      "title": "权限升级墙 & 付费引导弹窗（Paywall / Upgrade Modal）",
+      "titleEn": "Paywall Modal",
+      "category": "overlay",
+      "summary": "权限不足时的升级引导。",
+      "bestFor": [
+        "ecommerce",
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "焦点聚光"
+        },
+        {
+          "key": "b",
+          "name": "卡片抬升"
+        },
+        {
+          "key": "c",
+          "name": "平滑切换"
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "number": "83",
+      "slug": "tree-view-reorder",
+      "title": "树形控件 & 组织架构拖拽（Tree View & Reorder）",
+      "titleEn": "Tree View Reorder",
+      "category": "data",
+      "summary": "树节点展开与拖拽排序。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "枝叶展开"
+        },
+        {
+          "key": "b",
+          "name": "拖拽落位"
+        },
+        {
+          "key": "c",
+          "name": "极速折叠"
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "number": "84",
+      "slug": "virtual-sticky-list",
+      "title": "虚拟长列表 & 粘性分组头（Virtual List & Sticky Group）",
+      "titleEn": "Virtual Sticky List",
+      "category": "data",
+      "summary": "长列表分组头吸顶。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "组头吸顶"
+        },
+        {
+          "key": "b",
+          "name": "滚动淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速定位"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "number": "85",
+      "slug": "filter-builder",
+      "title": "高级筛选器构建器（Filter Builder 条件胶囊）",
+      "titleEn": "Filter Builder",
+      "category": "data",
+      "summary": "用条件胶囊组合筛选。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "b",
+          "name": "下拉滑出"
+        },
+        {
+          "key": "c",
+          "name": "批量清空"
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "number": "86",
+      "slug": "column-resize-toggle",
+      "title": "表格列宽拖拽 & 列显隐配置（Column Resize & Toggle）",
+      "titleEn": "Column Resize & Toggle",
+      "category": "data",
+      "summary": "拖拽列宽并开关列显示。",
+      "bestFor": [
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "参考线跟手"
+        },
+        {
+          "key": "b",
+          "name": "列宽平滑"
+        },
+        {
+          "key": "c",
+          "name": "勾选淡入"
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "number": "87",
+      "slug": "inline-table-edit",
+      "title": "行内编辑单元格 & 批量粘贴反馈（Inline Table Edit）",
+      "titleEn": "Inline Table Edit",
+      "category": "data",
+      "summary": "单元格行内编辑与保存反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "焦点描边"
+        },
+        {
+          "key": "b",
+          "name": "保存闪绿"
+        },
+        {
+          "key": "c",
+          "name": "撤销回弹"
+        }
+      ]
+    },
+    {
+      "id": "88",
+      "number": "88",
+      "slug": "gantt-schedule",
+      "title": "甘特图 / 日程排班条拖拽（Gantt / Schedule Bar）",
+      "titleEn": "Gantt Schedule Bar",
+      "category": "data",
+      "summary": "排班条拖拽、伸缩与冲突提示。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸栅格"
+        },
+        {
+          "key": "b",
+          "name": "边缘伸缩"
+        },
+        {
+          "key": "c",
+          "name": "冲突高亮"
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "number": "89",
+      "slug": "calendar-view",
+      "title": "日历月视图 & 事件日程切换（Calendar View）",
+      "titleEn": "Calendar View",
+      "category": "data",
+      "summary": "月视图翻页与事件展示。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "翻月滑切"
+        },
+        {
+          "key": "b",
+          "name": "事件弹入"
+        },
+        {
+          "key": "c",
+          "name": "今日脉冲"
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "number": "90",
+      "slug": "kpi-sparkline",
+      "title": "指标 KPI 卡片组 & 迷你走势图（KPI Sparkline）",
+      "titleEn": "KPI Sparkline",
+      "category": "data",
+      "summary": "KPI 数值与迷你走势。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "折线描边"
+        },
+        {
+          "key": "b",
+          "name": "数值跳动"
+        },
+        {
+          "key": "c",
+          "name": "悬浮探针"
+        }
+      ]
+    },
+    {
+      "id": "91",
+      "number": "91",
+      "slug": "audit-diff",
+      "title": "审计日志 / 变更 Diff 对比视图（Audit & Diff Viewer）",
+      "titleEn": "Audit Diff Viewer",
+      "category": "data",
+      "summary": "变更前后对比与审计展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "块级展开"
+        },
+        {
+          "key": "b",
+          "name": "行高亮扫过"
+        },
+        {
+          "key": "c",
+          "name": "视图切换"
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "number": "92",
+      "slug": "kv-copy-list",
+      "title": "描述列表 & 可复制字段行（Key-Value Copy List）",
+      "titleEn": "Key-Value Copy List",
+      "category": "data",
+      "summary": "键值行复制与高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标变形"
+        },
+        {
+          "key": "b",
+          "name": "轻提示浮现"
+        },
+        {
+          "key": "c",
+          "name": "聚焦高亮"
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "number": "93",
+      "slug": "media-player",
+      "title": "音视频迷你播放器 & 进度预览条（Media Player）",
+      "titleEn": "Media Player",
+      "category": "media",
+      "summary": "迷你播放器与进度预览。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "波形跳动"
+        },
+        {
+          "key": "b",
+          "name": "缩略图跟随"
+        },
+        {
+          "key": "c",
+          "name": "控件淡隐"
+        }
+      ]
+    },
+    {
+      "id": "94",
+      "number": "94",
+      "slug": "image-cropper",
+      "title": "图片裁剪与旋转缩放工作台（Image Cropper）",
+      "titleEn": "Image Cropper",
+      "category": "media",
+      "summary": "裁剪框、旋转与缩放。",
+      "bestFor": [
+        "ecommerce",
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "阻尼旋转"
+        },
+        {
+          "key": "b",
+          "name": "选框吸附"
+        },
+        {
+          "key": "c",
+          "name": "比例切换"
+        }
+      ]
+    },
+    {
+      "id": "95",
+      "number": "95",
+      "slug": "code-terminal",
+      "title": "代码块语法复制 & 终端回放器（Code Block & Terminal）",
+      "titleEn": "Code Block & Terminal",
+      "category": "media",
+      "summary": "代码复制与终端逐行回放。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐行输出"
+        },
+        {
+          "key": "b",
+          "name": "复制打勾"
+        },
+        {
+          "key": "c",
+          "name": "标签切换"
+        }
+      ]
+    },
+    {
+      "id": "96",
+      "number": "96",
+      "slug": "doc-viewer",
+      "title": "PDF / 文档分页预览与缩放工具栏（Doc Viewer）",
+      "titleEn": "Document Viewer",
+      "category": "media",
+      "summary": "文档翻页与缩放工具栏。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "缩放居中"
+        },
+        {
+          "key": "b",
+          "name": "翻页平滑"
+        },
+        {
+          "key": "c",
+          "name": "悬浮显隐"
+        }
+      ]
+    },
+    {
+      "id": "97",
+      "number": "97",
+      "slug": "comment-thread",
+      "title": "评论批注线程 & 表情回应（Comment Thread & Reactions）",
+      "titleEn": "Comment Thread",
+      "category": "ai",
+      "summary": "评论气泡与表情回应。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "气泡弹入"
+        },
+        {
+          "key": "b",
+          "name": "表情叠加"
+        },
+        {
+          "key": "c",
+          "name": "解决折叠"
+        }
+      ]
+    },
+    {
+      "id": "98",
+      "number": "98",
+      "slug": "tool-call-timeline",
+      "title": "AI 工具调用卡片 & 多步执行时间线（Tool Call Timeline）",
+      "titleEn": "Tool Call Timeline",
+      "category": "ai",
+      "summary": "工具调用步骤与完成状态。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "步骤推进"
+        },
+        {
+          "key": "b",
+          "name": "折叠详情"
+        },
+        {
+          "key": "c",
+          "name": "完成微光"
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "number": "99",
+      "slug": "prompt-diff-arena",
+      "title": "AI 提示词变量模板 & 对比分屏（Prompt Diff / Arena）",
+      "titleEn": "Prompt Diff Arena",
+      "category": "ai",
+      "summary": "提示词变量高亮与双栏对比。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "双栏联动"
+        },
+        {
+          "key": "b",
+          "name": "变量高亮"
+        },
+        {
+          "key": "c",
+          "name": "一键采纳"
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "number": "100",
+      "slug": "live-log-monitor",
+      "title": "实时日志流 & 监控告警脉冲面板（Live Log & Status Monitor）",
+      "titleEn": "Live Log Monitor",
+      "category": "ai",
+      "summary": "日志流滚动与告警呼吸。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "新行滑入"
+        },
+        {
+          "key": "b",
+          "name": "告警呼吸"
+        },
+        {
+          "key": "c",
+          "name": "暂停冻结"
+        }
+      ]
     }
   ]
 };
@@ -3769,6 +4929,46 @@ FX 时长：${state.durationMs}ms
         "58": `<div class="c-fab" data-act="fab"><button class="mini main" type="button">+</button><button class="mini sat" type="button">A</button><button class="mini sat" type="button">B</button></div>`,
         "59": `<div class="c-words" data-act="words"><span>滚</span><span>动</span><span>点</span><span>亮</span></div>`,
         "60": `<div class="c-grid4" data-act="reorder"><i></i><i></i><i></i><i></i></div>`,
+        "61": `<div class="c-cols" data-act="cascader"><i class="is-on">省</i><i>市</i><i>区</i></div>`,
+        "62": `<div class="c-transfer" data-act="transfer"><div class="c-list"><i>A</i><i>B</i></div><button class="mini" type="button">→</button><div class="c-list"><i>C</i></div></div>`,
+        "63": `<div style="display:flex;gap:8px;align-items:center"><button class="c-swatch" data-act="color" type="button" style="background:#93c5fd"></button><input class="c-range" data-act="color-range" type="range" min="0" max="100" value="40" /></div>`,
+        "64": `<div class="c-wheel" data-act="wheel"><b>09</b><b>10</b><b>11</b></div>`,
+        "65": `<div class="c-acc" data-act="acc"><b>团队</b><span>设计 / 研发</span></div>`,
+        "66": `<div class="c-pop"><button class="mini" data-act="menu" type="button">@</button><div class="c-menu">@Ada · @Lin</div></div>`,
+        "67": `<div class="c-pop"><button class="mini" data-act="menu" type="button">/</button><div class="c-menu">标题 · 列表 · 代码</div></div>`,
+        "68": `<div class="c-list" data-act="formarray"><i>字段 1</i><i>字段 2</i></div>`,
+        "69": `<div class="c-tabs" data-act="tabs"><div class="c-ink"></div><button class="is-on" type="button">日</button><button type="button">周</button><button type="button">月</button></div>`,
+        "70": `<div style="width:100%;display:grid;place-items:center;gap:8px"><div class="c-banner" data-act="banner">发现未保存草稿</div><button class="mini" data-act="sign" type="button">签名</button></div>`,
+        "71": `<div class="c-cols" data-act="pages"><i class="c-page is-on">1</i><i class="c-page">2</i><i class="c-page">3</i></div>`,
+        "72": `<div class="c-list" data-act="toc"><i class="is-on">概述</i><i>方案</i><i>附录</i></div>`,
+        "73": `<div style="display:flex;gap:10px"><button class="mini" data-act="bottomnav" type="button">首页</button><button class="mini" data-act="backtop" type="button">顶部</button></div>`,
+        "74": `<div class="c-pop"><button class="mini" data-act="menu" type="button">产品</button><div class="c-menu">能力 · 案例 · 定价</div></div>`,
+        "75": `<div class="c-pop"><button class="mini" data-act="menu" type="button">Acme</button><div class="c-menu">切换到 Beta</div></div>`,
+        "76": `<div class="c-cols" data-act="keys"><i class="c-key">⌘</i><i class="c-key">K</i></div>`,
+        "77": `<button class="c-banner" data-act="banner" type="button">网络已断开，正在重连</button>`,
+        "78": `<div class="c-empty" data-act="empty">暂无数据<br><button class="mini" type="button">重试</button></div>`,
+        "79": `<div class="c-topbar" data-act="nprogress"><i></i></div>`,
+        "80": `<div><button class="mini" data-act="modal" type="button">离开</button><div class="c-modal c-shake">未保存的更改</div></div>`,
+        "81": `<div style="width:80%"><button class="mini" data-act="job" type="button">导出</button><div class="c-bar" style="margin-top:8px"><i></i></div></div>`,
+        "82": `<div><button class="mini" data-act="modal" type="button">升级</button><div class="c-modal">解锁专业版</div></div>`,
+        "83": `<div class="c-acc" data-act="acc"><b>组织</b><span>设计组 · 研发组</span></div>`,
+        "84": `<div class="c-list" data-act="virtual"><i>分组 A</i><i>项目 1</i><i>项目 2</i></div>`,
+        "85": `<div class="c-cols" data-act="filters"><i class="c-chip">状态=进行中</i><i class="c-chip">负责人=我</i></div>`,
+        "86": `<div class="c-gantt" data-act="colresize"><i style="width:54px;background:#64748b"></i></div>`,
+        "87": `<button class="mini" data-act="inline" type="button">单元格</button>`,
+        "88": `<div class="c-gantt" data-act="gantt"><i></i></div>`,
+        "89": `<div class="c-cal" data-act="calendar"></div>`,
+        "90": `<div style="width:86%"><button class="c-odo" data-act="kpi" type="button">128</button><div class="c-chart"><i style="height:12px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:28px"></i></div></div>`,
+        "91": `<div class="c-diff" data-act="diff"><span class="del">- old token</span><span class="add">+ new token</span></div>`,
+        "92": `<button class="mini" data-act="kvcopy" type="button">复制 ID</button>`,
+        "93": `<div class="c-player" data-act="player"><div class="c-wave"><i style="height:10px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:14px"></i></div><div class="c-bar" style="margin-top:8px"><i style="width:30%"></i></div></div>`,
+        "94": `<div class="c-crop" data-act="crop"></div>`,
+        "95": `<div class="c-diff" data-act="terminal"><span>$ npm run build</span><span>ready</span></div>`,
+        "96": `<div><button class="mini" data-act="doc" type="button">下一页</button><div class="c-card" style="margin-top:8px">PDF 1</div></div>`,
+        "97": `<div class="c-list" data-act="comment"><i>这条可以再短一点</i></div>`,
+        "98": `<div class="c-list" data-act="timeline"><i>检索</i><i>调用工具</i><i>汇总</i></div>`,
+        "99": `<div class="c-diff" data-act="arena"><span>A: 更克制</span><span>B: 更戏剧</span></div>`,
+        "100": `<div class="c-log" data-act="livelog"><div>ok api 12ms</div><div>ok db 4ms</div></div>`,
       };
       return `<div class="cprev" data-cid="${c.id}" data-var="${variant}"><div style="position:absolute;left:10px;top:8px;font-size:10px;color:var(--faint)">${variantName(c, variant)}</div>${map[c.id] || `<button class="mini" type="button">${c.title}</button>`}</div>`;
     }
@@ -3917,6 +5117,107 @@ FX 时长：${state.durationMs}ms
           el.style.top = (ev.clientY - r.top) + "px";
         });
         if (act === "confetti") el.addEventListener("click", () => { el.textContent = "✦ ✦ ✦"; setTimeout(() => { el.textContent = "庆祝"; }, 600); });
+        if (act === "cascader") el.addEventListener("click", (ev) => {
+          const item = ev.target.closest("i"); if (!item) return;
+          [...el.children].forEach((n) => n.classList.toggle("is-on", n === item));
+        });
+        if (act === "transfer") el.addEventListener("click", () => {
+          const left = el.querySelector(".c-list");
+          const right = el.querySelectorAll(".c-list")[1];
+          if (left.firstElementChild) right.appendChild(left.firstElementChild);
+        });
+        if (act === "color") el.addEventListener("click", () => {
+          el.style.background = el.style.background === "rgb(147, 197, 253)" ? "#f9a8d4" : "#93c5fd";
+        });
+        if (act === "color-range") el.addEventListener("input", () => {
+          el.previousElementSibling.style.filter = `hue-rotate(${el.value * 2}deg)`;
+        });
+        if (act === "wheel") el.addEventListener("click", () => {
+          el.appendChild(el.firstElementChild);
+        });
+        if (act === "formarray") el.addEventListener("click", () => {
+          const row = document.createElement("i");
+          row.textContent = "字段 " + (el.children.length + 1);
+          el.appendChild(row);
+        });
+        if (act === "banner") el.addEventListener("click", () => el.classList.toggle("is-on"));
+        if (act === "sign") el.addEventListener("click", () => { el.textContent = el.textContent === "签名" ? "已签" : "签名"; });
+        if (act === "pages" || act === "toc") el.addEventListener("click", (ev) => {
+          const item = ev.target.closest("i"); if (!item) return;
+          [...el.children].forEach((n) => n.classList.toggle("is-on", n === item));
+        });
+        if (act === "bottomnav" || act === "backtop") el.addEventListener("click", () => {
+          el.style.transform = "translateY(-4px)";
+          setTimeout(() => { el.style.transform = ""; }, 180 * state.globalMotion.durationScale);
+        });
+        if (act === "keys") el.addEventListener("pointerdown", () => {
+          [...el.children].forEach((k) => { k.style.transform = "translateY(1px) scale(.96)"; });
+        });
+        if (act === "empty") el.addEventListener("click", () => el.classList.toggle("is-on"));
+        if (act === "nprogress") el.addEventListener("click", () => { el.querySelector("i").style.width = "100%"; });
+        if (act === "job") el.addEventListener("click", () => {
+          const bar = el.parentElement.querySelector(".c-bar i");
+          bar.style.width = "100%";
+          el.textContent = "完成";
+        });
+        if (act === "virtual" || act === "timeline") el.addEventListener("click", () => { el.appendChild(el.firstElementChild); });
+        if (act === "filters") el.addEventListener("click", (ev) => {
+          const chip = ev.target.closest(".c-chip"); if (chip) chip.remove();
+        });
+        if (act === "colresize" || act === "gantt") el.addEventListener("pointerdown", (ev) => {
+          const bar = el.querySelector("i");
+          const move = (e) => {
+            const r = el.getBoundingClientRect();
+            const x = Math.max(8, Math.min(r.width - 20, e.clientX - r.left));
+            if (act === "gantt") bar.style.left = x + "px";
+            else bar.style.width = x + "px";
+          };
+          const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+          window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+        });
+        if (act === "inline") el.addEventListener("click", () => {
+          el.textContent = "已保存";
+          el.style.background = "#166534";
+          setTimeout(() => { el.textContent = "单元格"; el.style.background = ""; }, 700);
+        });
+        if (act === "calendar") {
+          el.innerHTML = Array.from({length: 14}, (_, i) => `<i class="${i===8?"is-on":""}"></i>`).join("");
+          el.addEventListener("click", (ev) => {
+            const day = ev.target.closest("i"); if (!day) return;
+            [...el.children].forEach((n) => n.classList.toggle("is-on", n === day));
+          });
+        }
+        if (act === "kpi") el.addEventListener("click", () => { el.textContent = String(Number(el.textContent) + 9); });
+        if (act === "diff" || act === "arena") el.addEventListener("click", () => { el.style.opacity = el.style.opacity === "0.55" ? "1" : "0.55"; });
+        if (act === "kvcopy") el.addEventListener("click", () => { el.textContent = "已复制"; setTimeout(() => { el.textContent = "复制 ID"; }, 700); });
+        if (act === "player") el.addEventListener("click", () => {
+          const bar = el.querySelector(".c-bar i");
+          bar.style.width = (parseInt(bar.style.width, 10) || 30) % 90 + 10 + "%";
+        });
+        if (act === "crop") el.addEventListener("click", () => {
+          el.style.transform = el.style.transform ? "" : "rotate(-8deg) scale(1.04)";
+        });
+        if (act === "terminal") el.addEventListener("click", () => {
+          const line = document.createElement("span");
+          line.textContent = "done " + el.children.length;
+          el.appendChild(line);
+        });
+        if (act === "doc") el.addEventListener("click", () => {
+          const page = el.parentElement.querySelector(".c-card");
+          page.textContent = page.textContent === "PDF 1" ? "PDF 2" : "PDF 1";
+        });
+        if (act === "comment") el.addEventListener("click", () => {
+          const item = document.createElement("i");
+          item.textContent = "👍 1";
+          el.appendChild(item);
+        });
+        if (act === "livelog") el.addEventListener("click", () => {
+          const line = document.createElement("div");
+          line.textContent = "warn cpu 91%";
+          el.appendChild(line);
+          while (el.children.length > 4) el.firstElementChild.remove();
+        });
+
       });
       $("compGrid").querySelectorAll("[data-bento]").forEach((el) => {
         el.addEventListener("pointermove", (ev) => {

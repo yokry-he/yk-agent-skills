@@ -7,7 +7,7 @@
 | Skill | 作用 |
 | --- | --- |
 | [`pick-ui-skill`](./skills/pick-ui-skill/SKILL.md) | 做界面前先路由到最合适的一两个设计 skill，并检查是否已安装。 |
-| [`yk-motion-picker`](./skills/yk-motion-picker/SKILL.md) | 按业务匹配动效预设，用双 Tab 预览挑选 28 个亮点特效、60 个系统组件 × 3 变体，以及全局曲线与时长。 |
+| [`yk-motion-picker`](./skills/yk-motion-picker/SKILL.md) | 按业务匹配动效预设，用双 Tab 预览挑选 28 个亮点特效、100 个系统组件 × 3 变体，以及全局曲线与时长。 |
 
 ## 安装
 
@@ -42,9 +42,9 @@ npx skills add yokry-he/yk-agent-skills --skill yk-motion-picker
 预览页 `preview/picker.html` 是单文件离线配置器：
 
 - **Tab 1 · 视觉与亮点特效（28）**：保留原有 28 个 FX。预算默认是 **1 + 3 + 1**：最多 1 个主视觉 Signature、3–5 个核心手感、1 条统一曲线。超出预算或选中当前业务不建议的效果时，预览页会给出警告。
-- **Tab 2 · 系统组件交互（60 × 3 变体）**：覆盖表单与输入、导航与布局、反馈与弹层、数据与列表、媒体与内容、AI 与协作、旗舰与高阶。每个组件有 `a / b / c` 三个命名变体。顶部的 Global Motion Curve & Duration Console 提供 Crisp / Apple Spring / Expressive / Snappy，以及 `0.5×–2.0×` 时长倍率，并实时写入 `--yk-ease` 与 `--yk-dur-scale`。
+- **Tab 2 · 系统组件交互（100 × 3 变体，共 300 种模式）**：覆盖表单与输入、导航与布局、反馈与弹层、数据与列表、媒体与内容、AI 与协作、旗舰与高阶。每个组件有 `a / b / c` 三个命名变体。顶部的 Global Motion Curve & Duration Console 提供 Crisp / Apple Spring / Expressive / Snappy，以及 `0.5×–2.0×` 时长倍率，并实时写入 `--yk-ease` 与 `--yk-dur-scale`。
 
-切换业务预设时，两个 Tab 会一起更新：Tab 1 换成该业务的推荐 FX，Tab 2 换成该业务的全局曲线、时长倍率和 10–15 个推荐组件及其变体。
+切换业务预设时，两个 Tab 会一起更新：Tab 1 换成该业务的推荐 FX，Tab 2 换成该业务的全局曲线、时长倍率和推荐组件及其变体。
 
 统一导出包含：
 

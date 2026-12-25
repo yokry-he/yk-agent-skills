@@ -1,44 +1,44 @@
 {
   "version": "1.0.0",
   "skill": "yk-motion-picker",
-  "count": 60,
+  "count": 100,
   "variantsPerComponent": 3,
   "categories": [
     {
       "id": "form",
       "name": "表单与输入",
       "nameEn": "Form",
-      "count": 11
+      "count": 21
     },
     {
       "id": "nav",
       "name": "导航与布局",
       "nameEn": "Navigation",
-      "count": 10
+      "count": 16
     },
     {
       "id": "overlay",
       "name": "反馈与弹层",
       "nameEn": "Overlay",
-      "count": 8
+      "count": 14
     },
     {
       "id": "data",
       "name": "数据与列表",
       "nameEn": "Data",
-      "count": 9
+      "count": 19
     },
     {
       "id": "media",
       "name": "媒体与内容",
       "nameEn": "Media",
-      "count": 4
+      "count": 8
     },
     {
       "id": "ai",
       "name": "AI 与协作",
       "nameEn": "AI",
-      "count": 4
+      "count": 8
     },
     {
       "id": "pro",
@@ -1697,6 +1697,1095 @@
         {
           "key": "c",
           "name": "极速重排"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "number": "61",
+      "slug": "cascader",
+      "title": "级联选择器（Cascader 多级联动）",
+      "titleEn": "Cascader",
+      "category": "form",
+      "summary": "多级选项联动展开与切列。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "展开滑入"
+        },
+        {
+          "key": "b",
+          "name": "弹性联动"
+        },
+        {
+          "key": "c",
+          "name": "极速切列"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "number": "62",
+      "slug": "transfer",
+      "title": "穿梭框（Transfer 双向选择）",
+      "titleEn": "Transfer",
+      "category": "form",
+      "summary": "左右列表之间移动已选项。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "飞跃移动"
+        },
+        {
+          "key": "b",
+          "name": "交错滑入"
+        },
+        {
+          "key": "c",
+          "name": "瞬时切换"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "number": "63",
+      "slug": "color-picker",
+      "title": "颜色选择器（Color Picker & 吸色面板）",
+      "titleEn": "Color Picker",
+      "category": "form",
+      "summary": "色板、滑块与吸色面板。",
+      "bestFor": [
+        "brand-landing",
+        "creative-showcase",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块跟手"
+        },
+        {
+          "key": "b",
+          "name": "弹窗缩放"
+        },
+        {
+          "key": "c",
+          "name": "极简平滑"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "number": "64",
+      "slug": "time-picker",
+      "title": "时间选择器（Time Picker 滚轮/面板）",
+      "titleEn": "Time Picker",
+      "category": "form",
+      "summary": "滚轮或面板选择时间。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "惯性滚轮"
+        },
+        {
+          "key": "b",
+          "name": "刻度吸附"
+        },
+        {
+          "key": "c",
+          "name": "极速点选"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "number": "65",
+      "slug": "tree-select",
+      "title": "树形选择器（Tree Select 可搜索多选）",
+      "titleEn": "Tree Select",
+      "category": "form",
+      "summary": "可搜索的树形多选。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "级联展开"
+        },
+        {
+          "key": "b",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "c",
+          "name": "极速勾选"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "number": "66",
+      "slug": "mention-input",
+      "title": "提及补全输入（@Mention / #Tag 浮层）",
+      "titleEn": "Mention Input",
+      "category": "form",
+      "summary": "输入 @ 或 # 后弹出补全。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "坐标弹出"
+        },
+        {
+          "key": "b",
+          "name": "轻盈上浮"
+        },
+        {
+          "key": "c",
+          "name": "极速筛选"
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "number": "67",
+      "slug": "slash-menu",
+      "title": "富文本行内工具栏 & 斜杠命令（/Slash Menu）",
+      "titleEn": "Slash Menu",
+      "category": "form",
+      "summary": "行内工具栏与斜杠命令菜单。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "源点展开"
+        },
+        {
+          "key": "b",
+          "name": "列表滑入"
+        },
+        {
+          "key": "c",
+          "name": "零延迟呼出"
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "number": "68",
+      "slug": "form-array",
+      "title": "表单联动显隐 & 动态增删行（Form Array）",
+      "titleEn": "Form Array",
+      "category": "form",
+      "summary": "条件显隐与动态增删表单行。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "高度平滑"
+        },
+        {
+          "key": "b",
+          "name": "弹性插入"
+        },
+        {
+          "key": "c",
+          "name": "折叠收起"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "number": "69",
+      "slug": "segmented-radio-cards",
+      "title": "分段控制器 & 单选卡片组（Segmented / Radio Cards）",
+      "titleEn": "Segmented Radio Cards",
+      "category": "form",
+      "summary": "分段切换与单选卡片。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块跟随"
+        },
+        {
+          "key": "b",
+          "name": "边框描光"
+        },
+        {
+          "key": "c",
+          "name": "弹性按压"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "number": "70",
+      "slug": "signature-draft",
+      "title": "签名板 & 表单草稿恢复条（Signature / Draft Banner）",
+      "titleEn": "Signature & Draft Banner",
+      "category": "form",
+      "summary": "签名笔触与草稿恢复提示。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "笔触回放"
+        },
+        {
+          "key": "b",
+          "name": "顶部滑落"
+        },
+        {
+          "key": "c",
+          "name": "脉冲提示"
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "number": "71",
+      "slug": "pagination",
+      "title": "分页器 & 快速跳页（Pagination）",
+      "titleEn": "Pagination",
+      "category": "nav",
+      "summary": "页码切换与快速跳页。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "滑块页码"
+        },
+        {
+          "key": "b",
+          "name": "轻弹切换"
+        },
+        {
+          "key": "c",
+          "name": "极速翻页"
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "number": "72",
+      "slug": "anchor-toc",
+      "title": "锚点目录导航（Anchor TOC 滚动高亮）",
+      "titleEn": "Anchor TOC",
+      "category": "nav",
+      "summary": "滚动时高亮当前目录锚点。",
+      "bestFor": [
+        "brand-landing",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "竖线跟随"
+        },
+        {
+          "key": "b",
+          "name": "胶囊滑移"
+        },
+        {
+          "key": "c",
+          "name": "渐隐聚焦"
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "number": "73",
+      "slug": "bottom-nav-backtop",
+      "title": "底部移动导航栏 & 悬浮返回顶部（Bottom Nav & Back-to-Top）",
+      "titleEn": "Bottom Nav & Back to Top",
+      "category": "nav",
+      "summary": "底部导航与返回顶部。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标弹跳"
+        },
+        {
+          "key": "b",
+          "name": "胶囊展开"
+        },
+        {
+          "key": "c",
+          "name": "极简浮现"
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "number": "74",
+      "slug": "mega-menu",
+      "title": "多级巨型菜单（Mega Menu 视口平滑过渡）",
+      "titleEn": "Mega Menu",
+      "category": "nav",
+      "summary": "宽面板菜单的平滑过渡。",
+      "bestFor": [
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "宽度形变"
+        },
+        {
+          "key": "b",
+          "name": "内容交叉"
+        },
+        {
+          "key": "c",
+          "name": "源点展开"
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "number": "75",
+      "slug": "tenant-switcher",
+      "title": "工作区/租户切换器（Tenant / Org Switcher）",
+      "titleEn": "Tenant Switcher",
+      "category": "nav",
+      "summary": "切换工作区或租户。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "面板缩放"
+        },
+        {
+          "key": "b",
+          "name": "头像切换"
+        },
+        {
+          "key": "c",
+          "name": "极速切租户"
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "number": "76",
+      "slug": "shortcut-sheet",
+      "title": "快捷键提示面板 & 全局搜索历史（Shortcut Sheet）",
+      "titleEn": "Shortcut Sheet",
+      "category": "nav",
+      "summary": "快捷键面板与搜索历史。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "中心浮现"
+        },
+        {
+          "key": "b",
+          "name": "键帽按压"
+        },
+        {
+          "key": "c",
+          "name": "分类淡入"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "number": "77",
+      "slug": "banner-offline",
+      "title": "顶部全局公告条 & 断网重连横幅（Banner / Offline Bar）",
+      "titleEn": "Banner & Offline Bar",
+      "category": "overlay",
+      "summary": "公告条与断网重连提示。",
+      "bestFor": [
+        "ecommerce",
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "顶部推入"
+        },
+        {
+          "key": "b",
+          "name": "脉冲告警"
+        },
+        {
+          "key": "c",
+          "name": "丝滑收起"
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "number": "78",
+      "slug": "empty-error-state",
+      "title": "空状态 & 错误重试占位（Empty / 404 / Error State）",
+      "titleEn": "Empty & Error State",
+      "category": "overlay",
+      "summary": "空列表、404 与错误重试。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "浮游微动"
+        },
+        {
+          "key": "b",
+          "name": "按钮回弹"
+        },
+        {
+          "key": "c",
+          "name": "渐显入场"
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "number": "79",
+      "slug": "nprogress",
+      "title": "顶部路由加载进度条（NProgress / Top Bar）",
+      "titleEn": "Top Progress Bar",
+      "category": "overlay",
+      "summary": "路由切换时的顶部进度条。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "变速推进"
+        },
+        {
+          "key": "b",
+          "name": "流光收尾"
+        },
+        {
+          "key": "c",
+          "name": "极速闪过"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "number": "80",
+      "slug": "unsaved-guard",
+      "title": "抽屉式表单 & 未保存离开拦截（Unsaved Guard Modal）",
+      "titleEn": "Unsaved Guard",
+      "category": "overlay",
+      "summary": "未保存离开时的拦截确认。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "警示微抖"
+        },
+        {
+          "key": "b",
+          "name": "源点弹出"
+        },
+        {
+          "key": "c",
+          "name": "底部确认"
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "number": "81",
+      "slug": "job-queue",
+      "title": "异步任务中心 & 导出队列浮窗（Job Queue Popover）",
+      "titleEn": "Job Queue Popover",
+      "category": "overlay",
+      "summary": "导出与异步任务进度浮窗。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "进度推进"
+        },
+        {
+          "key": "b",
+          "name": "完成打勾"
+        },
+        {
+          "key": "c",
+          "name": "折叠胶囊"
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "number": "82",
+      "slug": "paywall-modal",
+      "title": "权限升级墙 & 付费引导弹窗（Paywall / Upgrade Modal）",
+      "titleEn": "Paywall Modal",
+      "category": "overlay",
+      "summary": "权限不足时的升级引导。",
+      "bestFor": [
+        "ecommerce",
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "焦点聚光"
+        },
+        {
+          "key": "b",
+          "name": "卡片抬升"
+        },
+        {
+          "key": "c",
+          "name": "平滑切换"
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "number": "83",
+      "slug": "tree-view-reorder",
+      "title": "树形控件 & 组织架构拖拽（Tree View & Reorder）",
+      "titleEn": "Tree View Reorder",
+      "category": "data",
+      "summary": "树节点展开与拖拽排序。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "枝叶展开"
+        },
+        {
+          "key": "b",
+          "name": "拖拽落位"
+        },
+        {
+          "key": "c",
+          "name": "极速折叠"
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "number": "84",
+      "slug": "virtual-sticky-list",
+      "title": "虚拟长列表 & 粘性分组头（Virtual List & Sticky Group）",
+      "titleEn": "Virtual Sticky List",
+      "category": "data",
+      "summary": "长列表分组头吸顶。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "组头吸顶"
+        },
+        {
+          "key": "b",
+          "name": "滚动淡入"
+        },
+        {
+          "key": "c",
+          "name": "极速定位"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "number": "85",
+      "slug": "filter-builder",
+      "title": "高级筛选器构建器（Filter Builder 条件胶囊）",
+      "titleEn": "Filter Builder",
+      "category": "data",
+      "summary": "用条件胶囊组合筛选。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "胶囊弹入"
+        },
+        {
+          "key": "b",
+          "name": "下拉滑出"
+        },
+        {
+          "key": "c",
+          "name": "批量清空"
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "number": "86",
+      "slug": "column-resize-toggle",
+      "title": "表格列宽拖拽 & 列显隐配置（Column Resize & Toggle）",
+      "titleEn": "Column Resize & Toggle",
+      "category": "data",
+      "summary": "拖拽列宽并开关列显示。",
+      "bestFor": [
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "参考线跟手"
+        },
+        {
+          "key": "b",
+          "name": "列宽平滑"
+        },
+        {
+          "key": "c",
+          "name": "勾选淡入"
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "number": "87",
+      "slug": "inline-table-edit",
+      "title": "行内编辑单元格 & 批量粘贴反馈（Inline Table Edit）",
+      "titleEn": "Inline Table Edit",
+      "category": "data",
+      "summary": "单元格行内编辑与保存反馈。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "焦点描边"
+        },
+        {
+          "key": "b",
+          "name": "保存闪绿"
+        },
+        {
+          "key": "c",
+          "name": "撤销回弹"
+        }
+      ]
+    },
+    {
+      "id": "88",
+      "number": "88",
+      "slug": "gantt-schedule",
+      "title": "甘特图 / 日程排班条拖拽（Gantt / Schedule Bar）",
+      "titleEn": "Gantt Schedule Bar",
+      "category": "data",
+      "summary": "排班条拖拽、伸缩与冲突提示。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "磁吸栅格"
+        },
+        {
+          "key": "b",
+          "name": "边缘伸缩"
+        },
+        {
+          "key": "c",
+          "name": "冲突高亮"
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "number": "89",
+      "slug": "calendar-view",
+      "title": "日历月视图 & 事件日程切换（Calendar View）",
+      "titleEn": "Calendar View",
+      "category": "data",
+      "summary": "月视图翻页与事件展示。",
+      "bestFor": [
+        "saas-admin",
+        "brand-landing",
+        "ecommerce"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "翻月滑切"
+        },
+        {
+          "key": "b",
+          "name": "事件弹入"
+        },
+        {
+          "key": "c",
+          "name": "今日脉冲"
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "number": "90",
+      "slug": "kpi-sparkline",
+      "title": "指标 KPI 卡片组 & 迷你走势图（KPI Sparkline）",
+      "titleEn": "KPI Sparkline",
+      "category": "data",
+      "summary": "KPI 数值与迷你走势。",
+      "bestFor": [
+        "saas-admin",
+        "ecommerce",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "折线描边"
+        },
+        {
+          "key": "b",
+          "name": "数值跳动"
+        },
+        {
+          "key": "c",
+          "name": "悬浮探针"
+        }
+      ]
+    },
+    {
+      "id": "91",
+      "number": "91",
+      "slug": "audit-diff",
+      "title": "审计日志 / 变更 Diff 对比视图（Audit & Diff Viewer）",
+      "titleEn": "Audit Diff Viewer",
+      "category": "data",
+      "summary": "变更前后对比与审计展开。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "块级展开"
+        },
+        {
+          "key": "b",
+          "name": "行高亮扫过"
+        },
+        {
+          "key": "c",
+          "name": "视图切换"
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "number": "92",
+      "slug": "kv-copy-list",
+      "title": "描述列表 & 可复制字段行（Key-Value Copy List）",
+      "titleEn": "Key-Value Copy List",
+      "category": "data",
+      "summary": "键值行复制与高亮。",
+      "bestFor": [
+        "saas-admin",
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "图标变形"
+        },
+        {
+          "key": "b",
+          "name": "轻提示浮现"
+        },
+        {
+          "key": "c",
+          "name": "聚焦高亮"
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "number": "93",
+      "slug": "media-player",
+      "title": "音视频迷你播放器 & 进度预览条（Media Player）",
+      "titleEn": "Media Player",
+      "category": "media",
+      "summary": "迷你播放器与进度预览。",
+      "bestFor": [
+        "ecommerce",
+        "brand-landing",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "波形跳动"
+        },
+        {
+          "key": "b",
+          "name": "缩略图跟随"
+        },
+        {
+          "key": "c",
+          "name": "控件淡隐"
+        }
+      ]
+    },
+    {
+      "id": "94",
+      "number": "94",
+      "slug": "image-cropper",
+      "title": "图片裁剪与旋转缩放工作台（Image Cropper）",
+      "titleEn": "Image Cropper",
+      "category": "media",
+      "summary": "裁剪框、旋转与缩放。",
+      "bestFor": [
+        "ecommerce",
+        "creative-showcase",
+        "brand-landing"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "阻尼旋转"
+        },
+        {
+          "key": "b",
+          "name": "选框吸附"
+        },
+        {
+          "key": "c",
+          "name": "比例切换"
+        }
+      ]
+    },
+    {
+      "id": "95",
+      "number": "95",
+      "slug": "code-terminal",
+      "title": "代码块语法复制 & 终端回放器（Code Block & Terminal）",
+      "titleEn": "Code Block & Terminal",
+      "category": "media",
+      "summary": "代码复制与终端逐行回放。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "逐行输出"
+        },
+        {
+          "key": "b",
+          "name": "复制打勾"
+        },
+        {
+          "key": "c",
+          "name": "标签切换"
+        }
+      ]
+    },
+    {
+      "id": "96",
+      "number": "96",
+      "slug": "doc-viewer",
+      "title": "PDF / 文档分页预览与缩放工具栏（Doc Viewer）",
+      "titleEn": "Document Viewer",
+      "category": "media",
+      "summary": "文档翻页与缩放工具栏。",
+      "bestFor": [
+        "saas-admin",
+        "creative-showcase"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "缩放居中"
+        },
+        {
+          "key": "b",
+          "name": "翻页平滑"
+        },
+        {
+          "key": "c",
+          "name": "悬浮显隐"
+        }
+      ]
+    },
+    {
+      "id": "97",
+      "number": "97",
+      "slug": "comment-thread",
+      "title": "评论批注线程 & 表情回应（Comment Thread & Reactions）",
+      "titleEn": "Comment Thread",
+      "category": "ai",
+      "summary": "评论气泡与表情回应。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "气泡弹入"
+        },
+        {
+          "key": "b",
+          "name": "表情叠加"
+        },
+        {
+          "key": "c",
+          "name": "解决折叠"
+        }
+      ]
+    },
+    {
+      "id": "98",
+      "number": "98",
+      "slug": "tool-call-timeline",
+      "title": "AI 工具调用卡片 & 多步执行时间线（Tool Call Timeline）",
+      "titleEn": "Tool Call Timeline",
+      "category": "ai",
+      "summary": "工具调用步骤与完成状态。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "步骤推进"
+        },
+        {
+          "key": "b",
+          "name": "折叠详情"
+        },
+        {
+          "key": "c",
+          "name": "完成微光"
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "number": "99",
+      "slug": "prompt-diff-arena",
+      "title": "AI 提示词变量模板 & 对比分屏（Prompt Diff / Arena）",
+      "titleEn": "Prompt Diff Arena",
+      "category": "ai",
+      "summary": "提示词变量高亮与双栏对比。",
+      "bestFor": [
+        "ai-app"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "双栏联动"
+        },
+        {
+          "key": "b",
+          "name": "变量高亮"
+        },
+        {
+          "key": "c",
+          "name": "一键采纳"
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "number": "100",
+      "slug": "live-log-monitor",
+      "title": "实时日志流 & 监控告警脉冲面板（Live Log & Status Monitor）",
+      "titleEn": "Live Log Monitor",
+      "category": "ai",
+      "summary": "日志流滚动与告警呼吸。",
+      "bestFor": [
+        "ai-app",
+        "saas-admin"
+      ],
+      "variants": [
+        {
+          "key": "a",
+          "name": "新行滑入"
+        },
+        {
+          "key": "b",
+          "name": "告警呼吸"
+        },
+        {
+          "key": "c",
+          "name": "暂停冻结"
         }
       ]
     }
