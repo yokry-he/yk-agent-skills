@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YK Taste Studio</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --primary: #6941FF;
+      --accent: #22D3EE;
+      --canvas: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E4E7F0;
+      --text: #1E1B4B;
+      --muted: #5B5675;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-active: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 260ms;
+      --font: "SF Pro Display", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: var(--font);
+      background: var(--canvas);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    button, input { font: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .app { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    header, footer, .stage-wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 20px 0 8px; display: flex; justify-content: space-between; gap: 12px; align-items: end; }
+    h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 12px; }
+    .step-pill, .chip, .ghost, .solid {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+    .step-pill.is-on, .chip.is-on, .solid {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      min-height: 520px;
+      padding: 22px;
+      display: none;
+    }
+    .stage.is-on { display: grid; gap: 16px; align-content: start; }
+    h2 { margin: 0; font-size: 20px; }
+    .lead { margin: 0; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+      gap: 10px;
+    }
+    .palette button {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      border-radius: var(--radius);
+      padding: 10px;
+      white-space: nowrap;
+    }
+    .palette button.is-on { outline: 2px solid var(--primary); }
+    .dots { display: flex; gap: 6px; margin-bottom: 6px; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+    .demo {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--canvas);
+      min-height: 180px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .comp-grid, .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--canvas);
+      display: grid;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 14px; }
+    .variants { display: flex; gap: 6px; }
+    .variants button { flex: 1; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); padding: 6px; }
+    .variants button.is-on { background: var(--text); color: var(--surface); }
+    footer {
+      display: flex; justify-content: space-between; gap: 8px;
+      padding: 14px 0 22px;
+    }
+    .metric {
+      width: min(280px, 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform var(--dur) var(--ease);
+    }
+    .metric::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(140px circle at var(--sx, 50%) var(--sy, 40%), color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%);
+      pointer-events: none;
+    }
+    .metric b { font-size: 28px; }
+    .drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur) var(--ease);
+    }
+    .drawer.is-on { grid-template-rows: 1fr; }
+    .drawer > div { overflow: hidden; }
+    .tabs { display: flex; gap: 4px; position: relative; padding: 4px; background: var(--canvas); border-radius: 999px; width: max-content; max-width: 100%; }
+    .tabs button { border: 0; background: transparent; padding: 8px 12px; position: relative; z-index: 1; }
+    .pill {
+      position: absolute; inset: 4px auto 4px 4px;
+      background: var(--surface);
+      border-radius: 999px;
+      clip-path: inset(0 0 0 0 round 999px);
+      transition: transform var(--dur) var(--ease), width var(--dur) var(--ease);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+    }
+    .toast-host {
+      position: fixed; right: 16px; bottom: 16px; width: 240px;
+      display: grid; gap: 8px; pointer-events: none; z-index: 30;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+    }
+    .modal-layer {
+      position: fixed; inset: 0; display: none; place-items: center;
+      background: rgba(15, 23, 42, .28); z-index: 40;
+    }
+    .modal-layer.is-on { display: grid; }
+    .modal {
+      width: min(420px, calc(100% - 32px));
+      background: var(--surface);
+      color: var(--text);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 18px;
+      transform-origin: top left;
+    }
+    .switch {
+      width: 48px; height: 28px; border-radius: 999px; border: 0;
+      background: #d6d3e8; position: relative;
+    }
+    .switch i {
+      position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 50%; background: #fff;
+      transition: transform var(--dur) var(--ease);
+    }
+    .switch.is-on { background: var(--primary); }
+    .switch.is-on i { transform: translateX(20px); }
+    .shake { animation: shake 320ms var(--ease); }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    pre {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      background: var(--canvas); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; font-size: 12px;
+    }
+    input[type="color"] { width: 36px; height: 36px; border: 0; background: transparent; }
+    @media (max-width: 720px) {
+      header, footer, .stage-wrap { width: min(1080px, calc(100% - 20px)); }
+      .stage { min-height: 0; padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>YK Taste Studio</h1>
+        <p>一次只看一个舞台。确认后导出 taste-profile.json。</p>
+      </div>
+      <button class="ghost" id="modeBtn" type="button">暗色</button>
+    </header>
+    <div class="stage-wrap">
+      <div class="steps" id="stepPills"></div>
+
+      <section class="stage is-on" data-stage="1">
+        <h2>1. 色彩与圆角</h2>
+        <p class="lead">选择色板、主色、强调色和圆角。默认是曜石紫、亮色、标准 10px。</p>
+        <div class="palette" id="paletteGrid"></div>
+        <div class="row">
+          <label>主色 <input id="primaryPicker" type="color" value="#6941FF" /></label>
+          <label>强调色 <input id="accentPicker" type="color" value="#22D3EE" /></label>
+          <button class="chip" data-radius="sharp" type="button">锐利 4px</button>
+          <button class="chip is-on" data-radius="default" type="button">标准 10px</button>
+          <button class="chip" data-radius="soft" type="button">柔和 16px</button>
+        </div>
+        <div class="demo">
+          <button class="solid" type="button">主按钮</button>
+          <button class="ghost" type="button">次按钮</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="2">
+        <h2>2. 全局运动哲学</h2>
+        <p class="lead">先选定一条曲线。默认是 Apple 物理弹簧。</p>
+        <div class="row" id="motionRow"></div>
+        <div class="demo">
+          <button class="solid" id="motionDemo" type="button">播放一次位移</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="3">
+        <h2>3. 12 个核心组件</h2>
+        <p class="lead">每个组件选一个变体。下面可以直接体验按钮源点弹窗、标签胶囊和 Toast。</p>
+        <div class="row">
+          <button class="solid" id="openModal" type="button">打开源点弹窗</button>
+          <button class="ghost" id="pushToast" type="button">推送通知</button>
+        </div>
+        <div class="tabs" id="demoTabs">
+          <div class="pill" id="tabPill"></div>
+          <button class="is-on" type="button">概览</button>
+          <button type="button">成员</button>
+          <button type="button">账单</button>
+        </div>
+        <div class="comp-grid" id="compGrid"></div>
+      </section>
+
+      <section class="stage" data-stage="4">
+        <h2>4. 12 个克制特效</h2>
+        <p class="lead">只保留你愿意在产品里反复看到的效果。默认都不强制开启。</p>
+        <div class="fx-grid" id="fxGrid"></div>
+      </section>
+
+      <section class="stage" data-stage="5">
+        <h2>5. 保存并导出</h2>
+        <p class="lead">把下面的 JSON 存到 ~/.yk-skills/taste-profile.json。之后创建项目都会读这份档案。</p>
+        <div class="row">
+          <button class="solid" id="downloadBtn" type="button">下载 taste-profile.json</button>
+          <button class="ghost" id="copyBtn" type="button">复制 JSON</button>
+        </div>
+        <pre id="exportJson"></pre>
+      </section>
+    </div>
+    <footer>
+      <button class="ghost" id="prevBtn" type="button">上一步</button>
+      <button class="solid" id="nextBtn" type="button">下一步</button>
+    </footer>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+  <div class="modal-layer" id="modalLayer">
+    <div class="modal" id="modalCard">
+      <h3>源点弹窗</h3>
+      <p>关闭时会重新测量按钮，并沿原路飞回。</p>
+      <button class="solid" id="closeModal" type="button">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    const PALETTES = [
+      { id: "obsidian-violet", name: "曜石紫", primary: "#6941FF", accent: "#22D3EE", canvas: "#F8FAFC" },
+      { id: "sky-mint", name: "天青薄荷", primary: "#0D9488", accent: "#38BDF8", canvas: "#F3FBF9" },
+      { id: "morning-azure", name: "晨曦蓝", primary: "#2563EB", accent: "#60A5FA", canvas: "#F3F7FF" },
+      { id: "sakura-mist", name: "樱雾粉", primary: "#E11D74", accent: "#F472B6", canvas: "#FFF5F8" },
+      { id: "oat-paper", name: "燕麦纸", primary: "#B45309", accent: "#F59E0B", canvas: "#FAF7F1" },
+      { id: "lilac-cloud", name: "丁香云", primary: "#8B5CF6", accent: "#C084FC", canvas: "#F9F6FF" },
+      { id: "matcha-sage", name: "抹茶鼠尾草", primary: "#16A34A", accent: "#4ADE80", canvas: "#F4FBF5" },
+      { id: "peach-apricot", name: "蜜桃杏", primary: "#EA580C", accent: "#FB923C", canvas: "#FFF7F2" },
+      { id: "glacier-silver", name: "冰川银", primary: "#475569", accent: "#94A3B8", canvas: "#F8FAFC" },
+      { id: "indigo-breeze", name: "靛蓝微风", primary: "#4F46E5", accent: "#818CF8", canvas: "#F5F6FF" }
+    ];
+    const MOTIONS = [
+      { id: "apple-spring", name: "Apple 物理弹簧", easing: "cubic-bezier(0.22, 1, 0.36, 1)", baseDurationMs: 260 },
+      { id: "crisp", name: "干脆利落", easing: "cubic-bezier(0.2, 0, 0, 1)", baseDurationMs: 180 },
+      { id: "expressive", name: "舒展表达", easing: "cubic-bezier(0.16, 1, 0.3, 1)", baseDurationMs: 420 },
+      { id: "snappy", name: "轻快跟手", easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", baseDurationMs: 220 }
+    ];
+    const COMPONENTS = [
+      ["modal-entry", "源点弹窗"], ["toast-stack", "三层通知"], ["tab-nav", "滑动标签"],
+      ["button-feedback", "按钮反馈"], ["table-row", "表格行展开"], ["command-menu", "命令面板"],
+      ["form-control", "果冻表单"], ["number-loading", "数字加载"], ["card-hover", "卡片悬停"],
+      ["sidebar-accordion", "侧栏折叠"], ["ai-streaming", "AI 流式输出"], ["danger-confirm", "危险确认"]
+    ];
+    const FX = [
+      ["focus-ring", "聚焦环"], ["subtle-lift", "轻微抬升"], ["skeleton-shimmer", "骨架微光"],
+      ["success-check", "成功对勾"], ["copy-feedback", "复制反馈"], ["progress-line", "进度线"],
+      ["tooltip-fade", "提示淡入"], ["badge-pulse", "徽章呼吸"], ["empty-fade", "空状态淡入"],
+      ["scroll-progress", "阅读进度"], ["autosave-pill", "自动保存"], ["selection-toolbar", "划词工具栏"]
+    ];
+    const STEPS = ["色彩与圆角", "运动哲学", "核心组件", "克制特效", "保存导出"];
+
+    const profile = {
+      schemaVersion: "1.0.0",
+      studio: "YK Taste Studio",
+      updatedAt: "2026-12-26T01:34:00.000Z",
+      color: {
+        mode: "light", paletteId: "obsidian-violet", paletteName: "曜石紫",
+        primary: "#6941FF", accent: "#22D3EE", neutralTone: "cool",
+        radiusPreset: "default", radiusPx: 10
+      },
+      globalMotion: {
+        philosophy: "apple-spring", name: "Apple 物理弹簧",
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)", baseDurationMs: 260, speedMultiplier: 1,
+        spring: { dampingRatio: 0.78, response: 0.36 }
+      },
+      componentPreferences: {
+        variants: {
+          "modal-entry": "a", "toast-stack": "a", "tab-nav": "a", "button-feedback": "a",
+          "table-row": "a", "command-menu": "a", "form-control": "a", "number-loading": "b",
+          "card-hover": "a", "sidebar-accordion": "a", "ai-streaming": "a", "danger-confirm": "a"
+        },
+        favorites: ["toast-stack", "tab-nav", "modal-entry", "table-row"]
+      },
+      fxPreferences: { likedFx: [], bannedFx: [] },
+      supportedArchetypes: [
+        "saas-admin", "ai-app", "ecommerce", "brand-landing", "creative-showcase",
+        "dev-docs", "data-dashboard", "content-collab", "productivity-tool", "fintech-wealth",
+        "mobile-h5", "edtech-learning", "social-im", "media-streaming", "gaming-event",
+        "healthcare-gov", "enterprise-corp", "canvas-editor", "travel-booking", "iot-hardware"
+      ],
+      verifiedBenchmarks: [
+        "metric-card-spotlight-tilt-drawer", "modal-entry-button-origin-flip",
+        "tab-nav-clip-path-pill", "toast-stack-sonner-3-layer",
+        "table-row-smooth-drawer", "command-menu-and-jelly-form"
+      ]
+    };
+
+    let step = 1;
+    let modalTrigger = null;
+    const $ = (id) => document.getElementById(id);
+
+    function applyChrome() {
+      const root = document.documentElement;
+      root.style.setProperty("--primary", profile.color.primary);
+      root.style.setProperty("--accent", profile.color.accent);
+      root.style.setProperty("--radius", profile.color.radiusPx + "px");
+      root.style.setProperty("--ease", profile.globalMotion.easing);
+      root.style.setProperty("--ease-active", profile.globalMotion.easing);
+      root.style.setProperty("--dur", profile.globalMotion.baseDurationMs + "ms");
+      const palette = PALETTES.find((p) => p.id === profile.color.paletteId) || PALETTES[0];
+      const dark = profile.color.mode === "dark";
+      root.dataset.mode = profile.color.mode;
+      root.style.setProperty("--canvas", dark ? "#0B0F1A" : palette.canvas);
+      root.style.setProperty("--surface", dark ? "#141A2A" : "#FFFFFF");
+      root.style.setProperty("--text", dark ? "#F4F7FF" : "#1E1B4B");
+      root.style.setProperty("--muted", dark ? "#A8B3C7" : "#5B5675");
+      root.style.setProperty("--border", dark ? "#2A3348" : "#E4E7F0");
+      $("modeBtn").textContent = dark ? "亮色" : "暗色";
+      $("primaryPicker").value = profile.color.primary;
+      $("accentPicker").value = profile.color.accent;
+    }
+
+    function renderSteps() {
+      $("stepPills").innerHTML = STEPS.map((name, i) =>
+        `<button class="step-pill${step === i + 1 ? " is-on" : ""}" data-step="${i + 1}" type="button">${i + 1} ${name}</button>`
+      ).join("");
+      document.querySelectorAll(".stage").forEach((el) => el.classList.toggle("is-on", Number(el.dataset.stage) === step));
+      $("prevBtn").disabled = step === 1;
+      $("nextBtn").textContent = step === 5 ? "完成" : "下一步";
+      if (step === 5) renderExport();
+    }
+
+    function renderPalettes() {
+      $("paletteGrid").innerHTML = PALETTES.map((p) =>
+        `<button class="${p.id === profile.color.paletteId ? "is-on" : ""}" data-palette="${p.id}" type="button"><div class="dots"><i style="background:${p.primary}"></i><i style="background:${p.accent}"></i></div>${p.name}</button>`
+      ).join("");
+      document.querySelectorAll("[data-radius]").forEach((btn) => btn.classList.toggle("is-on", btn.dataset.radius === profile.color.radiusPreset));
+    }
+
+    function renderMotion() {
+      $("motionRow").innerHTML = MOTIONS.map((m) =>
+        `<button class="chip${m.id === profile.globalMotion.philosophy ? " is-on" : ""}" data-motion="${m.id}" type="button">${m.name}</button>`
+      ).join("");
+    }
+
+    function renderComponents() {
+      $("compGrid").innerHTML = COMPONENTS.map(([id, name]) => {
+        const current = profile.componentPreferences.variants[id];
+        return `<article class="card"><h3>${name}</h3><div class="variants">${["a","b","c"].map((v) =>
+          `<button class="${v === current ? "is-on" : ""}" data-comp="${id}" data-variant="${v}" type="button">${v.toUpperCase()}</button>`
+        ).join("")}</div></article>`;
+      }).join("");
+    }
+
+    function renderFx() {
+      $("fxGrid").innerHTML = FX.map(([id, name]) => {
+        const liked = profile.fxPreferences.likedFx.includes(id);
+        const banned = profile.fxPreferences.bannedFx.includes(id);
+        return `<article class="card"><h3>${name}</h3><div class="row">
+          <button class="chip${liked ? " is-on" : ""}" data-fx-like="${id}" type="button">喜欢</button>
+          <button class="chip${banned ? " is-on" : ""}" data-fx-ban="${id}" type="button">不用</button>
+        </div></article>`;
+      }).join("");
+    }
+
+    function renderExport() {
+      profile.updatedAt = new Date().toISOString();
+      $("exportJson").textContent = JSON.stringify(profile, null, 2);
+    }
+
+    function movePill(btn) {
+      const tabs = $("demoTabs");
+      const pill = $("tabPill");
+      const tr = tabs.getBoundingClientRect();
+      const br = btn.getBoundingClientRect();
+      pill.style.width = br.width + "px";
+      pill.style.transform = `translateX(${br.left - tr.left - 4}px)`;
+      [...tabs.querySelectorAll("button")].forEach((b) => b.classList.toggle("is-on", b === btn));
+    }
+
+    function flipModal(open) {
+      const layer = $("modalLayer");
+      const card = $("modalCard");
+      const trigger = modalTrigger;
+      if (!trigger) return;
+      const first = trigger.getBoundingClientRect();
+      if (open) {
+        layer.classList.add("is-on");
+        const last = card.getBoundingClientRect();
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        const sx = first.width / last.width;
+        const sy = first.height / last.height;
+        card.style.transition = "none";
+        card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+        card.style.opacity = "1";
+        requestAnimationFrame(() => {
+          card.style.transition = `transform var(--dur) var(--ease-active), opacity var(--dur) var(--ease-active)`;
+          card.style.transform = "none";
+        });
+      } else {
+        const last = card.getBoundingClientRect();
+        const now = trigger.getBoundingClientRect();
+        const dx = now.left - last.left;
+        const dy = now.top - last.top;
+        const sx = now.width / last.width;
+        const sy = now.height / last.height;
+        card.style.transition = `transform var(--dur) var(--ease-active), opacity 120ms var(--ease-active)`;
+        card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+        setTimeout(() => { card.style.opacity = "0"; }, Math.max(80, profile.globalMotion.baseDurationMs - 120));
+        setTimeout(() => {
+          layer.classList.remove("is-on");
+          card.style.opacity = "1";
+          card.style.transform = "none";
+        }, profile.globalMotion.baseDurationMs + 40);
+      }
+    }
+
+    function boot() {
+      applyChrome();
+      renderPalettes();
+      renderMotion();
+      renderComponents();
+      renderFx();
+      renderSteps();
+      movePill($("demoTabs").querySelector("button"));
+
+      $("stepPills").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-step]");
+        if (!btn) return;
+        step = Number(btn.dataset.step);
+        renderSteps();
+      });
+      $("prevBtn").addEventListener("click", () => { if (step > 1) { step -= 1; renderSteps(); } });
+      $("nextBtn").addEventListener("click", () => { if (step < 5) { step += 1; renderSteps(); } else renderExport(); });
+      $("modeBtn").addEventListener("click", () => {
+        profile.color.mode = profile.color.mode === "light" ? "dark" : "light";
+        applyChrome();
+      });
+      $("paletteGrid").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-palette]");
+        if (!btn) return;
+        const palette = PALETTES.find((p) => p.id === btn.dataset.palette);
+        profile.color.paletteId = palette.id;
+        profile.color.paletteName = palette.name;
+        profile.color.primary = palette.primary;
+        profile.color.accent = palette.accent;
+        applyChrome();
+        renderPalettes();
+      });
+      $("primaryPicker").addEventListener("input", (ev) => { profile.color.primary = ev.target.value; applyChrome(); });
+      $("accentPicker").addEventListener("input", (ev) => { profile.color.accent = ev.target.value; applyChrome(); });
+      document.querySelectorAll("[data-radius]").forEach((btn) => btn.addEventListener("click", () => {
+        profile.color.radiusPreset = btn.dataset.radius;
+        profile.color.radiusPx = { sharp: 4, default: 10, soft: 16 }[btn.dataset.radius];
+        applyChrome();
+        renderPalettes();
+      }));
+      $("motionRow").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-motion]");
+        if (!btn) return;
+        const motion = MOTIONS.find((m) => m.id === btn.dataset.motion);
+        profile.globalMotion.philosophy = motion.id;
+        profile.globalMotion.name = motion.name;
+        profile.globalMotion.easing = motion.easing;
+        profile.globalMotion.baseDurationMs = motion.baseDurationMs;
+        applyChrome();
+        renderMotion();
+      });
+      $("motionDemo").addEventListener("click", () => {
+        const btn = $("motionDemo");
+        btn.style.transition = `transform var(--dur) var(--ease)`;
+        btn.style.transform = "translateX(24px)";
+        setTimeout(() => { btn.style.transform = ""; }, profile.globalMotion.baseDurationMs);
+      });
+      $("compGrid").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-comp]");
+        if (!btn) return;
+        profile.componentPreferences.variants[btn.dataset.comp] = btn.dataset.variant;
+        renderComponents();
+      });
+      $("fxGrid").addEventListener("click", (ev) => {
+        const like = ev.target.closest("[data-fx-like]");
+        const ban = ev.target.closest("[data-fx-ban]");
+        const id = like ? like.dataset.fxLike : ban ? ban.dataset.fxBan : null;
+        if (!id) return;
+        profile.fxPreferences.likedFx = profile.fxPreferences.likedFx.filter((x) => x !== id);
+        profile.fxPreferences.bannedFx = profile.fxPreferences.bannedFx.filter((x) => x !== id);
+        if (like) profile.fxPreferences.likedFx.push(id);
+        if (ban) profile.fxPreferences.bannedFx.push(id);
+        renderFx();
+      });
+      $("demoTabs").addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button");
+        if (btn) movePill(btn);
+      });
+      window.addEventListener("resize", () => {
+        const on = $("demoTabs").querySelector("button.is-on");
+        if (on) movePill(on);
+      });
+      $("openModal").addEventListener("click", () => { modalTrigger = $("openModal"); flipModal(true); });
+      $("closeModal").addEventListener("click", () => flipModal(false));
+      $("pushToast").addEventListener("click", () => {
+        const host = $("toastHost");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = "已保存更改";
+        host.prepend(el);
+        while (host.children.length > 3) host.lastElementChild.remove();
+      });
+      $("downloadBtn").addEventListener("click", () => {
+        renderExport();
+        const blob = new Blob([JSON.stringify(profile, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "taste-profile.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      $("copyBtn").addEventListener("click", async () => {
+        renderExport();
+        const text = $("exportJson").textContent;
+        try { await navigator.clipboard.writeText(text); }
+        catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+        }
+        $("copyBtn").textContent = "已复制";
+        setTimeout(() => { $("copyBtn").textContent = "复制 JSON"; }, 1000);
+      });
+    }
+    boot();
+  </script>
+</body>
+</html>

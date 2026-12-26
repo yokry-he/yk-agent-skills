@@ -1,0 +1,80 @@
+{
+  "version": "2.1.0",
+  "defaultPalette": "obsidian-violet",
+  "defaultMode": "light",
+  "defaultVisualStyle": "vibrant",
+  "visualStyles": ["minimal", "vibrant", "wallpaper"],
+  "darkCanvas": "#0B0F1A",
+  "palettes": [
+    {
+      "id": "obsidian-violet",
+      "name": "曜石紫",
+      "pair": "曜石紫 + 冰青",
+      "light": { "primary": "#6941FF", "secondary": "#06B6D4", "accent": "#22D3EE", "canvas": "#F8FAFC", "surface": "#FFFFFF", "border": "#E4E7F0", "text": "#1E1B4B", "muted": "#5B5675" },
+      "dark": { "primary": "#8B74FF", "secondary": "#22D3EE", "accent": "#22D3EE", "canvas": "#0B0F1A", "surface": "#141A2A", "border": "#2A3348", "text": "#F4F7FF", "muted": "#A8B3C7" }
+    },
+    {
+      "id": "sky-mint",
+      "name": "天青薄荷",
+      "pair": "天青薄荷 + 晴空蓝",
+      "light": { "primary": "#0D9488", "secondary": "#0284C7", "accent": "#38BDF8", "canvas": "#F3FBF9", "surface": "#FFFFFF", "border": "#D5EBE6", "text": "#134E4A", "muted": "#3F6F6A" },
+      "dark": { "primary": "#2DD4BF", "secondary": "#38BDF8", "accent": "#38BDF8", "canvas": "#0B0F1A", "surface": "#12202A", "border": "#243644", "text": "#F0FDFA", "muted": "#99C7C2" }
+    },
+    {
+      "id": "morning-azure",
+      "name": "晨曦蓝",
+      "pair": "晨雾天蓝 + 薄荷青",
+      "light": { "primary": "#2563EB", "secondary": "#10B981", "accent": "#60A5FA", "canvas": "#F3F7FF", "surface": "#FFFFFF", "border": "#D9E4FB", "text": "#1E3A8A", "muted": "#3B5B9A" },
+      "dark": { "primary": "#60A5FA", "secondary": "#34D399", "accent": "#93C5FD", "canvas": "#0B0F1A", "surface": "#141C2E", "border": "#2A3A58", "text": "#EFF6FF", "muted": "#A8C0E8" }
+    },
+    {
+      "id": "sakura-mist",
+      "name": "樱雾粉",
+      "pair": "樱雾粉 + 丁香紫",
+      "light": { "primary": "#E11D74", "secondary": "#8B5CF6", "accent": "#F472B6", "canvas": "#FFF5F8", "surface": "#FFFFFF", "border": "#F6D5E3", "text": "#831843", "muted": "#9D4B6C" },
+      "dark": { "primary": "#F472B6", "secondary": "#A78BFA", "accent": "#F9A8D4", "canvas": "#0B0F1A", "surface": "#22151F", "border": "#3D2A38", "text": "#FFF1F6", "muted": "#E0B4C6" }
+    },
+    {
+      "id": "oat-paper",
+      "name": "燕麦纸",
+      "pair": "燕麦暖纸 + 青绿",
+      "light": { "primary": "#B45309", "secondary": "#0D9488", "accent": "#F59E0B", "canvas": "#FAF7F1", "surface": "#FFFCF7", "border": "#EADFCB", "text": "#431407", "muted": "#7C4A2D" },
+      "dark": { "primary": "#F59E0B", "secondary": "#2DD4BF", "accent": "#FBBF24", "canvas": "#0B0F1A", "surface": "#1C1812", "border": "#3A3226", "text": "#FFFBEB", "muted": "#D6C3A1" }
+    },
+    {
+      "id": "lilac-cloud",
+      "name": "丁香云",
+      "pair": "丁香云 + 冰青",
+      "light": { "primary": "#8B5CF6", "secondary": "#06B6D4", "accent": "#C084FC", "canvas": "#F9F6FF", "surface": "#FFFFFF", "border": "#E7DDFB", "text": "#4C1D95", "muted": "#6D4BA8" },
+      "dark": { "primary": "#C084FC", "secondary": "#22D3EE", "accent": "#DDD6FE", "canvas": "#0B0F1A", "surface": "#1A1628", "border": "#342C4A", "text": "#F5F3FF", "muted": "#C4B5E0" }
+    },
+    {
+      "id": "matcha-sage",
+      "name": "抹茶鼠尾草",
+      "pair": "青柠抹茶 + 暖琥珀",
+      "light": { "primary": "#16A34A", "secondary": "#D97706", "accent": "#4ADE80", "canvas": "#F4FBF5", "surface": "#FFFFFF", "border": "#D7EEDD", "text": "#14532D", "muted": "#3F6B4E" },
+      "dark": { "primary": "#4ADE80", "secondary": "#FBBF24", "accent": "#86EFAC", "canvas": "#0B0F1A", "surface": "#121F18", "border": "#274033", "text": "#F0FDF4", "muted": "#A7D4B5" }
+    },
+    {
+      "id": "peach-apricot",
+      "name": "蜜桃杏",
+      "pair": "蜜桃杏 + 青绿",
+      "light": { "primary": "#EA580C", "secondary": "#0D9488", "accent": "#FB923C", "canvas": "#FFF7F2", "surface": "#FFFFFF", "border": "#F6DDD0", "text": "#7C2D12", "muted": "#9A4E32" },
+      "dark": { "primary": "#FB923C", "secondary": "#2DD4BF", "accent": "#FDBA74", "canvas": "#0B0F1A", "surface": "#221812", "border": "#3E2C22", "text": "#FFF7ED", "muted": "#E0B89A" }
+    },
+    {
+      "id": "glacier-silver",
+      "name": "冰川银",
+      "pair": "冰川银 + 晴空蓝",
+      "light": { "primary": "#475569", "secondary": "#0284C7", "accent": "#94A3B8", "canvas": "#F8FAFC", "surface": "#FFFFFF", "border": "#E2E8F0", "text": "#0F172A", "muted": "#475569" },
+      "dark": { "primary": "#CBD5E1", "secondary": "#38BDF8", "accent": "#94A3B8", "canvas": "#0B0F1A", "surface": "#151B27", "border": "#2C3648", "text": "#F8FAFC", "muted": "#B6C2D2" }
+    },
+    {
+      "id": "indigo-breeze",
+      "name": "靛蓝微风",
+      "pair": "靛蓝微风 + 薄荷青",
+      "light": { "primary": "#4F46E5", "secondary": "#10B981", "accent": "#818CF8", "canvas": "#F5F6FF", "surface": "#FFFFFF", "border": "#DDDFFB", "text": "#312E81", "muted": "#4C4A8A" },
+      "dark": { "primary": "#818CF8", "secondary": "#34D399", "accent": "#A5B4FC", "canvas": "#0B0F1A", "surface": "#16182A", "border": "#2E3354", "text": "#EEF2FF", "muted": "#B4BBE0" }
+    }
+  ]
+}
