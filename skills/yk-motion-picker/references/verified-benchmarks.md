@@ -74,6 +74,10 @@
 - 紧凑图标栏宽度 `72px`。工作区切换这类浮层必须脱离栏宽：`left: calc(100% + 10px); min-width: 216px;`
 - 暗色模式头像必须保持清晰对比，不要融进深色底。
 
+## 外观抽屉里的分段滑块
+
+右侧主题抽屉里的内容宽度、密度和动效使用全宽滑动分段控件。滑块沿 Apple Spring 曲线移动，不要改成一排相同的描边胶囊。布局、表面和圆角分别用线框卡、材质卡和圆角样片；字号用阶梯滑杆；语言用独立下拉。完整映射见 `yk-theme-i18n` 的 `references/theme-architecture.md`。
+
 ## 与品味档案的关系
 
 实现时读取 `~/.yk-skills/taste-profile.json`。缺失时使用 `defaults/taste-profile.json`。档案里的 `componentPreferences.variants` 决定 12 个核心组件的变体；`fxPreferences.bannedFx` 中的效果不要实现。

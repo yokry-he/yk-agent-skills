@@ -13,7 +13,7 @@
    - `centered`：内容宽 `1200px`
    - `fluid`：内容宽 `100%`
 4. **页面手感**：
-   - `data-radius`：`sharp` = `4px`，`default` = `10px`，`soft` = `16px`
+   - `data-radius`：`sharp` = `4px`，`balanced` = `10px`，`soft` = `16px`。旧值 `default` 视为 `balanced`
    - `data-density`：`compact` / `comfortable` / `spacious`
    - `data-surface`：`flat` / `elevated` / `glass`
    - `data-motion`：`spring` / `subtle` / `reduced`
@@ -42,6 +42,7 @@ html[data-mode="dark"] {
 }
 
 html[data-radius="sharp"] { --yk-radius: 4px; }
+html[data-radius="balanced"],
 html[data-radius="default"] { --yk-radius: 10px; }
 html[data-radius="soft"] { --yk-radius: 16px; }
 
@@ -73,7 +74,7 @@ html[data-width="fluid"] { --yk-content: 100%; }
     root.dataset.palette = saved.palette || "obsidian-violet";
     root.dataset.layout = saved.layout || "sidebar";
     root.dataset.width = saved.width || "centered";
-    root.dataset.radius = saved.radius || "default";
+    root.dataset.radius = saved.radius === "default" || !saved.radius ? "balanced" : saved.radius;
     root.dataset.density = saved.density || "comfortable";
     root.dataset.surface = saved.surface || "elevated";
     root.dataset.motion = saved.motion || "spring";
@@ -100,6 +101,21 @@ html[data-width="fluid"] { --yk-content: 100%; }
 - 暗色模式头像和图标保持清晰对比。
 - 按钮、徽章、胶囊、标签、芯片使用 `white-space: nowrap; flex-shrink: 0;`。
 - 弹性布局输入框使用 `min-width: 0; flex: 1 1 auto;`。
+
+## 外观抽屉控件
+
+右侧 Appearance / Theme & Language 抽屉禁止把每一项设置都做成重复的描边胶囊按钮。每一维都用最直观的控件：
+
+| 维度 | 控件 | 要求 |
+| --- | --- | --- |
+| 布局 `sidebar` / `topnav` / `rail` | 3 张迷你线框预览卡 | 每张卡画出对应布局骨架，选中态清楚，不要只放文字胶囊 |
+| 表面 `flat` / `elevated` / `glass` | 3 张材质样卡 | 分别展示真实边框、阴影或磨砂玻璃，让用户直接看到材质 |
+| 圆角 `sharp` / `balanced` / `soft` | 3 张圆角样片 | 样片本身使用 `4px` / `10px` / `16px` 的真实角弧 |
+| 字号 `sm` / `md` / `lg` | 阶梯滑杆 | 形态为 `A ——●—— A`，三个停靠点可点击，旁边实时显示 `92%` / `100%` / `108%` |
+| 内容宽度、密度、动效 | 全宽滑动分段控件 | 连续轨道，滑块用 Apple Spring 滑动，并带克制的语义图标；不要用松散的胶囊按钮 |
+| 语言 `zh-CN` / `en` / `ja` | 下拉选择 | 放在独立的 Language 分区，选项显示 `ZH` / `EN` / `JA` 徽章和本地化名称 |
+
+模式和色板可以继续用预览块或色板，但同样不要退化成一排相同的文字胶囊。分段滑块的运动遵循 Apple Spring：`cubic-bezier(0.22, 1, 0.36, 1)`，并在 `prefers-reduced-motion: reduce` 时改为瞬时切换。
 
 ## 语言切换
 
