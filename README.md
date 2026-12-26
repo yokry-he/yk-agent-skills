@@ -10,7 +10,7 @@ YK Agent Skills is a taste-profile-driven project creation and UI system. It no 
 | --- | --- |
 | [`pick-ui-skill`](./skills/pick-ui-skill/SKILL.md) | 把界面、前端和动效请求路由到最少的一两个合适 skill，并在创建或改版 Web 项目时配对另外两个 skill。 |
 | [`yk-motion-picker`](./skills/yk-motion-picker/SKILL.md) | 读取品味档案，把项目归入 20 类原型，并落地 6 项已验证手感基准。 |
-| [`yk-theme-i18n`](./skills/yk-theme-i18n/SKILL.md) | 为每个 Web 项目交付五维主题和中英日切换。 |
+| [`yk-theme-i18n`](./skills/yk-theme-i18n/SKILL.md) | 为每个 Web 项目交付五维主题、三种视觉氛围（简约 / 色彩 / 背景图）和中英日切换。 |
 
 ## 安装
 
@@ -53,7 +53,7 @@ The taste profile is the source of truth. Agents read `~/.yk-skills/taste-profil
 
 1. **`pick-ui-skill`** 选出主设计 skill，并提醒检查品味档案。
 2. **`yk-motion-picker`** 按档案和 20 类原型落地手感、动效克制与 CSS 护栏。
-3. **`yk-theme-i18n`** 为项目加上模式、色板、布局、页面手感和 `zh-CN` / `en` / `ja` 切换。
+3. **`yk-theme-i18n`** 为项目加上模式、双色色板、三种视觉氛围、布局、页面手感和 `zh-CN` / `en` / `ja` 切换。
 
 项目后续改版时重新读取品味档案。用户在 Taste Studio 里更新并保存后，后续项目按新档案执行。
 
