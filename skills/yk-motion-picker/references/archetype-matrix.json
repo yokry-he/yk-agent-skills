@@ -1,0 +1,185 @@
+{
+  "version": "2.0.0",
+  "archetypes": [
+    {
+      "id": "saas-admin",
+      "name": "SaaS 后台",
+      "density": "compact",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["tab-nav", "table-row", "command-menu", "toast-stack", "danger-confirm", "sidebar-accordion"]
+    },
+    {
+      "id": "ai-app",
+      "name": "AI 应用",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["ai-streaming", "command-menu", "form-control", "toast-stack", "modal-entry"]
+    },
+    {
+      "id": "ecommerce",
+      "name": "电商",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "topnav",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["button-feedback", "card-hover", "toast-stack", "modal-entry", "tab-nav"]
+    },
+    {
+      "id": "brand-landing",
+      "name": "品牌官网",
+      "density": "spacious",
+      "motionIntensity": "medium",
+      "defaultLayout": "topnav",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["button-feedback", "card-hover", "tab-nav", "modal-entry"]
+    },
+    {
+      "id": "creative-showcase",
+      "name": "创意展馆",
+      "density": "spacious",
+      "motionIntensity": "high",
+      "defaultLayout": "topnav",
+      "fxRestraint": "expressive",
+      "recommendedComponents": ["card-hover", "modal-entry", "tab-nav", "button-feedback"]
+    },
+    {
+      "id": "dev-docs",
+      "name": "开发文档",
+      "density": "comfortable",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["sidebar-accordion", "tab-nav", "command-menu", "toast-stack"]
+    },
+    {
+      "id": "data-dashboard",
+      "name": "数据看板",
+      "density": "compact",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["number-loading", "card-hover", "table-row", "tab-nav", "toast-stack"]
+    },
+    {
+      "id": "content-collab",
+      "name": "内容协作",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["command-menu", "toast-stack", "modal-entry", "form-control", "sidebar-accordion"]
+    },
+    {
+      "id": "productivity-tool",
+      "name": "效率工具",
+      "density": "compact",
+      "motionIntensity": "low",
+      "defaultLayout": "rail",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["command-menu", "tab-nav", "toast-stack", "form-control", "danger-confirm"]
+    },
+    {
+      "id": "fintech-wealth",
+      "name": "金融财富",
+      "density": "compact",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["number-loading", "table-row", "danger-confirm", "toast-stack", "card-hover"]
+    },
+    {
+      "id": "mobile-h5",
+      "name": "移动 H5",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "topnav",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["button-feedback", "toast-stack", "modal-entry", "tab-nav"]
+    },
+    {
+      "id": "edtech-learning",
+      "name": "教育学习",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["tab-nav", "sidebar-accordion", "toast-stack", "number-loading"]
+    },
+    {
+      "id": "social-im",
+      "name": "社交即时通讯",
+      "density": "compact",
+      "motionIntensity": "medium",
+      "defaultLayout": "rail",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["toast-stack", "command-menu", "modal-entry", "form-control"]
+    },
+    {
+      "id": "media-streaming",
+      "name": "媒体流媒体",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "topnav",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["card-hover", "tab-nav", "modal-entry", "toast-stack"]
+    },
+    {
+      "id": "gaming-event",
+      "name": "游戏活动",
+      "density": "spacious",
+      "motionIntensity": "high",
+      "defaultLayout": "topnav",
+      "fxRestraint": "expressive",
+      "recommendedComponents": ["button-feedback", "card-hover", "modal-entry", "toast-stack"]
+    },
+    {
+      "id": "healthcare-gov",
+      "name": "医疗政务",
+      "density": "comfortable",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["form-control", "table-row", "danger-confirm", "toast-stack", "tab-nav"]
+    },
+    {
+      "id": "enterprise-corp",
+      "name": "企业官网",
+      "density": "spacious",
+      "motionIntensity": "low",
+      "defaultLayout": "topnav",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["button-feedback", "tab-nav", "card-hover", "modal-entry"]
+    },
+    {
+      "id": "canvas-editor",
+      "name": "画布编辑器",
+      "density": "compact",
+      "motionIntensity": "medium",
+      "defaultLayout": "rail",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["command-menu", "toast-stack", "modal-entry", "danger-confirm", "form-control"]
+    },
+    {
+      "id": "travel-booking",
+      "name": "旅行预订",
+      "density": "comfortable",
+      "motionIntensity": "medium",
+      "defaultLayout": "topnav",
+      "fxRestraint": "moderate",
+      "recommendedComponents": ["form-control", "card-hover", "modal-entry", "toast-stack", "tab-nav"]
+    },
+    {
+      "id": "iot-hardware",
+      "name": "物联网硬件",
+      "density": "compact",
+      "motionIntensity": "low",
+      "defaultLayout": "sidebar",
+      "fxRestraint": "strict",
+      "recommendedComponents": ["number-loading", "table-row", "toast-stack", "danger-confirm", "tab-nav"]
+    }
+  ]
+}

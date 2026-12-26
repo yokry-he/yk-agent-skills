@@ -6,6 +6,11 @@ description: 做界面、原型、营销页、动效或设计走查时先用：�
 
 在动手设计、写界面、做原型或处理动效之前，先用本 skill 选出要加载的技能，检查它们是否已安装，然后只加载选中且已安装的 skill 并按它的步骤执行。不要一次加载多套互相抢风格的品味或方向类 skill。
 
+创建或改版任何网站 / Web App 时，额外做两件事：
+
+1. 读取 `~/.yk-skills/taste-profile.json`。若文件不存在，改用 `yk-motion-picker` 自带的 `defaults/taste-profile.json`，并提醒用户可打开 `preview/taste-studio.html` 完成品味建档。
+2. 同时加载 `yk-motion-picker` 与 `yk-theme-i18n`。前者负责原型分类、6 项已验证手感基准和动效克制；后者负责每个 Web 项目都必须具备的五维主题与中英日切换。这两项是项目创建的配套 skill，不替代下面选出的主设计 skill。
+
 ## 优先级
 
 1. 用户用 `/` 或 `@` 点名了某个 skill，或以明确名称指定（例如「用 hallmark」「按花叔那套来」）：以点名的为准，再按下面的「可叠加」规则决定是否还要加载配套 skill。
@@ -55,6 +60,8 @@ description: 做界面、原型、营销页、动效或设计走查时先用：�
 | `ui-ux-pro-max` | UI/UX Pro Max | `npx ui-ux-pro-max-cli init --ai <claude\|cursor\|codex>` 或看 [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | `ask-emil`、`animate`、`animate-expo`、`animation-performance`、`animation-vocabulary`、`apple-design`、`ask-sonner`、`break-ui`、`choreograph`、`emil-design-eng`、`find-animation-opportunities`、`fix-layout-shift`、`gestures`、`improve-animations`、`learn-taste`、`mobile-native`、`pick-ui-library`、`prototype`、`remove-animations`、`review-animations`、`write-swift` | Emil Kowalski skills | `npx skills add emilkowalski/skills` · [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | `ui` | 前端UI规范 | 本地/项目技能，不随本仓库分发。若缺失，告诉用户这是项目里的前端规范 skill，需要在本地 skills 目录自行放置。 |
+| `yk-motion-picker` | YK Motion Picker | `npx skills add yokry-he/yk-agent-skills --skill yk-motion-picker` · [yokry-he/yk-agent-skills](https://github.com/yokry-he/yk-agent-skills) |
+| `yk-theme-i18n` | YK Theme i18n | `npx skills add yokry-he/yk-agent-skills --skill yk-theme-i18n` · [yokry-he/yk-agent-skills](https://github.com/yokry-he/yk-agent-skills) |
 
 本 skill 自身的安装：`npx skills add yokry-he/yk-pick-ui-skill`，或从合集安装 `npx skills add yokry-he/yk-agent-skills --skill pick-ui-skill`。
 
@@ -62,6 +69,7 @@ description: 做界面、原型、营销页、动效或设计走查时先用：�
 
 - 在真实项目里开发或修改前端页面、组件或 HTML 原型时，**始终同时加载** `前端UI规范`（id: `ui`），并遵守其中的 Token 与约束。它可以和上面任意一个主 skill 一起用。若未安装，按上节提示，不要默默跳过规范。
 - 主 skill 负责方向或品类；Emil 的某个具体 skill 可以额外加载来处理动效或手感。不要同时加载 `design-taste-frontend`、`hallmark`、`huashu-design` 这些会互相抢风格的方向类 skill。
+- 创建或改版 Web 项目时，`yk-motion-picker` 与 `yk-theme-i18n` 始终与主 skill 叠加。它们不抢视觉方向，只落地品味档案、组件手感和主题 / 语言标准。若未安装，按上节提示安装，不要默默跳过。
 - 选定并确认已安装后，立即加载选中 skill 的完整说明，再开始动手；不要只凭记忆执行。
 
 ## 做完后

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "studio": "YK Taste Studio",
+  "updatedAt": "2026-12-26T01:34:00.000Z",
+  "color": {
+    "mode": "light",
+    "paletteId": "obsidian-violet",
+    "paletteName": "曜石紫",
+    "primary": "#6941FF",
+    "accent": "#22D3EE",
+    "neutralTone": "cool",
+    "radiusPreset": "default",
+    "radiusPx": 10
+  },
+  "globalMotion": {
+    "philosophy": "apple-spring",
+    "name": "Apple 物理弹簧",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "baseDurationMs": 260,
+    "speedMultiplier": 1,
+    "spring": {
+      "dampingRatio": 0.78,
+      "response": 0.36
+    }
+  },
+  "componentPreferences": {
+    "variants": {
+      "modal-entry": "a",
+      "toast-stack": "a",
+      "tab-nav": "a",
+      "button-feedback": "a",
+      "table-row": "a",
+      "command-menu": "a",
+      "form-control": "a",
+      "number-loading": "b",
+      "card-hover": "a",
+      "sidebar-accordion": "a",
+      "ai-streaming": "a",
+      "danger-confirm": "a"
+    },
+    "favorites": [
+      "toast-stack",
+      "tab-nav",
+      "modal-entry",
+      "table-row"
+    ]
+  },
+  "fxPreferences": {
+    "likedFx": [],
+    "bannedFx": []
+  },
+  "supportedArchetypes": [
+    "saas-admin", "ai-app", "ecommerce", "brand-landing", "creative-showcase",
+    "dev-docs", "data-dashboard", "content-collab", "productivity-tool", "fintech-wealth",
+    "mobile-h5", "edtech-learning", "social-im", "media-streaming", "gaming-event",
+    "healthcare-gov", "enterprise-corp", "canvas-editor", "travel-booking", "iot-hardware"
+  ],
+  "verifiedBenchmarks": [
+    "metric-card-spotlight-tilt-drawer",
+    "modal-entry-button-origin-flip",
+    "tab-nav-clip-path-pill",
+    "toast-stack-sonner-3-layer",
+    "table-row-smooth-drawer",
+    "command-menu-and-jelly-form"
+  ]
+}
